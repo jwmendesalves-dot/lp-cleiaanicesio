@@ -27,7 +27,7 @@ h2{font:400 clamp(2.2rem,5vw,4.2rem)/1.02 var(--serif);letter-spacing:-.01em;mar
 
 /* ACT 1 — hero: portrait in the middle, property films orbiting behind */
 .hero{height:190svh;background:radial-gradient(55% 60% at 50% 55%,#2b2317 0%,var(--ink) 72%)}
-.ghost{position:absolute;left:50%;top:46%;translate:-50% -50%;font:400 clamp(7rem,24vw,26rem)/1 var(--serif);font-style:italic;letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(232,205,146,.16);pointer-events:none;transform:scale(calc(1 + var(--p)*.25));opacity:calc(1 - var(--p)*.8)}
+.bigname{position:absolute;left:50%;top:46%;translate:-50% -50%;font:400 clamp(7rem,24vw,26rem)/1 var(--serif);font-style:italic;letter-spacing:-.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(232,205,146,.16);pointer-events:none;transform:scale(calc(1 + var(--p)*.25));opacity:calc(1 - var(--p)*.8)}
 .orbit{position:absolute;inset:0;perspective:1400px;pointer-events:none}
 .fl{position:absolute;width:clamp(120px,13vw,200px);aspect-ratio:4/5;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -25px #000,inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:auto;text-decoration:none;
   --dx:0;--dy:0;--r:0deg;transform:translate(calc(var(--dx)*var(--p)*1px),calc(var(--dy)*var(--p)*1px)) rotate(var(--r)) scale(calc(1 + var(--p)*.35));opacity:calc(1 - var(--p)*1.15);animation:float 7s ease-in-out infinite}
@@ -168,7 +168,7 @@ dialog button{position:absolute;top:.5rem;right:.5rem;width:44px;height:44px;bor
 @media (max-width:820px){
   .nav nav{display:none}
   .hero{height:170svh}
-  .ghost{top:34%;font-size:34vw}
+  .bigname{top:34%;font-size:34vw}
   .fl{width:26vw}
   .f0{left:3%;top:15%}.f1{left:26%;top:9%}.f2{right:26%;top:9%}.f3{right:3%;top:15%}.f4{display:none}
   .me{height:66svh}
