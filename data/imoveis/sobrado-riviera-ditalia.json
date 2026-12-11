@@ -1,0 +1,46 @@
+{
+  "tipo": "Venda",
+  "titulo": "Sobrado no Riviera D'Itália",
+  "local": "Condomínio Riviera D'Itália · Cuiabá",
+  "preco": "R$ 980.000",
+  "preco_antigo": "R$ 1.100.000",
+  "resumo": "Sobrado todo ampliado e 100% planejado, em condomínio de casas individuais. Aceita financiamento.",
+  "medidas": [
+    {
+      "valor": "170 m²",
+      "rotulo": "área"
+    },
+    {
+      "valor": "3",
+      "rotulo": "suítes plenas"
+    },
+    {
+      "valor": "2",
+      "rotulo": "vagas"
+    },
+    {
+      "valor": "1.500 kWh",
+      "rotulo": "placas solares"
+    }
+  ],
+  "destaques": [
+    "Sobrado todo ampliado, com móveis 100% planejados",
+    "Casas individuais (não geminadas), condomínio com apenas 65 casas",
+    "Área gourmet com churrasqueira, integrada ao ambiente da família",
+    "Cozinha planejada com cooktop e coifa",
+    "Estrutura de lazer completa no condomínio",
+    "Placas solares: economia todo mês",
+    "Aceita financiamento"
+  ],
+  "fotos": [
+    "img/riv_sala.webp",
+    "img/riv_living.webp",
+    "img/riv_jantar.webp",
+    "img/riv_cozinha.webp",
+    "img/riv_tv.webp",
+    "img/riv_entrada.webp"
+  ],
+  "video": "vid/riviera.mp4",
+  "publicado": true,
+  "ordem": 2
+}

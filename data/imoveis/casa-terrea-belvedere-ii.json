@@ -1,0 +1,45 @@
+{
+  "tipo": "Venda",
+  "titulo": "Casa térrea no Belvedere II",
+  "local": "Condomínio Belvedere II · Cuiabá",
+  "preco": "Consulte",
+  "preco_antigo": "",
+  "resumo": "Casa térrea pronta, com cozinha gourmet completa, piscina com cascata e hidro e suíte master com closet.",
+  "medidas": [
+    {
+      "valor": "160 m²",
+      "rotulo": "construídos"
+    },
+    {
+      "valor": "319 m²",
+      "rotulo": "de terreno"
+    },
+    {
+      "valor": "3",
+      "rotulo": "suítes"
+    },
+    {
+      "valor": "1.500 kWh",
+      "rotulo": "placas solares/mês"
+    }
+  ],
+  "destaques": [
+    "Cozinha gourmet completa: armários, geladeira, coifa, forno, bebedouro, micro-ondas, churrasqueira e ar-condicionado",
+    "Área externa com piscina com cascata e hidro, lavabo e espaço para banho",
+    "Suíte master com closet completo e porta para o banheiro",
+    "Suítes com ar-condicionado, roupeiro e persiana",
+    "Rodapés embutidos e porcelanato em toda a casa",
+    "Placas solares com geração de 1.500 kWh por mês"
+  ],
+  "fotos": [
+    "img/belv_fachada.webp",
+    "img/belv_piscina.webp",
+    "img/belv_gourmet.webp",
+    "img/belv_deck.webp",
+    "img/belv_master.webp",
+    "img/belv_jardim.webp"
+  ],
+  "video": "vid/belvedere.mp4",
+  "publicado": true,
+  "ordem": 1
+}

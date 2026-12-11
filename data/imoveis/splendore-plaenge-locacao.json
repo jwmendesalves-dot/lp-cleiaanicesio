@@ -1,0 +1,45 @@
+{
+  "tipo": "Locação",
+  "titulo": "Splendore by Plaenge",
+  "local": "Apartamento · Cuiabá",
+  "preco": "Consulte condições",
+  "preco_antigo": "",
+  "resumo": "Apartamento alto padrão para locação, com elevador privativo, varanda gourmet e vista aberta da cidade.",
+  "medidas": [
+    {
+      "valor": "168 m²",
+      "rotulo": "privativos"
+    },
+    {
+      "valor": "3",
+      "rotulo": "suítes plenas"
+    },
+    {
+      "valor": "2",
+      "rotulo": "vagas"
+    },
+    {
+      "valor": "Elevador",
+      "rotulo": "privativo"
+    }
+  ],
+  "destaques": [
+    "Somente locação",
+    "168 m² com 3 suítes plenas e 2 vagas",
+    "Elevador privativo",
+    "Varanda gourmet com churrasqueira",
+    "Cozinha com armários planejados",
+    "Vista aberta da cidade"
+  ],
+  "fotos": [
+    "img/spl_vista.webp",
+    "img/spl_sala.webp",
+    "img/spl_varanda.webp",
+    "img/spl_cozinha.webp",
+    "img/spl_hall.webp",
+    "img/spl_torre.webp"
+  ],
+  "video": "vid/splendore.mp4",
+  "publicado": true,
+  "ordem": 3
+}

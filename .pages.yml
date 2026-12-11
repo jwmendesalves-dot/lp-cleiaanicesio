@@ -1,0 +1,111 @@
+# Painel de edição (Pages CMS: https://app.pagescms.org). Cada imóvel é um arquivo em data/imoveis/.
+# Ao salvar, o GitHub Actions reconstrói o site (.github/workflows/site.yml).
+media:
+  - name: fotos
+    label: Fotos
+    input: img
+    output: img
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 15MB
+  - name: videos
+    label: Vídeos
+    input: vid
+    output: vid
+    extensions: [mp4]
+    rename: safe
+    maxsize: 40MB
+
+content:
+  - name: imoveis
+    label: Imóveis
+    type: collection
+    path: data/imoveis
+    format: json
+    filename: '{titulo}.json'
+    create:
+      label: Novo imóvel
+    view:
+      fields: [titulo, tipo, preco, publicado]
+      primary: titulo
+      sort: [ordem, titulo]
+      default:
+        sort: ordem
+        order: asc
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+        description: 'Ex.: Sobrado no Riviera D''Itália'
+      - name: tipo
+        label: Tipo
+        type: select
+        required: true
+        default: Venda
+        options:
+          values: [Venda, Locação, Lançamento, Investimento]
+      - name: local
+        label: Local
+        type: string
+        required: true
+        description: 'Ex.: Condomínio Riviera D''Itália · Cuiabá'
+      - name: preco
+        label: Preço
+        type: string
+        required: true
+        description: 'Ex.: R$ 980.000, Consulte ou Entrada de 10%'
+      - name: preco_antigo
+        label: Preço anterior (opcional, aparece riscado)
+        type: string
+      - name: resumo
+        label: Resumo
+        type: text
+        required: true
+        description: Uma ou duas frases. Aparece no topo da página e na prévia do WhatsApp.
+      - name: medidas
+        label: Medidas
+        type: object
+        description: 'Até 4. Ex.: valor "170 m²" e rótulo "área"; valor "3" e rótulo "suítes".'
+        list:
+          max: 4
+          collapsible:
+            collapsed: false
+            summary: '{valor} {rotulo}'
+        fields:
+          - name: valor
+            label: Valor
+            type: string
+            required: true
+          - name: rotulo
+            label: Rótulo
+            type: string
+            required: true
+      - name: destaques
+        label: Destaques
+        type: string
+        list: true
+      - name: fotos
+        label: Fotos
+        type: image
+        required: true
+        description: A primeira foto é a capa e a imagem da prévia no WhatsApp.
+        options:
+          media: fotos
+          multiple: { max: 20 }
+          unique: true
+      - name: video
+        label: Vídeo (opcional)
+        type: file
+        description: Um vídeo curto em MP4, sem som. Toca na vitrine e na página do imóvel.
+        options:
+          media: videos
+      - name: publicado
+        label: Mostrar no site
+        type: boolean
+        default: true
+      - name: ordem
+        label: Ordem na vitrine
+        type: number
+        default: 99
+        description: Números menores aparecem primeiro.

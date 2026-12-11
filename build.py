@@ -1,0 +1,336 @@
+# Builds the static site from data/imoveis.json: index.html + imoveis/<slug>/index.html
+# (one shareable page per property, each with its own WhatsApp/Open Graph preview).
+# Run: python3 build.py   (BASE env var = public URL of the site, with trailing slash)
+import html, json, os, shutil
+from urllib.parse import quote
+
+BASE = os.environ.get("BASE", "https://jwmendesalves-dot.github.io/lp-cleiaanicesio/")
+WA = "5565999457413"
+ROOT = os.path.dirname(os.path.abspath(__file__))
+e = html.escape
+
+def local_path(p):
+    """CMS may save '/img/x.jpg' or a full URL; the site uses paths relative to its root."""
+    p = (p or "").strip()
+    if p.startswith(BASE):
+        p = p[len(BASE):]
+    return p.lstrip("/")
+
+
+def web_image(p):
+    """Phone uploads (jpg/png, often 4000px) get a 1600px WebP copy in img/_web/; WebP is used as is."""
+    if p.lower().endswith(".webp"):
+        return p
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        return p
+    out = os.path.join("img", "_web", os.path.splitext(os.path.basename(p))[0] + ".webp")
+    src, dst = os.path.join(ROOT, p), os.path.join(ROOT, out)
+    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+        im.thumbnail((1600, 1600), Image.LANCZOS)
+        im.save(dst, "WEBP", quality=82, method=6)
+    return out
+
+
+assert local_path("/img/a.jpg") == "img/a.jpg" and local_path(BASE + "vid/b.mp4") == "vid/b.mp4"
+
+IMOVEIS = []
+folder = os.path.join(ROOT, "data", "imoveis")
+for fn in sorted(os.listdir(folder)):
+    if not fn.endswith(".json"):
+        continue
+    i = json.load(open(os.path.join(folder, fn), encoding="utf-8"))
+    if not i.get("publicado", True):
+        continue
+    i["slug"] = fn[:-5]
+    i.setdefault("medidas", []); i.setdefault("destaques", []); i.setdefault("preco_antigo", "")
+    i["medidas"] = [m for m in (i["medidas"] or []) if m and m.get("valor")]
+    i["destaques"] = [d for d in (i["destaques"] or []) if d]
+    i["fotos"] = [web_image(local_path(f)) for f in (i.get("fotos") or []) if f]
+    i["video"] = local_path(i.get("video"))
+    assert i.get("titulo") and i["fotos"], f"imóvel sem título ou sem foto: {fn}"
+    IMOVEIS.append(i)
+IMOVEIS.sort(key=lambda i: (i.get("ordem") if isinstance(i.get("ordem"), (int, float)) else 99, i["titulo"]))
+
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">')
+WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.1 1.3 15.2 0 12 0 5.4 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.4"/></svg>'
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
+
+def wa(msg):
+    return f"https://wa.me/{WA}?text={quote(msg)}"
+
+
+def og_name(i):
+    return f"og/{i['slug']}.jpg"
+
+
+def head(title, desc, og, url, depth):
+    p = "../" * depth
+    return f'''<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{BASE}{og}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="{url}">
+<meta name="theme-color" content="#fbfaf8">
+{FONTS}
+<link rel="stylesheet" href="{p}scrollcraft.css">
+<link rel="stylesheet" href="{p}site.css">
+</head>'''
+
+
+def nav(depth):
+    p = "../" * depth
+    return f'''<header class="bar" data-bar>
+  <a class="mark" href="{p or './'}">Cléia Anicésio<small>Corretora de imóveis</small></a>
+  <nav aria-label="Seções"><a href="{p}#imoveis">Imóveis</a><a href="{p}#sobre">Sobre</a><a href="{p}#contato">Contato</a></nav>
+  <a class="btn btn--sm" href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">{WA_SVG}<span>Falar no WhatsApp</span></a>
+</header>'''
+
+
+def media(i, p, cls=""):
+    """Property video (muted loop, plays in view) with its first photo as poster, or just the photo."""
+    foto = p + i["fotos"][0]
+    if i.get("video"):
+        return f'<video class="{cls}" muted loop playsinline preload="none" poster="{foto}" data-src="{p}{i["video"]}" aria-label="Vídeo: {e(i["titulo"])}"></video>'
+    return f'<img class="{cls}" src="{foto}" alt="{e(i["titulo"])}" loading="lazy">'
+
+
+def label(i):
+    """The one label schema every property uses."""
+    m = " · ".join(f'{x["valor"]} {x["rotulo"]}' for x in i["medidas"][:3])
+    antigo = f'<s>{e(i["preco_antigo"])}</s>' if i.get("preco_antigo") else ""
+    return (f'<p class="lab-kind">{e(i["tipo"])} · {e(i["local"])}</p>'
+            f'<h3 class="lab-title">{e(i["titulo"])}</h3>'
+            f'<p class="lab-meas">{e(m)}</p>'
+            f'<p class="lab-price">{antigo}{e(i["preco"])}</p>')
+
+
+def share_attrs(i, p):
+    return (f'data-share data-url="{BASE}imoveis/{i["slug"]}/" data-title="{e(i["titulo"])}" '
+            f'data-price="{e(i["preco"])}" data-desc="{e(i["resumo"])}" data-img="{p}{og_name(i)}"')
+
+
+def card(i, p):
+    return f'''<article class="prop" data-tipo="{e(i["tipo"])}">
+        <a class="prop-media" href="{p}imoveis/{i["slug"]}/">{media(i, p)}</a>
+        <div class="prop-label">{label(i)}</div>
+        <div class="prop-acts"><a class="link" href="{p}imoveis/{i["slug"]}/">Ver imóvel {ARROW}</a><button type="button" class="link link--quiet" {share_attrs(i, p)}>Enviar a um cliente</button></div>
+      </article>'''
+
+
+SHARE_DIALOG = f'''<dialog class="share" id="share" aria-labelledby="share-t">
+  <div class="share-in">
+    <p class="share-k" id="share-t">Assim o cliente recebe no WhatsApp</p>
+    <div class="bubble">
+      <div class="bubble-card"><img alt="" data-s-img><div><b data-s-title></b><span data-s-desc></span><small data-s-host></small></div></div>
+      <p class="bubble-text" data-s-text></p>
+    </div>
+    <div class="share-acts">
+      <a class="btn" data-s-send target="_blank" rel="noopener">{WA_SVG}<span>Enviar pelo WhatsApp</span></a>
+      <button type="button" class="link" data-s-copy>Copiar link</button>
+      <button type="button" class="link link--quiet" data-s-close>Fechar</button>
+    </div>
+  </div>
+</dialog>'''
+
+
+def foot(depth):
+    p = "../" * depth
+    return f'''<footer class="foot">
+  <div class="sc-wrap foot-in">
+    <p class="mark">Cléia Anicésio<small>Corretora de imóveis</small></p>
+    <p>CRECI MT 5597 · CRECI SC 63099</p>
+    <p><a href="https://www.instagram.com/cleia_anicesio/" target="_blank" rel="noopener">Instagram</a> · <a href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">WhatsApp (65) 99945-7413</a></p>
+    <p class="fine">Valores e disponibilidade sujeitos a alteração.</p>
+  </div>
+</footer>
+{SHARE_DIALOG}
+<script src="{p}scrollcraft.js" defer></script>
+<script src="{p}site.js" defer></script>
+</body></html>'''
+
+
+def index():
+    cards = "\n      ".join(card(i, "") for i in IMOVEIS)
+    tipos = [t for t in ["Venda", "Locação", "Lançamento", "Investimento"] if any(i["tipo"] == t for i in IMOVEIS)]
+    chips = '<button type="button" aria-pressed="true" data-f="">Todos</button>' + "".join(
+        f'<button type="button" aria-pressed="false" data-f="{t}">{t}</button>' for t in tipos)
+    return head("Cléia Anicésio · Imóveis de alto padrão em Cuiabá",
+                "Casas, apartamentos e lançamentos em Cuiabá, com a corretora Cléia Anicésio (CRECI MT 5597).",
+                "og/cleia.jpg", BASE, 0) + f'''
+<body>
+{nav(0)}
+<main id="top">
+
+<section class="hero" data-sc-act="flow">
+  <div class="sc-wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Corretora de imóveis · CRECI MT 5597</p>
+      <h1>Imóveis de alto padrão em Cuiabá</h1>
+      <p class="lede">Casas, apartamentos e lançamentos com atendimento direto da Cléia, do primeiro contato à assinatura.</p>
+      <div class="hero-acts"><a class="btn" href="#imoveis">Ver imóveis</a><a class="link" href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">Falar no WhatsApp {ARROW}</a></div>
+    </div>
+    <figure class="hero-photo">
+      <div class="frame"><img src="img/cleia_hero.webp" alt="Cléia Anicésio segurando um tablet num estande de lançamento" fetchpriority="high" data-sc-parallax="-0.9"></div>
+    </figure>
+  </div>
+</section>
+
+<section class="facts" aria-label="Em números">
+  <div class="sc-wrap facts-row" data-sc-in data-sc-stagger="80">
+    <p><b><span data-sc-count="0 15">15</span>+ anos</b><span>em lançamentos de alto padrão</span></p>
+    <p><b>R$ <span data-sc-count="0 300">300</span> mi</b><span>em vendas por ano (VGV)</span></p>
+    <p><b>MT e SC</b><span>CRECI 5597 e 63099</span></p>
+  </div>
+</section>
+
+<section class="show" id="imoveis" data-sc-act="pan" data-sc-span="{len(IMOVEIS) + 1.5}">
+  <div data-sc-stage class="sc-stage show-stage">
+    <div class="show-head sc-wrap">
+      <h2>Imóveis disponíveis</h2>
+      <div class="chips" role="group" aria-label="Filtrar por tipo">{chips}</div>
+    </div>
+    <div class="rail" data-sc-pan="0.04" id="rail">
+      {cards}
+      <aside class="rail-end">
+        <p>Procura algo que não está aqui?</p>
+        <p class="rail-end-sub">A Cléia trabalha com outros imóveis e lançamentos. Conte o que você precisa.</p>
+        <a class="btn" href="{wa('Olá, Cléia! Procuro um imóvel e gostaria da sua ajuda.')}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre" data-sc-act="flow">
+  <div class="sc-wrap about-grid">
+    <figure class="about-photo" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42">
+      <img src="img/cleia_sobre.webp" alt="Cléia Anicésio sentada no lounge de um lançamento" loading="lazy" data-sc-parallax="-0.8">
+    </figure>
+    <div class="about-copy" data-sc-in data-sc-stagger="70">
+      <h2>Sobre a Cléia</h2>
+      <p>Cléia Anicésio trabalha com imóveis de alto padrão e investimentos em Cuiabá há mais de 15 anos, boa parte deles em lançamentos. Também tem registro em Santa Catarina.</p>
+      <p>Ela atende pessoalmente quem quer comprar, alugar ou investir, e acompanha a negociação até a assinatura.</p>
+      <p>É sócia e mentora do Elas no Imóvel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="sc-wrap contact-grid">
+    <div class="contact-copy" data-sc-in data-sc-stagger="70">
+      <h2>Conte o que você procura</h2>
+      <p>Responda três perguntas. A mensagem chega pronta no WhatsApp da Cléia.</p>
+      <p class="contact-direct"><a href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">(65) 99945-7413</a></p>
+    </div>
+    <form id="f" class="form" novalidate data-sc-in>
+      <fieldset><legend>Quero</legend>
+        <label><input type="radio" name="obj" value="comprar" checked><span>Comprar</span></label>
+        <label><input type="radio" name="obj" value="alugar"><span>Alugar</span></label>
+        <label><input type="radio" name="obj" value="investir"><span>Investir</span></label>
+      </fieldset>
+      <label class="fld">Tipo de imóvel<select name="tipo"><option>Casa em condomínio</option><option>Apartamento</option><option>Sobrado</option><option>Terreno</option><option>Ainda não sei</option></select></label>
+      <label class="fld">Faixa de valor<select name="faixa"><option>Até R$ 500 mil</option><option>R$ 500 mil a 1 milhão</option><option>R$ 1 a 2 milhões</option><option>Acima de R$ 2 milhões</option><option>Prefiro conversar</option></select></label>
+      <label class="fld">Seu nome<input name="nome" autocomplete="name" required></label>
+      <button class="btn" type="submit">{WA_SVG}<span>Enviar no WhatsApp</span></button>
+    </form>
+  </div>
+</section>
+</main>
+''' + foot(0)
+
+
+def page(i):
+    url = f"{BASE}imoveis/{i['slug']}/"
+    p = "../../"
+    fotos = i["fotos"]
+    first = (f'<video muted loop playsinline preload="metadata" poster="{p}{fotos[0]}" data-src="{p}{i["video"]}" aria-label="Vídeo: {e(i["titulo"])}"></video>'
+             if i.get("video") else f'<img src="{p}{fotos[0]}" alt="{e(i["titulo"])}" fetchpriority="high">')
+    rest = "".join(f'<button type="button" class="ph" data-src="{p}{f}"><img src="{p}{f}" alt="{e(i["titulo"])}, foto {n + 2}" loading="lazy"></button>'
+                   for n, f in enumerate(fotos[1:] if i.get("video") is None or not i.get("video") else fotos))
+    meas = "".join(f"<div><dt>{e(x['rotulo'])}</dt><dd>{e(x['valor'])}</dd></div>" for x in i["medidas"])
+    dest = "".join(f"<li>{e(d)}</li>" for d in i["destaques"])
+    antigo = f'<s>{e(i["preco_antigo"])}</s>' if i.get("preco_antigo") else ""
+    others = "\n      ".join(card(o, p) for o in IMOVEIS if o is not i)
+    return head(f"{i['titulo']} · {i['preco']}", i["resumo"], og_name(i), url, 2) + f'''
+<body class="page-prop">
+{nav(2)}
+<main>
+<section class="sc-wrap prop-top">
+  <a class="back" href="{p}#imoveis">Todos os imóveis</a>
+  <p class="lab-kind">{e(i["tipo"])} · {e(i["local"])}</p>
+  <h1>{e(i["titulo"])}</h1>
+  <p class="prop-price">{antigo}{e(i["preco"])}</p>
+</section>
+<section class="sc-wrap prop-gal">
+  <div class="gal-main">{first}</div>
+  <div class="gal-rest">{rest}</div>
+</section>
+<section class="sc-wrap prop-body">
+  <div class="prop-info" data-sc-in data-sc-stagger="60">
+    <p class="prop-sum">{e(i["resumo"])}</p>
+    <dl class="meas">{meas}</dl>
+    <h2>Destaques</h2>
+    <ul class="dest">{dest}</ul>
+  </div>
+  <aside class="prop-side">
+    <a class="btn" href="{wa(f"Olá, Cléia! Tenho interesse no imóvel {i['titulo']}: {url}")}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>
+    <button type="button" class="btn btn--ghost" {share_attrs(i, p)}>Enviar a um cliente</button>
+    <p class="fine">Valores e disponibilidade sujeitos a alteração.</p>
+  </aside>
+</section>
+<section class="more">
+  <h2 class="sc-wrap">Outros imóveis</h2>
+  <div class="row">
+      {others}
+  </div>
+</section>
+</main>
+<dialog class="lb" id="lb"><img alt="Foto ampliada"><button type="button" aria-label="Fechar">×</button></dialog>
+''' + foot(2)
+
+
+def make_og():
+    """1200x630 JPG previews for WhatsApp. Needs Pillow; skipped (with a warning) if unavailable."""
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        print("aviso: Pillow ausente, prévias de WhatsApp não regeradas"); return
+    os.makedirs(os.path.join(ROOT, "og"), exist_ok=True)
+    jobs = [(i["fotos"][0], og_name(i), .5) for i in IMOVEIS] + [("img/cleia_hero.webp", "og/cleia.jpg", .25)]
+    for src, out, cy in jobs:
+        s, o = os.path.join(ROOT, src), os.path.join(ROOT, out)
+        if os.path.exists(o) and os.path.getmtime(o) >= os.path.getmtime(s):
+            continue
+        im = ImageOps.fit(Image.open(s).convert("RGB"), (1200, 630), Image.LANCZOS, centering=(.5, cy))
+        im.save(o, quality=84, optimize=True)
+
+
+make_og()
+open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(index())
+keep = {i["slug"] for i in IMOVEIS}
+if os.path.isdir(os.path.join(ROOT, "imoveis")):
+    for d in os.listdir(os.path.join(ROOT, "imoveis")):  # drop pages of removed properties
+        if d not in keep:
+            shutil.rmtree(os.path.join(ROOT, "imoveis", d))
+for i in IMOVEIS:
+    d = os.path.join(ROOT, "imoveis", i["slug"])
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(page(i))
+missing = [f for i in IMOVEIS for f in i["fotos"] + ([i["video"]] if i.get("video") else []) if not os.path.exists(os.path.join(ROOT, f))]
+assert not missing, f"arquivos não encontrados: {missing}"
+print("ok", len(IMOVEIS), "imóveis")
