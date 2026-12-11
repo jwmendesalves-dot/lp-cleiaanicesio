@@ -1,38 +1,19 @@
 {
-  "tipo": "Investimento",
-  "titulo": "Essence",
-  "local": "A 400 m do Parque Mãe Bonifácia · Cuiabá",
-  "preco": "Entrada R$ 28 mil",
-  "preco_antigo": "",
-  "resumo": "Oportunidade para investidor a 400 metros do Parque Mãe Bonifácia: entrada de R$ 28 mil e mensais de R$ 1.800.",
-  "medidas": [
-    {
-      "valor": "2",
-      "rotulo": "quartos (1 suíte)"
-    },
-    {
-      "valor": "2",
-      "rotulo": "vagas"
-    },
-    {
-      "valor": "30",
-      "rotulo": "meses p/ entrega"
-    },
-    {
-      "valor": "R$ 1.800",
-      "rotulo": "mensais"
-    }
-  ],
-  "destaques": [
-    "A 400 metros do Parque Mãe Bonifácia",
-    "2 quartos, sendo 1 suíte, e 2 vagas de garagem",
-    "Entrega em 30 meses",
-    "Entrada de R$ 28 mil e mensais de R$ 1.800"
-  ],
   "fotos": [
     "img/essence.webp"
   ],
+  "titulo": "Essence",
+  "tipo": "Investimento",
+  "local": "A 400 m do Parque Mãe Bonifácia · Cuiabá",
+  "preco": "Entrada R$ 28 mil",
+  "quartos": 2,
+  "suites": 1,
+  "vagas": 2,
+  "extra": "Entrega em 30 meses",
+  "resumo": "Oportunidade para investidor a 400 metros do Parque Mãe Bonifácia: entrada de R$ 28 mil e mensais de R$ 1.800.",
+  "diferenciais": "A 400 metros do Parque Mãe Bonifácia\n2 quartos, sendo 1 suíte, e 2 vagas de garagem\nEntrega em 30 meses\nEntrada de R$ 28 mil e mensais de R$ 1.800",
   "video": "",
+  "preco_antigo": "",
   "publicado": true,
   "ordem": 6
 }

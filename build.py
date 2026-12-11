@@ -37,6 +37,27 @@ def web_image(p):
 
 assert local_path("/img/a.jpg") == "img/a.jpg" and local_path(BASE + "vid/b.mp4") == "vid/b.mp4"
 
+def num(v):
+    """CMS numbers arrive as int/float or empty; show 160 not 160.0, keep text as typed."""
+    if v in (None, ""):
+        return ""
+    if isinstance(v, float) and v.is_integer():
+        v = int(v)
+    return f"{v:,}".replace(",", ".") if isinstance(v, (int, float)) else str(v).strip()
+
+
+def medidas(i):
+    """The simple form fields (área, quartos, suítes, vagas, destaque) become the measurement row."""
+    out = []
+    if num(i.get("area")): out.append({"valor": f'{num(i["area"])} m²', "rotulo": "área"})
+    for k, one, many in (("quartos", "quarto", "quartos"), ("suites", "suíte", "suítes"), ("vagas", "vaga", "vagas")):
+        n = num(i.get(k))
+        if n: out.append({"valor": n, "rotulo": one if n == "1" else many})
+    if (i.get("extra") or "").strip(): out.append({"valor": i["extra"].strip(), "rotulo": ""})
+    return out
+
+assert num(160.0) == "160" and num(1500) == "1.500" and num(None) == ""
+
 IMOVEIS = []
 folder = os.path.join(ROOT, "data", "imoveis")
 for fn in sorted(os.listdir(folder)):
@@ -46,9 +67,9 @@ for fn in sorted(os.listdir(folder)):
     if not i.get("publicado", True):
         continue
     i["slug"] = fn[:-5]
-    i.setdefault("medidas", []); i.setdefault("destaques", []); i.setdefault("preco_antigo", "")
-    i["medidas"] = [m for m in (i["medidas"] or []) if m and m.get("valor")]
-    i["destaques"] = [d for d in (i["destaques"] or []) if d]
+    i.setdefault("preco_antigo", ""); i.setdefault("local", ""); i.setdefault("resumo", "")
+    i["medidas"] = medidas(i)
+    i["destaques"] = [l.strip(" -•\t") for l in (i.get("diferenciais") or "").splitlines() if l.strip(" -•\t")]
     i["fotos"] = [web_image(local_path(f)) for f in (i.get("fotos") or []) if f]
     i["video"] = local_path(i.get("video"))
     assert i.get("titulo") and i["fotos"], f"imóvel sem título ou sem foto: {fn}"
@@ -112,7 +133,7 @@ def media(i, p, cls=""):
 
 def label(i):
     """The one label schema every property uses."""
-    m = " · ".join(f'{x["valor"]} {x["rotulo"]}' for x in i["medidas"][:3])
+    m = " · ".join(x["valor"] if x["rotulo"] in ("", "área") else f'{x["valor"]} {x["rotulo"]}' for x in i["medidas"][:3])
     antigo = f'<s>{e(i["preco_antigo"])}</s>' if i.get("preco_antigo") else ""
     return (f'<p class="lab-kind">{e(i["tipo"])} · {e(i["local"])}</p>'
             f'<h3 class="lab-title">{e(i["titulo"])}</h3>'
@@ -262,7 +283,7 @@ def page(i):
              if i.get("video") else f'<img src="{p}{fotos[0]}" alt="{e(i["titulo"])}" fetchpriority="high">')
     rest = "".join(f'<button type="button" class="ph" data-src="{p}{f}"><img src="{p}{f}" alt="{e(i["titulo"])}, foto {n + 2}" loading="lazy"></button>'
                    for n, f in enumerate(fotos[1:] if i.get("video") is None or not i.get("video") else fotos))
-    meas = "".join(f"<div><dt>{e(x['rotulo'])}</dt><dd>{e(x['valor'])}</dd></div>" for x in i["medidas"])
+    meas = "".join(f"<div><dt>{e(x['rotulo'] or 'destaque')}</dt><dd>{e(x['valor'])}</dd></div>" for x in i["medidas"])
     dest = "".join(f"<li>{e(d)}</li>" for d in i["destaques"])
     antigo = f'<s>{e(i["preco_antigo"])}</s>' if i.get("preco_antigo") else ""
     others = "\n      ".join(card(o, p) for o in IMOVEIS if o is not i)

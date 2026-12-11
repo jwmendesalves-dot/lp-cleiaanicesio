@@ -1,39 +1,19 @@
 {
-  "tipo": "Lançamento",
-  "titulo": "Abitte Piemonte",
-  "local": "Condomínio de casas · Cuiabá",
-  "preco": "Entrada de 10%",
-  "preco_antigo": "",
-  "resumo": "Lançamento de casas de 160 m² com 3 suítes em condomínio fechado com 89 casas.",
-  "medidas": [
-    {
-      "valor": "160 m²",
-      "rotulo": "por casa"
-    },
-    {
-      "valor": "3",
-      "rotulo": "suítes"
-    },
-    {
-      "valor": "89",
-      "rotulo": "casas exclusivas"
-    },
-    {
-      "valor": "10%",
-      "rotulo": "de entrada"
-    }
-  ],
-  "destaques": [
-    "Casas de 160 m² com 3 suítes",
-    "Condomínio com 89 casas exclusivas",
-    "10% de entrada, parte paga durante a obra e saldo no financiamento",
-    "Área de lazer com quadra e playground"
-  ],
   "fotos": [
     "img/abi_aereo.webp",
     "img/abi_casas.webp"
   ],
+  "titulo": "Abitte Piemonte",
+  "tipo": "Lançamento",
+  "local": "Condomínio de casas · Cuiabá",
+  "preco": "Entrada de 10%",
+  "area": 160,
+  "suites": 3,
+  "extra": "Condomínio com 89 casas",
+  "resumo": "Lançamento de casas de 160 m² com 3 suítes em condomínio fechado com 89 casas.",
+  "diferenciais": "Casas de 160 m² com 3 suítes\nCondomínio com 89 casas exclusivas\n10% de entrada, parte paga durante a obra e saldo no financiamento\nÁrea de lazer com quadra e playground",
   "video": "vid/abitte.mp4",
+  "preco_antigo": "",
   "publicado": true,
   "ordem": 4
 }

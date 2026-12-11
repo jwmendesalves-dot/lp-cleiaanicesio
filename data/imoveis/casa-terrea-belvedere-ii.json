@@ -1,36 +1,4 @@
 {
-  "tipo": "Venda",
-  "titulo": "Casa térrea no Belvedere II",
-  "local": "Condomínio Belvedere II · Cuiabá",
-  "preco": "Consulte",
-  "preco_antigo": "",
-  "resumo": "Casa térrea pronta, com cozinha gourmet completa, piscina com cascata e hidro e suíte master com closet.",
-  "medidas": [
-    {
-      "valor": "160 m²",
-      "rotulo": "construídos"
-    },
-    {
-      "valor": "319 m²",
-      "rotulo": "de terreno"
-    },
-    {
-      "valor": "3",
-      "rotulo": "suítes"
-    },
-    {
-      "valor": "1.500 kWh",
-      "rotulo": "placas solares/mês"
-    }
-  ],
-  "destaques": [
-    "Cozinha gourmet completa: armários, geladeira, coifa, forno, bebedouro, micro-ondas, churrasqueira e ar-condicionado",
-    "Área externa com piscina com cascata e hidro, lavabo e espaço para banho",
-    "Suíte master com closet completo e porta para o banheiro",
-    "Suítes com ar-condicionado, roupeiro e persiana",
-    "Rodapés embutidos e porcelanato em toda a casa",
-    "Placas solares com geração de 1.500 kWh por mês"
-  ],
   "fotos": [
     "img/belv_fachada.webp",
     "img/belv_piscina.webp",
@@ -39,7 +7,17 @@
     "img/belv_master.webp",
     "img/belv_jardim.webp"
   ],
+  "titulo": "Casa térrea no Belvedere II",
+  "tipo": "Venda",
+  "local": "Condomínio Belvedere II · Cuiabá",
+  "preco": "Consulte",
+  "area": 160,
+  "suites": 3,
+  "extra": "Terreno de 319 m²",
+  "resumo": "Casa térrea pronta, com cozinha gourmet completa, piscina com cascata e hidro e suíte master com closet.",
+  "diferenciais": "Cozinha gourmet completa: armários, geladeira, coifa, forno, bebedouro, micro-ondas, churrasqueira e ar-condicionado\nÁrea externa com piscina com cascata e hidro, lavabo e espaço para banho\nSuíte master com closet completo e porta para o banheiro\nSuítes com ar-condicionado, roupeiro e persiana\nRodapés embutidos e porcelanato em toda a casa\nPlacas solares com geração de 1.500 kWh por mês",
   "video": "vid/belvedere.mp4",
+  "preco_antigo": "",
   "publicado": true,
   "ordem": 1
 }

@@ -33,79 +33,80 @@ content:
         sort: ordem
         order: asc
     fields:
-      - name: titulo
-        label: Título
-        type: string
-        required: true
-        description: 'Ex.: Sobrado no Riviera D''Itália'
-      - name: tipo
-        label: Tipo
-        type: select
-        required: true
-        default: Venda
-        options:
-          values: [Venda, Locação, Lançamento, Investimento]
-      - name: local
-        label: Local
-        type: string
-        required: true
-        description: 'Ex.: Condomínio Riviera D''Itália · Cuiabá'
-      - name: preco
-        label: Preço
-        type: string
-        required: true
-        description: 'Ex.: R$ 980.000, Consulte ou Entrada de 10%'
-      - name: preco_antigo
-        label: Preço anterior (opcional, aparece riscado)
-        type: string
-      - name: resumo
-        label: Resumo
-        type: text
-        required: true
-        description: Uma ou duas frases. Aparece no topo da página e na prévia do WhatsApp.
-      - name: medidas
-        label: Medidas
-        type: object
-        description: 'Até 4. Ex.: valor "170 m²" e rótulo "área"; valor "3" e rótulo "suítes".'
-        list:
-          max: 4
-          collapsible:
-            collapsed: false
-            summary: '{valor} {rotulo}'
-        fields:
-          - name: valor
-            label: Valor
-            type: string
-            required: true
-          - name: rotulo
-            label: Rótulo
-            type: string
-            required: true
-      - name: destaques
-        label: Destaques
-        type: string
-        list: true
       - name: fotos
-        label: Fotos
+        label: Fotos do imóvel
         type: image
         required: true
-        description: A primeira foto é a capa e a imagem da prévia no WhatsApp.
+        description: Pode enviar direto do celular. A primeira foto vira a capa e aparece na prévia do WhatsApp.
         options:
           media: fotos
           multiple: { max: 20 }
           unique: true
+      - name: titulo
+        label: Nome do imóvel
+        type: string
+        required: true
+        description: 'Ex.: Casa térrea no Belvedere II'
+      - name: tipo
+        label: Este imóvel é para
+        type: select
+        required: true
+        default: Venda
+        options:
+          values:
+            - { value: Venda, label: Vender }
+            - { value: Locação, label: Alugar }
+            - { value: Lançamento, label: Lançamento }
+            - { value: Investimento, label: Investimento }
+      - name: local
+        label: Bairro ou condomínio
+        type: string
+        description: 'Ex.: Condomínio Belvedere II, Cuiabá'
+      - name: preco
+        label: Valor
+        type: string
+        required: true
+        description: 'Ex.: R$ 980.000. Se não quiser mostrar, escreva Consulte.'
+      - name: area
+        label: Área em m² (só o número)
+        type: number
+      - name: quartos
+        label: Quartos (só o número)
+        type: number
+      - name: suites
+        label: Suítes (só o número)
+        type: number
+      - name: vagas
+        label: Vagas de garagem (só o número)
+        type: number
+      - name: extra
+        label: Um destaque curto (opcional)
+        type: string
+        description: 'Aparece junto das medidas. Ex.: Piscina, Placas solares, Elevador privativo'
+      - name: resumo
+        label: Descrição curta
+        type: text
+        description: Uma ou duas frases sobre o imóvel. Aparece no topo da página e na prévia do WhatsApp.
+      - name: diferenciais
+        label: Diferenciais (um por linha)
+        type: text
+        description: 'Escreva cada diferencial numa linha. Ex.: Cozinha planejada'
       - name: video
-        label: Vídeo (opcional)
+        label: Vídeo curto (opcional)
         type: file
-        description: Um vídeo curto em MP4, sem som. Toca na vitrine e na página do imóvel.
+        description: Um vídeo em MP4 de até 40 MB. Toca sem som na vitrine.
         options:
           media: videos
+      - name: preco_antigo
+        label: Valor antes da promoção (opcional)
+        type: string
+        description: Aparece riscado ao lado do valor atual.
       - name: publicado
         label: Mostrar no site
         type: boolean
         default: true
+        description: Desligue para esconder o imóvel sem apagar.
       - name: ordem
-        label: Ordem na vitrine
+        label: Posição na vitrine (opcional)
         type: number
-        default: 99
-        description: Números menores aparecem primeiro.
+        description: 1 aparece primeiro. Deixe vazio para ir para o fim.

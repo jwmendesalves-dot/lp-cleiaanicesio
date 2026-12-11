@@ -1,37 +1,4 @@
 {
-  "tipo": "Venda",
-  "titulo": "Sobrado no Riviera D'Itália",
-  "local": "Condomínio Riviera D'Itália · Cuiabá",
-  "preco": "R$ 980.000",
-  "preco_antigo": "R$ 1.100.000",
-  "resumo": "Sobrado todo ampliado e 100% planejado, em condomínio de casas individuais. Aceita financiamento.",
-  "medidas": [
-    {
-      "valor": "170 m²",
-      "rotulo": "área"
-    },
-    {
-      "valor": "3",
-      "rotulo": "suítes plenas"
-    },
-    {
-      "valor": "2",
-      "rotulo": "vagas"
-    },
-    {
-      "valor": "1.500 kWh",
-      "rotulo": "placas solares"
-    }
-  ],
-  "destaques": [
-    "Sobrado todo ampliado, com móveis 100% planejados",
-    "Casas individuais (não geminadas), condomínio com apenas 65 casas",
-    "Área gourmet com churrasqueira, integrada ao ambiente da família",
-    "Cozinha planejada com cooktop e coifa",
-    "Estrutura de lazer completa no condomínio",
-    "Placas solares: economia todo mês",
-    "Aceita financiamento"
-  ],
   "fotos": [
     "img/riv_sala.webp",
     "img/riv_living.webp",
@@ -40,7 +7,18 @@
     "img/riv_tv.webp",
     "img/riv_entrada.webp"
   ],
+  "titulo": "Sobrado no Riviera D'Itália",
+  "tipo": "Venda",
+  "local": "Condomínio Riviera D'Itália · Cuiabá",
+  "preco": "R$ 980.000",
+  "area": 170,
+  "suites": 3,
+  "vagas": 2,
+  "extra": "Placas solares",
+  "resumo": "Sobrado todo ampliado e 100% planejado, em condomínio de casas individuais. Aceita financiamento.",
+  "diferenciais": "Sobrado todo ampliado, com móveis 100% planejados\nCasas individuais (não geminadas), condomínio com apenas 65 casas\nÁrea gourmet com churrasqueira, integrada ao ambiente da família\nCozinha planejada com cooktop e coifa\nEstrutura de lazer completa no condomínio\nPlacas solares: economia todo mês\nAceita financiamento",
   "video": "vid/riviera.mp4",
+  "preco_antigo": "R$ 1.100.000",
   "publicado": true,
   "ordem": 2
 }
