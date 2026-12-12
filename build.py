@@ -170,13 +170,29 @@ SHARE_DIALOG = f'''<dialog class="share" id="share" aria-labelledby="share-t">
 </dialog>'''
 
 
+CHAT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 19.5l1.2-3.6A7.5 7.5 0 1 1 8.4 19z"/></svg>'
+CLIP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5h6v2.5H9zM9 11h6M9 15h6"/></g></svg>'
 EXIT_DIALOG = f'''<dialog class="share exit" id="exit" aria-labelledby="exit-t">
   <div class="share-in">
-    <p class="exit-t" id="exit-t">Antes de sair: quer ajuda para achar o imóvel certo?</p>
-    <p class="exit-p">A Cléia responde pessoalmente no WhatsApp. Diga o que procura ou qual imóvel quer vender.</p>
-    <div class="share-acts">
-      <a class="btn" href="{wa('Olá, Cléia! Estava no seu site e queria conversar.')}" target="_blank" rel="noopener" data-x-go>{WA_SVG}<span>Conversar com a Cléia</span></a>
-      <button type="button" class="link link--quiet" data-x-close>Agora não</button>
+    <p class="exit-t" id="exit-t">Ainda não encontrou o imóvel ideal?</p>
+    <p class="exit-p">Posso ajudar você a encontrar a melhor oportunidade!</p>
+    <p class="exit-p">Escolha como prefere ser atendido:</p>
+    <div class="exit-acts">
+      <a class="btn" href="{wa('Olá, Cléia! Estava no seu site e ainda não encontrei o imóvel ideal. Pode me ajudar?')}" target="_blank" rel="noopener" data-x-go>{CHAT_SVG}<span>Falar com a Cléia pelo WhatsApp</span></a>
+      <button type="button" class="btn btn--ghost" data-x-form aria-expanded="false" aria-controls="exit-f">{CLIP_SVG}<span>Quero receber um contato</span></button>
+      <form id="exit-f" class="exit-f" hidden novalidate action="javascript:void 0">
+        <p class="exit-note">Preencha seus dados e eu mesma entrarei em contato com você.</p>
+        <label class="fld">Nome<input name="nome" autocomplete="name" required></label>
+        <label class="fld">Telefone / WhatsApp<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(65) 99999-9999"></label>
+        <fieldset><legend>O que procura?</legend>
+          <label><input type="radio" name="obj" value="comprar" checked><span>Comprar</span></label>
+          <label><input type="radio" name="obj" value="alugar"><span>Alugar</span></label>
+          <label><input type="radio" name="obj" value="investir"><span>Investir</span></label>
+        </fieldset>
+        <label class="consent"><input type="checkbox" name="ok" required><span>Autorizo a Cléia a entrar em contato comigo. Meus dados serão usados apenas para este atendimento.</span></label>
+        <button class="btn" type="submit">Enviar meu contato</button>
+      </form>
+      <button type="button" class="link link--quiet exit-skip" data-x-close>Ou continuar navegando</button>
     </div>
   </div>
 </dialog>'''
@@ -215,9 +231,9 @@ def index():
   <div class="sc-wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Corretora de imóveis · CRECI MT 5597 · SC 63099</p>
-      <h1>Imóveis de alto padrão em Cuiabá e no litoral de Santa Catarina</h1>
-      <p class="lede">Casas, apartamentos, lotes e lançamentos com atendimento direto da Cléia, do primeiro contato à assinatura.</p>
-      <div class="hero-acts"><a class="btn" href="#imoveis">Ver imóveis</a><a class="link" href="#vender">Quero vender meu imóvel {ARROW}</a></div>
+      <h1>Imóveis de alto padrão</h1>
+      <p class="lede">Mais de 15 anos de experiência no mercado imobiliário. Compra, venda, lançamentos e investimentos em Cuiabá e Litoral de Santa Catarina.</p>
+      <div class="hero-acts"><a class="btn btn--light" href="#imoveis">Ver imóveis</a><a class="link" href="#vender">Quero vender meu imóvel {ARROW}</a></div>
     </div>
     <figure class="hero-photo">
       <div class="frame"><img src="img/cleia_hero.webp" alt="Cléia Anicésio segurando um tablet num estande de lançamento" fetchpriority="high" data-sc-parallax="-0.9"></div>
@@ -323,7 +339,7 @@ def page(i):
         badge = f'<span class="more-badge">+{more} fotos</span>' if n == room - 1 and more > 0 else ""
         tiles.append(f'<button type="button" class="tile ph" data-i="{n}" aria-label="Ampliar foto {n + 1} de {len(fotos)}">'
                      f'<img src="{p}{f}" alt="{e(i["titulo"])}, foto {n + 1}" {"fetchpriority=high" if n == 0 else "loading=lazy"}>{badge}</button>')
-    meas = "".join(f"<div><dt>{e(x['rotulo'] or 'destaque')}</dt><dd>{e(x['valor'])}</dd></div>" for x in i["medidas"])
+    meas = " · ".join(f"<b>{e(x['valor'])}</b>" + (f" de área" if x["rotulo"] == "área" else f" {e(x['rotulo'])}" if x["rotulo"] else "") for x in i["medidas"])
     dest = "".join(f"<li>{e(d)}</li>" for d in i["destaques"])
     loc = f'<p class="loc"><b>Localização:</b> {e(i["localizacao"])}</p>' if (i.get("localizacao") or "").strip() else ""
     antigo = f'<s>{e(i["preco_antigo"])}</s>' if i.get("preco_antigo") else ""
@@ -352,7 +368,7 @@ def page(i):
 <section class="sc-wrap prop-body">
   <div class="prop-info" data-sc-in data-sc-stagger="60">
     <p class="prop-sum">{e(i["resumo"])}</p>
-    <dl class="meas">{meas}</dl>
+    <p class="meas-line">{meas}</p>
     <h2>Informações sobre o imóvel</h2>
     <ul class="dest">{dest}</ul>{loc}
   </div>

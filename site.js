@@ -107,16 +107,31 @@ if (lb) {
 
 // Leaving the page (pointer heads to the tab bar, or 40 s idle on a phone): one invite to talk, once per visit
 const exit = document.getElementById('exit');
-if (exit && !sessionStorage.getItem('exitShown')) {
+if (exit) {
   const show = () => {
     if (sessionStorage.getItem('exitShown') || document.querySelector('dialog[open]')) return;
     sessionStorage.setItem('exitShown', '1'); exit.showModal();
   };
-  document.addEventListener('mouseout', ev => { if (!ev.relatedTarget && ev.clientY <= 0) show(); });
-  if (matchMedia('(pointer:coarse)').matches) setTimeout(show, 40000);
+  if (!sessionStorage.getItem('exitShown')) {
+    document.addEventListener('mouseout', ev => { if (!ev.relatedTarget && ev.clientY <= 0) show(); });
+    if (matchMedia('(pointer:coarse)').matches) setTimeout(show, 40000);
+  }
   exit.querySelector('[data-x-close]').addEventListener('click', () => exit.close());
   exit.querySelector('[data-x-go]').addEventListener('click', () => exit.close());
   exit.addEventListener('click', ev => { if (ev.target === exit) exit.close(); });
+  // "Quero receber um contato": name + phone, delivered to Cléia's WhatsApp
+  const xb = exit.querySelector('[data-x-form]'), xf = document.getElementById('exit-f');
+  xb.addEventListener('click', () => { xf.hidden = false; xb.hidden = true; xf.nome.focus(); });
+  xf.ok.addEventListener('change', () => xf.ok.removeAttribute('aria-invalid'));
+  xf.addEventListener('submit', ev => {
+    ev.preventDefault();
+    const bad = [xf.nome, xf.tel, xf.ok].find(i => (i.type === 'checkbox' ? !i.checked : !i.value.trim()) || (i === xf.tel && i.value.replace(/\D/g, '').length < 10));
+    [xf.nome, xf.tel, xf.ok].forEach(i => i === bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'));
+    if (bad) { bad.focus(); return; }
+    const msg = `Olá, Cléia! Vim pelo seu site e quero receber um contato. Nome: ${xf.nome.value.trim()}. Telefone: ${xf.tel.value.trim()}. Procuro: ${xf.obj.value}. Autorizo o contato.`;
+    window.open(`https://wa.me/${WA}?text=` + encodeURIComponent(msg), '_blank', 'noopener');
+    exit.close();
+  });
 }
 
 // Sell form -> WhatsApp
