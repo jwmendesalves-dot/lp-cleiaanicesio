@@ -313,28 +313,41 @@ def page(i):
     url = f"{BASE}imoveis/{i['slug']}/"
     p = "../../"
     fotos = i["fotos"]
-    first = (f'<video muted loop playsinline preload="metadata" poster="{p}{fotos[0]}" data-src="{p}{i["video"]}" aria-label="Vídeo: {e(i["titulo"])}"></video>'
-             if i.get("video") else f'<img src="{p}{fotos[0]}" alt="{e(i["titulo"])}" fetchpriority="high">')
-    rest = "".join(f'<button type="button" class="ph" data-src="{p}{f}"><img src="{p}{f}" alt="{e(i["titulo"])}, foto {n + 2}" loading="lazy"></button>'
-                   for n, f in enumerate(fotos[1:] if i.get("video") is None or not i.get("video") else fotos))
+    zap = wa(f"Olá, Cléia! Tenho interesse no imóvel {i['titulo']}: {url}")
+    # mosaic: video (if any) + photos, five tiles at most; the last one says how many photos are left
+    tiles = ([f'<div class="tile tile--video"><video muted loop playsinline preload="metadata" poster="{p}{fotos[0]}" data-src="{p}{i["video"]}" aria-label="Vídeo: {e(i["titulo"])}"></video></div>']
+             if i.get("video") else [])
+    room = 5 - len(tiles)
+    for n, f in enumerate(fotos[:room]):
+        more = len(fotos) - room
+        badge = f'<span class="more-badge">+{more} fotos</span>' if n == room - 1 and more > 0 else ""
+        tiles.append(f'<button type="button" class="tile ph" data-i="{n}" aria-label="Ampliar foto {n + 1} de {len(fotos)}">'
+                     f'<img src="{p}{f}" alt="{e(i["titulo"])}, foto {n + 1}" {"fetchpriority=high" if n == 0 else "loading=lazy"}>{badge}</button>')
     meas = "".join(f"<div><dt>{e(x['rotulo'] or 'destaque')}</dt><dd>{e(x['valor'])}</dd></div>" for x in i["medidas"])
     dest = "".join(f"<li>{e(d)}</li>" for d in i["destaques"])
     loc = f'<p class="loc"><b>Localização:</b> {e(i["localizacao"])}</p>' if (i.get("localizacao") or "").strip() else ""
     antigo = f'<s>{e(i["preco_antigo"])}</s>' if i.get("preco_antigo") else ""
     others = "\n      ".join(card(o, p) for o in IMOVEIS if o is not i)
+    gallery = json.dumps([p + f for f in fotos])
     return head(f"{i['titulo']} · {i['preco']}", i["resumo"], og_name(i), url, 2) + f'''
 <body class="page-prop">
 {nav(2)}
 <main>
-<section class="sc-wrap prop-top">
-  <a class="back" href="{p}#imoveis">Todos os imóveis</a>
-  <p class="lab-kind">{e(i["tipo"])} · {e(i["local"])}</p>
-  <h1>{e(i["titulo"])}</h1>
-  <p class="prop-price">{antigo}{e(i["preco"])}</p>
-</section>
-<section class="sc-wrap prop-gal">
-  <div class="gal-main">{first}</div>
-  <div class="gal-rest">{rest}</div>
+<section class="prop-hero">
+  <div class="sc-wrap">
+    <a class="back" href="{p}#imoveis">Todos os imóveis</a>
+    <div class="prop-head">
+      <div>
+        <p class="lab-kind">{e(i["tipo"])} · {e(i["local"])}</p>
+        <h1>{e(i["titulo"])}</h1>
+      </div>
+      <div class="prop-head-side">
+        <p class="prop-price">{antigo}{e(i["preco"])}</p>
+        <a class="btn btn--light" href="{zap}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>
+      </div>
+    </div>
+    <div class="mosaic mosaic--{len(tiles)}">{"".join(tiles)}</div>
+  </div>
 </section>
 <section class="sc-wrap prop-body">
   <div class="prop-info" data-sc-in data-sc-stagger="60">
@@ -344,7 +357,9 @@ def page(i):
     <ul class="dest">{dest}</ul>{loc}
   </div>
   <aside class="prop-side">
-    <a class="btn" href="{wa(f"Olá, Cléia! Tenho interesse no imóvel {i['titulo']}: {url}")}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>
+    <div class="agent"><img src="{p}img/cleia_hero.webp" alt="" loading="lazy"><p><b>Cléia Anicésio</b><small>CRECI MT 5597 · SC 63099</small></p></div>
+    <p class="side-price">{antigo}{e(i["preco"])}</p>
+    <a class="btn" href="{zap}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>
     <button type="button" class="btn btn--ghost" {share_attrs(i, p)}>Enviar a um cliente</button>
     <p class="fine">Valores e disponibilidade sujeitos a alteração.</p>
   </aside>
@@ -356,7 +371,13 @@ def page(i):
   </div>
 </section>
 </main>
-<dialog class="lb" id="lb"><img alt="Foto ampliada"><button type="button" aria-label="Fechar">×</button></dialog>
+<dialog class="lb" id="lb" data-fotos='{e(gallery)}' aria-label="Fotos do imóvel">
+  <img alt="Foto ampliada">
+  <p class="lb-count" aria-live="polite"></p>
+  <button type="button" class="lb-x" aria-label="Fechar">×</button>
+  <button type="button" class="lb-nav lb-prev" aria-label="Foto anterior" data-step="-1">{ARROW}</button>
+  <button type="button" class="lb-nav" aria-label="Próxima foto" data-step="1">{ARROW}</button>
+</dialog>
 ''' + foot(2)
 
 

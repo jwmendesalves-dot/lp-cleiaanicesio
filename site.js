@@ -92,8 +92,17 @@ if (dlg) {
 // Gallery lightbox (property pages)
 const lb = document.getElementById('lb');
 if (lb) {
-  document.querySelectorAll('.ph').forEach(p => p.addEventListener('click', () => { lb.querySelector('img').src = p.dataset.src; lb.showModal(); }));
-  lb.addEventListener('click', ev => { if (ev.target === lb || ev.target.tagName === 'BUTTON') lb.close(); });
+  const fotos = JSON.parse(lb.dataset.fotos), img = lb.querySelector('img'), count = lb.querySelector('.lb-count');
+  let at = 0;
+  const show = k => { at = (k + fotos.length) % fotos.length; img.src = fotos[at]; count.textContent = `${at + 1} de ${fotos.length}`; };
+  document.querySelectorAll('.ph').forEach(p => p.addEventListener('click', () => { show(+p.dataset.i); lb.showModal(); }));
+  lb.querySelectorAll('[data-step]').forEach(b => b.addEventListener('click', () => show(at + +b.dataset.step)));
+  lb.querySelector('.lb-x').addEventListener('click', () => lb.close());
+  lb.addEventListener('click', ev => { if (ev.target === lb) lb.close(); });
+  lb.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') show(at + 1); if (ev.key === 'ArrowLeft') show(at - 1); });
+  let tx = 0; // swipe between photos on touch screens
+  lb.addEventListener('touchstart', ev => { tx = ev.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', ev => { const dx = ev.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1)); });
 }
 
 // Leaving the page (pointer heads to the tab bar, or 40 s idle on a phone): one invite to talk, once per visit
