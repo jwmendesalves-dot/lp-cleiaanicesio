@@ -272,8 +272,8 @@ fieldset input:focus-visible + span{outline:2px solid var(--sc-accent);outline-o
 }
 .exit .share-in{max-height:calc(100svh - 2rem);overflow-y:auto}
 
-.dream img{display:block;width:100%;height:auto;aspect-ratio:1600/533;object-fit:cover}
-@media (max-width:640px){.dream img{aspect-ratio:4/3;object-position:30% 50%}}
+.dream img{display:block;width:100%;height:clamp(180px,22vw,340px);object-fit:cover;object-position:50% 20%}
+@media (max-width:640px){.dream img{height:200px;object-position:22% 30%}}
 .foot{background:#f6f2ea;color:var(--band-ink);padding-block:3.5rem 2rem;border-top:1px solid var(--band-tile)}
 .foot-grid{display:grid;grid-template-columns:200px 1.4fr 1fr 1fr;gap:2.5rem;align-items:start}
 .foot-logo img{display:block;width:100%;height:auto}
