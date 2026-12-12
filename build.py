@@ -51,6 +51,12 @@ def web_image(p, mark=True):
 
 assert local_path("/img/a.jpg") == "img/a.jpg" and local_path(BASE + "vid/b.mp4") == "vid/b.mp4"
 
+def v(rel):
+    """rel?v=<content hash>: Pages caches files for 10 min, so a changed file gets a new URL on every publish."""
+    import hashlib
+    return f"{rel}?v={hashlib.md5(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:8]}"
+
+
 def num(v):
     """CMS numbers arrive as int/float or empty; show 160 not 160.0, keep text as typed."""
     if v in (None, ""):
@@ -123,8 +129,8 @@ def head(title, desc, og, url, depth):
 <meta property="og:url" content="{url}">
 <meta name="theme-color" content="#fbfaf8">
 {FONTS}
-<link rel="stylesheet" href="{p}scrollcraft.css">
-<link rel="stylesheet" href="{p}site.css">
+<link rel="stylesheet" href="{p}{v('scrollcraft.css')}">
+<link rel="stylesheet" href="{p}{v('site.css')}">
 </head>'''
 
 
@@ -225,8 +231,8 @@ def foot(depth):
 </footer>
 {SHARE_DIALOG}
 {EXIT_DIALOG}
-<script src="{p}scrollcraft.js" defer></script>
-<script src="{p}site.js" defer></script>
+<script src="{p}{v('scrollcraft.js')}" defer></script>
+<script src="{p}{v('site.js')}" defer></script>
 </body></html>'''
 
 
@@ -251,7 +257,7 @@ def index():
       <div class="hero-acts"><a class="btn btn--light btn--wide" href="#imoveis">Conheça as oportunidades</a><a class="link" href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">Falar com Cléia pelo WhatsApp {ARROW}</a></div>
     </div>
     <figure class="hero-photo">
-      <div class="frame"><img src="img/cleia_hero.webp" alt="Cléia Anicésio segurando um tablet num estande de lançamento" fetchpriority="high" data-sc-parallax="-0.9"></div>
+      <div class="frame"><img src="{v('img/cleia_hero.webp')}" alt="Cléia Anicésio segurando um tablet num estande de lançamento" fetchpriority="high" data-sc-parallax="-0.9"></div>
     </figure>
   </div>
 </section>
@@ -304,7 +310,7 @@ def index():
 <section class="about" id="sobre" data-sc-act="flow">
   <div class="sc-wrap about-grid">
     <figure class="about-photo" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42">
-      <img src="img/cleia_sobre.webp" alt="Cléia Anicésio sentada no lounge de um lançamento" loading="lazy" data-sc-parallax="-0.8">
+      <img src="{v('img/cleia_sobre.webp')}" alt="Cléia Anicésio sentada no lounge de um lançamento" loading="lazy" data-sc-parallax="-0.8">
     </figure>
     <div class="about-copy" data-sc-in data-sc-stagger="70">
       <h2>Sobre a Cléia</h2>
@@ -387,7 +393,7 @@ def page(i):
     <ul class="dest">{dest}</ul>{loc}
   </div>
   <aside class="prop-side">
-    <div class="agent"><img src="{p}img/cleia_hero.webp" alt="" loading="lazy"><p><b>Cléia Anicésio</b><small>CRECI MT 5597 · SC 63099</small></p></div>
+    <div class="agent"><img src="{p}{v('img/cleia_hero.webp')}" alt="" loading="lazy"><p><b>Cléia Anicésio</b><small>CRECI MT 5597 · SC 63099</small></p></div>
     <p class="side-price">{antigo}{e(i["preco"])}</p>
     <a class="btn" href="{zap}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>
     <button type="button" class="btn btn--ghost" {share_attrs(i, p)}>Enviar a um cliente</button>
