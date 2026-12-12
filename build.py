@@ -118,7 +118,7 @@ def nav(depth):
     p = "../" * depth
     return f'''<header class="bar" data-bar>
   <a class="mark" href="{p or './'}">Cléia Anicésio<small>Corretora de imóveis</small></a>
-  <nav aria-label="Seções"><a href="{p}#imoveis">Imóveis</a><a href="{p}#sobre">Sobre</a><a href="{p}#contato">Contato</a></nav>
+  <nav aria-label="Seções"><a href="{p}#imoveis">Imóveis</a><a href="{p}#vender">Vender meu imóvel</a><a href="{p}#sobre">Sobre</a><a href="{p}#contato">Contato</a></nav>
   <a class="btn btn--sm" href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">{WA_SVG}<span>Falar no WhatsApp</span></a>
 </header>'''
 
@@ -170,6 +170,18 @@ SHARE_DIALOG = f'''<dialog class="share" id="share" aria-labelledby="share-t">
 </dialog>'''
 
 
+EXIT_DIALOG = f'''<dialog class="share exit" id="exit" aria-labelledby="exit-t">
+  <div class="share-in">
+    <p class="exit-t" id="exit-t">Antes de sair: quer ajuda para achar o imóvel certo?</p>
+    <p class="exit-p">A Cléia responde pessoalmente no WhatsApp. Diga o que procura ou qual imóvel quer vender.</p>
+    <div class="share-acts">
+      <a class="btn" href="{wa('Olá, Cléia! Estava no seu site e queria conversar.')}" target="_blank" rel="noopener" data-x-go>{WA_SVG}<span>Conversar com a Cléia</span></a>
+      <button type="button" class="link link--quiet" data-x-close>Agora não</button>
+    </div>
+  </div>
+</dialog>'''
+
+
 def foot(depth):
     p = "../" * depth
     return f'''<footer class="foot">
@@ -181,6 +193,7 @@ def foot(depth):
   </div>
 </footer>
 {SHARE_DIALOG}
+{EXIT_DIALOG}
 <script src="{p}scrollcraft.js" defer></script>
 <script src="{p}site.js" defer></script>
 </body></html>'''
@@ -191,8 +204,8 @@ def index():
     tipos = [t for t in ["Venda", "Locação", "Lançamento", "Investimento"] if any(i["tipo"] == t for i in IMOVEIS)]
     chips = '<button type="button" aria-pressed="true" data-f="">Todos</button>' + "".join(
         f'<button type="button" aria-pressed="false" data-f="{t}">{t}</button>' for t in tipos)
-    return head("Cléia Anicésio · Imóveis de alto padrão em Cuiabá",
-                "Casas, apartamentos e lançamentos em Cuiabá, com a corretora Cléia Anicésio (CRECI MT 5597).",
+    return head("Cléia Anicésio · Imóveis de alto padrão em Cuiabá e no litoral de SC",
+                "Casas, apartamentos, lotes e lançamentos em Cuiabá e no litoral de Santa Catarina, com a corretora Cléia Anicésio.",
                 "og/cleia.jpg", BASE, 0) + f'''
 <body>
 {nav(0)}
@@ -201,10 +214,10 @@ def index():
 <section class="hero" data-sc-act="flow">
   <div class="sc-wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Corretora de imóveis · CRECI MT 5597</p>
-      <h1>Imóveis de alto padrão em Cuiabá</h1>
-      <p class="lede">Casas, apartamentos e lançamentos com atendimento direto da Cléia, do primeiro contato à assinatura.</p>
-      <div class="hero-acts"><a class="btn" href="#imoveis">Ver imóveis</a><a class="link" href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">Falar no WhatsApp {ARROW}</a></div>
+      <p class="eyebrow">Corretora de imóveis · CRECI MT 5597 · SC 63099</p>
+      <h1>Imóveis de alto padrão em Cuiabá e no litoral de Santa Catarina</h1>
+      <p class="lede">Casas, apartamentos, lotes e lançamentos com atendimento direto da Cléia, do primeiro contato à assinatura.</p>
+      <div class="hero-acts"><a class="btn" href="#imoveis">Ver imóveis</a><a class="link" href="#vender">Quero vender meu imóvel {ARROW}</a></div>
     </div>
     <figure class="hero-photo">
       <div class="frame"><img src="img/cleia_hero.webp" alt="Cléia Anicésio segurando um tablet num estande de lançamento" fetchpriority="high" data-sc-parallax="-0.9"></div>
@@ -220,13 +233,16 @@ def index():
   </div>
 </section>
 
-<section class="show" id="imoveis" data-sc-act="pan" data-sc-span="{len(IMOVEIS) + 1.5}">
-  <div data-sc-stage class="sc-stage show-stage">
+<section class="show" id="imoveis">
+  <div class="show-stage">
     <div class="show-head sc-wrap">
-      <h2>Imóveis disponíveis</h2>
+      <div><h2>Imóveis disponíveis</h2><p class="show-sub">Arraste para o lado para ver os imóveis</p></div>
       <div class="chips" role="group" aria-label="Filtrar por tipo">{chips}</div>
     </div>
-    <div class="rail" data-sc-pan="0.04" id="rail">
+    <div class="rail-wrap">
+    <button type="button" class="rail-btn rail-btn--prev" aria-label="Imóveis anteriores" data-rail="-1">{ARROW}</button>
+    <button type="button" class="rail-btn" aria-label="Próximos imóveis" data-rail="1">{ARROW}</button>
+    <div class="rail" id="rail" tabindex="0" aria-label="Imóveis, role para o lado">
       {cards}
       <aside class="rail-end">
         <p>Procura algo que não está aqui?</p>
@@ -234,6 +250,23 @@ def index():
         <a class="btn" href="{wa('Olá, Cléia! Procuro um imóvel e gostaria da sua ajuda.')}" target="_blank" rel="noopener">Falar no WhatsApp</a>
       </aside>
     </div>
+    </div>
+  </div>
+</section>
+
+<section class="sell" id="vender">
+  <div class="sc-wrap sell-grid">
+    <div class="sell-copy" data-sc-in data-sc-stagger="70">
+      <h2>Quero vender meu imóvel</h2>
+      <p>Conte qual é o imóvel e onde fica. A Cléia avalia, indica o valor de mercado e cuida da divulgação para compradores qualificados.</p>
+    </div>
+    <form id="fv" class="form" novalidate data-sc-in>
+      <label class="fld">Tipo de imóvel<select name="tipo"><option>Casa</option><option>Casa em condomínio</option><option>Apartamento</option><option>Lote em condomínio</option><option>Área para incorporação</option><option>Sala comercial</option><option>Outro</option></select></label>
+      <label class="fld">Bairro, condomínio ou cidade<input name="onde" autocomplete="off"></label>
+      <label class="fld">Valor que você imagina (opcional)<input name="valor" inputmode="numeric" placeholder="Ex.: R$ 900 mil"></label>
+      <label class="fld">Seu nome<input name="nome" autocomplete="name" required></label>
+      <button class="btn" type="submit">{WA_SVG}<span>Enviar no WhatsApp</span></button>
+    </form>
   </div>
 </section>
 
@@ -254,6 +287,7 @@ def index():
 <section class="contact" id="contato">
   <div class="sc-wrap contact-grid">
     <div class="contact-copy" data-sc-in data-sc-stagger="70">
+      <figure class="contact-photo"><img src="img/cleia_mesa.webp" alt="Cléia Anicésio sorrindo num apartamento decorado" loading="lazy"></figure>
       <h2>Conte o que você procura</h2>
       <p>Responda três perguntas. A mensagem chega pronta no WhatsApp da Cléia.</p>
       <p class="contact-direct"><a href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">(65) 99945-7413</a></p>
@@ -264,7 +298,7 @@ def index():
         <label><input type="radio" name="obj" value="alugar"><span>Alugar</span></label>
         <label><input type="radio" name="obj" value="investir"><span>Investir</span></label>
       </fieldset>
-      <label class="fld">Tipo de imóvel<select name="tipo"><option>Casa em condomínio</option><option>Apartamento</option><option>Sobrado</option><option>Terreno</option><option>Ainda não sei</option></select></label>
+      <label class="fld">Tipo de imóvel<select name="tipo"><option>Casa em condomínio</option><option>Casa</option><option>Apartamento</option><option>Lote em condomínio</option><option>Área para incorporação</option><option>Sala comercial</option><option>Ainda não sei</option></select></label>
       <label class="fld">Faixa de valor<select name="faixa"><option>Até R$ 500 mil</option><option>R$ 500 mil a 1 milhão</option><option>R$ 1 a 2 milhões</option><option>Acima de R$ 2 milhões</option><option>Prefiro conversar</option></select></label>
       <label class="fld">Seu nome<input name="nome" autocomplete="name" required></label>
       <button class="btn" type="submit">{WA_SVG}<span>Enviar no WhatsApp</span></button>
@@ -285,6 +319,7 @@ def page(i):
                    for n, f in enumerate(fotos[1:] if i.get("video") is None or not i.get("video") else fotos))
     meas = "".join(f"<div><dt>{e(x['rotulo'] or 'destaque')}</dt><dd>{e(x['valor'])}</dd></div>" for x in i["medidas"])
     dest = "".join(f"<li>{e(d)}</li>" for d in i["destaques"])
+    loc = f'<p class="loc"><b>Localização:</b> {e(i["localizacao"])}</p>' if (i.get("localizacao") or "").strip() else ""
     antigo = f'<s>{e(i["preco_antigo"])}</s>' if i.get("preco_antigo") else ""
     others = "\n      ".join(card(o, p) for o in IMOVEIS if o is not i)
     return head(f"{i['titulo']} · {i['preco']}", i["resumo"], og_name(i), url, 2) + f'''
@@ -305,8 +340,8 @@ def page(i):
   <div class="prop-info" data-sc-in data-sc-stagger="60">
     <p class="prop-sum">{e(i["resumo"])}</p>
     <dl class="meas">{meas}</dl>
-    <h2>Destaques</h2>
-    <ul class="dest">{dest}</ul>
+    <h2>Informações sobre o imóvel</h2>
+    <ul class="dest">{dest}</ul>{loc}
   </div>
   <aside class="prop-side">
     <a class="btn" href="{wa(f"Olá, Cléia! Tenho interesse no imóvel {i['titulo']}: {url}")}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>
@@ -315,7 +350,7 @@ def page(i):
   </aside>
 </section>
 <section class="more">
-  <h2 class="sc-wrap">Outros imóveis</h2>
+  <h2 class="sc-wrap">Outras sugestões, talvez você goste</h2>
   <div class="row">
       {others}
   </div>

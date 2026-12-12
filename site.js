@@ -17,8 +17,44 @@ document.querySelectorAll('.chips').forEach(group => group.addEventListener('cli
   group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   let k = 0;
   props.forEach(p => { p.hidden = !!b.dataset.f && p.dataset.tipo !== b.dataset.f; if (!p.hidden) p.style.setProperty('--k', k++); });
-  dispatchEvent(new Event('resize')); // the engine re-measures the rail's travel
+  if (rail) { rail.scrollTo({ left: 0 }); arrows(); }
 }));
+
+// Showroom rail: drag with the mouse (touch scrolls natively), arrows step one card
+const rail = document.getElementById('rail');
+const arrows = () => {
+  if (!rail) return;
+  const max = rail.scrollWidth - rail.clientWidth - 2;
+  document.querySelectorAll('[data-rail]').forEach(b => b.disabled = b.dataset.rail < 0 ? rail.scrollLeft <= 2 : rail.scrollLeft >= max);
+};
+if (rail) {
+  let x0 = 0, s0 = 0, moved = false, down = false;
+  rail.addEventListener('pointerdown', ev => {
+    if (ev.pointerType !== 'mouse' || ev.button) return;
+    down = true; moved = false; x0 = ev.clientX; s0 = rail.scrollLeft;
+  });
+  addEventListener('pointermove', ev => {
+    if (!down) return;
+    const dx = ev.clientX - x0;
+    if (!moved && Math.abs(dx) > 5) { moved = true; rail.classList.add('is-drag'); }
+    if (moved) rail.scrollLeft = s0 - dx;
+  });
+  addEventListener('pointerup', () => {
+    if (!down) return; down = false;
+    if (!moved) return;
+    rail.classList.remove('is-drag');
+    // land on the nearest card once the drag ends
+    const card = [...rail.children].filter(c => !c.hidden).reduce((a, c) => Math.abs(c.offsetLeft - rail.offsetLeft - rail.scrollLeft) < Math.abs(a.offsetLeft - rail.offsetLeft - rail.scrollLeft) ? c : a);
+    rail.scrollTo({ left: card.offsetLeft - rail.offsetLeft - parseFloat(getComputedStyle(rail).paddingLeft), behavior: reduce ? 'auto' : 'smooth' });
+  });
+  rail.addEventListener('click', ev => { if (moved) { ev.preventDefault(); ev.stopPropagation(); moved = false; } }, true);
+  document.querySelectorAll('[data-rail]').forEach(b => b.addEventListener('click', () => {
+    const step = (rail.querySelector('.prop:not([hidden])')?.offsetWidth || 300) + 32;
+    rail.scrollBy({ left: step * b.dataset.rail, behavior: reduce ? 'auto' : 'smooth' });
+  }));
+  rail.addEventListener('scroll', arrows, { passive: true });
+  addEventListener('resize', arrows); arrows();
+}
 
 // Property videos load and play only while on screen
 const vio = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting }) => {
@@ -59,6 +95,33 @@ if (lb) {
   document.querySelectorAll('.ph').forEach(p => p.addEventListener('click', () => { lb.querySelector('img').src = p.dataset.src; lb.showModal(); }));
   lb.addEventListener('click', ev => { if (ev.target === lb || ev.target.tagName === 'BUTTON') lb.close(); });
 }
+
+// Leaving the page (pointer heads to the tab bar, or 40 s idle on a phone): one invite to talk, once per visit
+const exit = document.getElementById('exit');
+if (exit && !sessionStorage.getItem('exitShown')) {
+  const show = () => {
+    if (sessionStorage.getItem('exitShown') || document.querySelector('dialog[open]')) return;
+    sessionStorage.setItem('exitShown', '1'); exit.showModal();
+  };
+  document.addEventListener('mouseout', ev => { if (!ev.relatedTarget && ev.clientY <= 0) show(); });
+  if (matchMedia('(pointer:coarse)').matches) setTimeout(show, 40000);
+  exit.querySelector('[data-x-close]').addEventListener('click', () => exit.close());
+  exit.querySelector('[data-x-go]').addEventListener('click', () => exit.close());
+  exit.addEventListener('click', ev => { if (ev.target === exit) exit.close(); });
+}
+
+// Sell form -> WhatsApp
+const fv = document.getElementById('fv');
+if (fv) fv.addEventListener('submit', ev => {
+  ev.preventDefault();
+  const d = new FormData(fv), nome = fv.nome;
+  if (!d.get('nome').trim()) { nome.setAttribute('aria-invalid', 'true'); nome.focus(); return; }
+  nome.removeAttribute('aria-invalid');
+  const onde = d.get('onde').trim(), valor = d.get('valor').trim();
+  const msg = `Olá, Cléia! Sou ${d.get('nome').trim()} e quero vender meu imóvel: ${d.get('tipo').toLowerCase()}` +
+    (onde ? `, em ${onde}` : '') + (valor ? `. Valor que imagino: ${valor}` : '') + '. Pode me ajudar?';
+  window.open(`https://wa.me/${WA}?text=` + encodeURIComponent(msg), '_blank', 'noopener');
+});
 
 // Contact form -> WhatsApp
 const form = document.getElementById('f');

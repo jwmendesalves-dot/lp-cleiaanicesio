@@ -16,9 +16,10 @@
   "vagas": 2,
   "extra": "Placas solares",
   "resumo": "Sobrado todo ampliado e 100% planejado, em condomínio de casas individuais. Aceita financiamento.",
-  "diferenciais": "Sobrado todo ampliado, com móveis 100% planejados\nCasas individuais (não geminadas), condomínio com apenas 65 casas\nÁrea gourmet com churrasqueira, integrada ao ambiente da família\nCozinha planejada com cooktop e coifa\nEstrutura de lazer completa no condomínio\nPlacas solares: economia todo mês\nAceita financiamento",
+  "diferenciais": "Sobrado todo ampliado, com móveis 100% planejados\nPlacas solares que geram 1.500 kWh por mês\nÁrea gourmet com churrasqueira, integrada ao ambiente da família\nCasas individuais (não geminadas), condomínio com apenas 65 casas\nCozinha planejada com cooktop e coifa\nEstrutura de lazer completa no condomínio\nAceita financiamento",
   "video": "vid/riviera.mp4",
   "preco_antigo": "R$ 1.100.000",
   "publicado": true,
-  "ordem": 2
+  "ordem": 2,
+  "localizacao": "Região do Parque Tia Nair, Cuiabá"
 }

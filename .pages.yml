@@ -88,9 +88,13 @@ content:
         type: text
         description: Uma ou duas frases sobre o imóvel. Aparece no topo da página e na prévia do WhatsApp.
       - name: diferenciais
-        label: Diferenciais (um por linha)
+        label: Informações sobre o imóvel (uma por linha)
         type: text
-        description: 'Escreva cada diferencial numa linha. Ex.: Cozinha planejada'
+        description: 'Escreva cada informação numa linha. Ex.: Placas solares que geram 1.500 kWh por mês'
+      - name: localizacao
+        label: Localização (opcional)
+        type: string
+        description: 'Ex.: Região do Parque Tia Nair'
       - name: video
         label: Vídeo curto (opcional)
         type: file
