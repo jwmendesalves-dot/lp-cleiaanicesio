@@ -122,8 +122,6 @@ s{color:var(--sc-ink-soft);font-weight:400;margin-right:.5rem;font-size:.85em}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
 .contact-copy{display:grid;gap:1rem;align-content:start}
 .contact-copy h2{margin:0}
-.contact-photo{margin:0 0 .6rem;width:min(100%,22rem);aspect-ratio:1;overflow:hidden;border-radius:var(--r);background:var(--sc-canvas)}
-.contact-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .contact-copy p{color:var(--sc-ink-soft);max-width:30ch}
 .contact-direct a{font:500 1.5rem/1 var(--sc-font-display);color:var(--sc-ink);text-decoration:none;letter-spacing:-.01em}
 .form{display:grid;gap:1.1rem;background:var(--sc-canvas);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.25rem,3vw,2rem)}

@@ -318,7 +318,6 @@ def index():
 <section class="contact" id="contato">
   <div class="sc-wrap contact-grid">
     <div class="contact-copy" data-sc-in data-sc-stagger="70">
-      <figure class="contact-photo"><img src="img/cleia_mesa.webp" alt="Cléia Anicésio sorrindo num apartamento decorado" loading="lazy"></figure>
       <h2>Conte o que você procura</h2>
       <p>Responda três perguntas. A mensagem chega pronta no WhatsApp da Cléia.</p>
       <p class="contact-direct"><a href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">(65) 99945-7413</a></p>
