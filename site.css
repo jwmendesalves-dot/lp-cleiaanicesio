@@ -125,10 +125,16 @@ s{color:var(--sc-ink-soft);font-weight:400;margin-right:.5rem;font-size:.85em}
 .about-copy h2{margin-bottom:.4rem}
 .about-copy p{color:var(--sc-ink-soft);font-size:1.06rem;line-height:1.65}
 .about-copy strong{color:var(--sc-ink);font-weight:600}
-.about-quote{margin-top:.4rem;padding:1.1rem 1.3rem;border-left:3px solid var(--band-accent);background:var(--band);border-radius:0 var(--r) var(--r) 0;color:var(--band-ink)!important;font:500 1.15rem/1.45 var(--sc-font-display)!important}
+.about-quote{margin:.4rem 0 0;padding:1.1rem 1.3rem;border-left:3px solid var(--band-accent);background:var(--band);border-radius:0 var(--r) var(--r) 0;color:var(--band-ink)!important;font:500 1.15rem/1.45 var(--sc-font-display)!important}
 
 /* contact: the close holds */
-.contact{background:var(--sc-surface);padding-block:var(--sc-section)}
+.contact{position:relative;isolation:isolate;background:#1d1915 var(--bg) center 45%/cover no-repeat;padding-block:var(--sc-section)}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(24,19,15,.82) 0%,rgba(24,19,15,.55) 50%,rgba(24,19,15,.2) 100%)}
+.contact .contact-copy h2,.contact .contact-direct a{color:#fbf7f1}
+.contact .contact-copy p{color:rgba(251,247,241,.85)}
+.contact .form{background:#fbf7f1;border-color:transparent;box-shadow:0 24px 48px -20px rgba(0,0,0,.5)}
+.form-h{margin:0;font:600 1.25rem/1.2 var(--sc-font-display);color:var(--sc-ink)}
+.fld select[aria-invalid=true]{border-color:#b3261e}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
 .contact-copy{display:grid;gap:1rem;align-content:start}
 .contact-copy h2{margin:0}
@@ -145,7 +151,7 @@ fieldset input:focus-visible + span{outline:2px solid var(--sc-accent);outline-o
 .fld{display:grid;gap:.4rem;font-size:.85rem;color:var(--sc-ink-soft)}
 .fld input,.fld select{font:400 1rem var(--sc-font-text);color:var(--sc-ink);background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:.8rem .9rem;min-height:48px}
 .fld input:focus,.fld select:focus{border-color:var(--sc-ink);outline:none}
-.fld input[aria-invalid=true]{border-color:#b3261e}
+.fld input[aria-invalid=true],.fld select[aria-invalid=true]{border-color:#b3261e}
 
 .fine{font-size:.8rem;color:var(--sc-ink-soft)}
 
@@ -287,3 +293,6 @@ fieldset input:focus-visible + span{outline:2px solid var(--sc-accent);outline-o
 .foot-bar p{margin:0}
 @media (max-width:900px){.foot-grid{grid-template-columns:160px 1fr}}
 @media (max-width:560px){.foot-grid{grid-template-columns:1fr}.foot-logo{width:140px}}
+.about-quote p{margin:0}
+.about-quote cite{display:block;margin-top:.6rem;font:600 .78rem/1 var(--sc-font-text);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--band-accent)}
+@media (max-width:760px){.contact::before{background:rgba(24,19,15,.68)}}

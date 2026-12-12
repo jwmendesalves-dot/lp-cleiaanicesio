@@ -149,11 +149,13 @@ if (fv) fv.addEventListener('submit', ev => {
 
 // Contact form -> WhatsApp
 const form = document.getElementById('f');
+if (form) form.addEventListener('change', e => e.target.removeAttribute('aria-invalid'));
 if (form) form.addEventListener('submit', ev => {
   ev.preventDefault();
-  const d = new FormData(form), nome = form.nome;
-  if (!d.get('nome').trim()) { nome.setAttribute('aria-invalid', 'true'); nome.focus(); return; }
-  nome.removeAttribute('aria-invalid');
+  const d = new FormData(form);
+  const bad = [form.tipo, form.faixa, form.nome].filter(el => !(d.get(el.name) || '').trim());
+  [form.tipo, form.faixa, form.nome].forEach(el => bad.includes(el) ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid'));
+  if (bad.length) { bad[0].focus(); return; }
   const msg = `Olá, Cléia! Sou ${d.get('nome').trim()}. Quero ${d.get('obj')}: ${d.get('tipo').toLowerCase()}, faixa ${d.get('faixa')}. Pode me mostrar opções?`;
   window.open(`https://wa.me/${WA}?text=` + encodeURIComponent(msg), '_blank', 'noopener');
 });

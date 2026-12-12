@@ -363,27 +363,28 @@ def index():
       <p>Com passagens por grandes construtoras, como Plaenge, Vanguard e Dallo, acumula experiência em operações comerciais com VGV superior a R$ 300 milhões ao ano.</p>
       <p>Atua em Mato Grosso e Santa Catarina, conectando pessoas a oportunidades de compra, venda, locação e investimento imobiliário.</p>
       <p>É também mentora do <strong>Projeto Elas no Imóvel</strong>, ao lado das corretoras Carol Flores e Alessandra Lima, iniciativa voltada ao fortalecimento, desenvolvimento e protagonismo feminino no mercado imobiliário.</p>
-      <p class="about-quote">Seu propósito é unir experiência, estratégia e relacionamento para transformar oportunidades em grandes negócios.</p>
+      <blockquote class="about-quote"><p>Mais do que intermediar imóveis, conecto pessoas a oportunidades e transformo negócios em conquistas.</p><cite>Cléia Anicésio</cite></blockquote>
     </div>
   </div>
 </section>
 
-<section class="contact" id="contato">
+<section class="contact" id="contato" style="--bg:url('{v('img/escada.webp')}')">
   <div class="sc-wrap contact-grid">
     <div class="contact-copy" data-sc-in data-sc-stagger="70">
-      <h2>Conte o que você procura</h2>
-      <p>Responda três perguntas. A mensagem chega pronta no WhatsApp da Cléia.</p>
+      <h2>O imóvel certo começa com uma boa escolha.</h2>
+      <p>Me conte um pouco sobre seus planos. Vou selecionar oportunidades que combinam com o que você procura.</p>
       <p class="contact-direct"><a href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">(65) 99945-7413</a></p>
     </div>
     <form id="f" class="form" novalidate data-sc-in>
-      <fieldset><legend>Quero</legend>
+      <p class="form-h">Como posso ajudar você?</p>
+      <fieldset><legend>Selecione seu objetivo</legend>
         <label><input type="radio" name="obj" value="comprar" checked><span>Comprar</span></label>
         <label><input type="radio" name="obj" value="alugar"><span>Alugar</span></label>
         <label><input type="radio" name="obj" value="investir"><span>Investir</span></label>
       </fieldset>
-      <label class="fld">Tipo de imóvel<select name="tipo"><option>Casa em condomínio</option><option>Casa</option><option>Apartamento</option><option>Lote em condomínio</option><option>Área para incorporação</option><option>Sala comercial</option><option>Ainda não sei</option></select></label>
-      <label class="fld">Faixa de valor<select name="faixa"><option>Até R$ 500 mil</option><option>R$ 500 mil a 1 milhão</option><option>R$ 1 a 2 milhões</option><option>Acima de R$ 2 milhões</option><option>Prefiro conversar</option></select></label>
-      <label class="fld">Seu nome<input name="nome" autocomplete="name" required></label>
+      <label class="fld">Qual imóvel você procura?<select name="tipo" required><option value="" selected disabled>Selecione o tipo de imóvel</option><option>Casa em condomínio</option><option>Casa</option><option>Apartamento</option><option>Lote em condomínio</option><option>Área para incorporação</option><option>Sala comercial</option><option>Ainda não sei</option></select></label>
+      <label class="fld">Qual faixa de investimento?<select name="faixa" required><option value="" selected disabled>Selecione uma faixa de valor</option><option>Até R$ 500 mil</option><option>R$ 500 mil a 1 milhão</option><option>R$ 1 a 2 milhões</option><option>Acima de R$ 2 milhões</option><option>Prefiro conversar</option></select></label>
+      <label class="fld">Como posso chamar você?<input name="nome" autocomplete="name" required></label>
       <button class="btn" type="submit">{WA_SVG}<span>Enviar no WhatsApp</span></button>
     </form>
   </div>
