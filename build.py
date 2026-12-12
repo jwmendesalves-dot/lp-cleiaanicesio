@@ -17,21 +17,35 @@ def local_path(p):
     return p.lstrip("/")
 
 
-def web_image(p):
-    """Phone uploads (jpg/png, often 4000px) get a 1600px WebP copy in img/_web/; WebP is used as is."""
-    if p.lower().endswith(".webp"):
-        return p
+MARK = os.path.join(ROOT, "img", "marca", "elas-no-imovel.png")   # watermark "Elas no Imóvel" (white, transparent)
+MARK_V = "m1"   # bump when the watermark look changes, so cached copies are redone
+
+
+def web_image(p, mark=True):
+    """Every listing photo gets a 1600px WebP copy in img/_web/ with the Elas no Imóvel watermark
+    in the middle; the original upload stays untouched. mark=False when the photo already has it."""
     try:
-        from PIL import Image, ImageOps
+        from PIL import Image, ImageOps, ImageFilter
     except ImportError:
         return p
-    out = os.path.join("img", "_web", os.path.splitext(os.path.basename(p))[0] + ".webp")
+    stem = os.path.splitext(os.path.basename(p))[0]
+    out = os.path.join("img", "_web", f"{stem}-{MARK_V if mark else 'o'}.webp")
     src, dst = os.path.join(ROOT, p), os.path.join(ROOT, out)
-    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
-        im.thumbnail((1600, 1600), Image.LANCZOS)
-        im.save(dst, "WEBP", quality=82, method=6)
+    if os.path.exists(dst) and os.path.getmtime(dst) >= max(os.path.getmtime(src), os.path.getmtime(MARK)):
+        return out
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    im.thumbnail((1600, 1600), Image.LANCZOS)
+    if mark:
+        side = int(min(im.size) * .42)
+        logo = Image.open(MARK).convert("RGBA").resize((side, side), Image.LANCZOS)
+        a = logo.getchannel("A")
+        pos = ((im.width - side) // 2, (im.height - side) // 2)
+        # soft dark halo first so the white mark still reads on white walls
+        halo = Image.new("RGBA", logo.size, (0, 0, 0, 0)); halo.putalpha(a.filter(ImageFilter.GaussianBlur(side / 120)).point(lambda v: v * .22))
+        logo.putalpha(a.point(lambda v: v * .42))
+        base = im.convert("RGBA"); base.alpha_composite(halo, pos); base.alpha_composite(logo, pos); im = base.convert("RGB")
+    im.save(dst, "WEBP", quality=82, method=6)
     return out
 
 
@@ -70,7 +84,7 @@ for fn in sorted(os.listdir(folder)):
     i.setdefault("preco_antigo", ""); i.setdefault("local", ""); i.setdefault("resumo", "")
     i["medidas"] = medidas(i)
     i["destaques"] = [l.strip(" -•\t") for l in (i.get("diferenciais") or "").splitlines() if l.strip(" -•\t")]
-    i["fotos"] = [web_image(local_path(f)) for f in (i.get("fotos") or []) if f]
+    i["fotos"] = [web_image(local_path(f), not i.get("ja_tem_marca")) for f in (i.get("fotos") or []) if f]
     i["video"] = local_path(i.get("video"))
     assert i.get("titulo") and i["fotos"], f"imóvel sem título ou sem foto: {fn}"
     IMOVEIS.append(i)
@@ -184,10 +198,11 @@ EXIT_DIALOG = f'''<dialog class="share exit" id="exit" aria-labelledby="exit-t">
         <p class="exit-note">Preencha seus dados e eu mesma entrarei em contato com você.</p>
         <label class="fld">Nome<input name="nome" autocomplete="name" required></label>
         <label class="fld">Telefone / WhatsApp<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(65) 99999-9999"></label>
-        <fieldset><legend>O que procura?</legend>
+        <fieldset><legend>O que você deseja?</legend>
           <label><input type="radio" name="obj" value="comprar" checked><span>Comprar</span></label>
           <label><input type="radio" name="obj" value="alugar"><span>Alugar</span></label>
           <label><input type="radio" name="obj" value="investir"><span>Investir</span></label>
+          <label><input type="radio" name="obj" value="vender meu imóvel"><span>Vender meu imóvel</span></label>
         </fieldset>
         <label class="consent"><input type="checkbox" name="ok" required><span>Autorizo a Cléia a entrar em contato comigo. Meus dados serão usados apenas para este atendimento.</span></label>
         <button class="btn" type="submit">Enviar meu contato</button>

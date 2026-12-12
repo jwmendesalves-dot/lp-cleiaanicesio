@@ -95,6 +95,11 @@ content:
         label: Localização (opcional)
         type: string
         description: 'Ex.: Região do Parque Tia Nair'
+      - name: ja_tem_marca
+        label: As fotos já têm a marca d'água?
+        type: boolean
+        default: false
+        description: Deixe desligado. O site coloca a marca Elas no Imóvel sozinho. Ligue só se as fotos já vierem com a marca.
       - name: video
         label: Vídeo curto (opcional)
         type: file

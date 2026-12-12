@@ -128,7 +128,7 @@ if (exit) {
     const bad = [xf.nome, xf.tel, xf.ok].find(i => (i.type === 'checkbox' ? !i.checked : !i.value.trim()) || (i === xf.tel && i.value.replace(/\D/g, '').length < 10));
     [xf.nome, xf.tel, xf.ok].forEach(i => i === bad ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'));
     if (bad) { bad.focus(); return; }
-    const msg = `Olá, Cléia! Vim pelo seu site e quero receber um contato. Nome: ${xf.nome.value.trim()}. Telefone: ${xf.tel.value.trim()}. Procuro: ${xf.obj.value}. Autorizo o contato.`;
+    const msg = `Olá, Cléia! Vim pelo seu site e quero receber um contato. Nome: ${xf.nome.value.trim()}. Telefone: ${xf.tel.value.trim()}. Quero: ${xf.obj.value}. Autorizo o contato.`;
     window.open(`https://wa.me/${WA}?text=` + encodeURIComponent(msg), '_blank', 'noopener');
     exit.close();
   });

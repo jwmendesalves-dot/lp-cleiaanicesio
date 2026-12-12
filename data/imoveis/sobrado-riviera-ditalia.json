@@ -21,5 +21,6 @@
   "preco_antigo": "R$ 1.100.000",
   "publicado": true,
   "ordem": 2,
-  "localizacao": "Região do Parque Tia Nair, Cuiabá"
+  "localizacao": "Região do Parque Tia Nair, Cuiabá",
+  "ja_tem_marca": true
 }

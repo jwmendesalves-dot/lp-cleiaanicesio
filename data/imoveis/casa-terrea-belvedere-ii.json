@@ -19,5 +19,6 @@
   "video": "vid/belvedere.mp4",
   "preco_antigo": "",
   "publicado": true,
-  "ordem": 1
+  "ordem": 1,
+  "ja_tem_marca": true
 }
