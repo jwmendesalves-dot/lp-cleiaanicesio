@@ -103,11 +103,18 @@ s{color:var(--sc-ink-soft);font-weight:400;margin-right:.5rem;font-size:.85em}
 .rail-end-sub{color:var(--sc-ink-soft);font-size:.95rem}
 
 /* sell your property */
-.sell{border-top:1px solid var(--line);padding-block:var(--sc-section)}
-.sell-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.sell{background:var(--band);padding-block:var(--sc-section)}
+.sell .form{background:#fffdfa;border-color:transparent;box-shadow:0 20px 40px -24px rgba(43,37,32,.35)}
+.sell-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
 .sell-copy{display:grid;gap:1rem}
 .sell-copy h2{margin:0}
-.sell-copy p{color:var(--sc-ink-soft);max-width:36ch;font-size:1.06rem;line-height:1.6}
+.sell-copy p{color:var(--band-soft);max-width:36ch;font-size:1.06rem;line-height:1.6}
+.sell-copy h2{color:var(--band-ink)}
+.sell-steps{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:1rem;counter-reset:s}
+.sell-steps li{display:grid;grid-template-columns:2.4rem 1fr;column-gap:1rem;counter-increment:s}
+.sell-steps li::before{content:counter(s);grid-row:1 / 3;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--band-btn);color:var(--band-btn-ink);font-weight:500}
+.sell-steps b{color:var(--band-ink);font-weight:600}
+.sell-steps span{color:var(--band-soft);font-size:.95rem}
 
 /* about */
 .about{padding-block:var(--sc-section)}
@@ -117,6 +124,8 @@ s{color:var(--sc-ink-soft);font-weight:400;margin-right:.5rem;font-size:.85em}
 .about-copy{display:grid;gap:1.1rem;max-width:34rem}
 .about-copy h2{margin-bottom:.4rem}
 .about-copy p{color:var(--sc-ink-soft);font-size:1.06rem;line-height:1.65}
+.about-copy strong{color:var(--sc-ink);font-weight:600}
+.about-quote{margin-top:.4rem;padding:1.1rem 1.3rem;border-left:3px solid var(--band-accent);background:var(--band);border-radius:0 var(--r) var(--r) 0;color:var(--band-ink)!important;font:500 1.15rem/1.45 var(--sc-font-display)!important}
 
 /* contact: the close holds */
 .contact{background:var(--sc-surface);padding-block:var(--sc-section)}
@@ -138,9 +147,6 @@ fieldset input:focus-visible + span{outline:2px solid var(--sc-accent);outline-o
 .fld input:focus,.fld select:focus{border-color:var(--sc-ink);outline:none}
 .fld input[aria-invalid=true]{border-color:#b3261e}
 
-.foot{border-top:1px solid var(--line);padding-block:3rem 5rem}
-.foot-in{display:grid;gap:.4rem;font-size:.9rem;color:var(--sc-ink-soft)}
-.foot .mark{margin-bottom:.8rem;color:var(--sc-ink)}
 .fine{font-size:.8rem;color:var(--sc-ink-soft)}
 
 /* signature: the property folds into the WhatsApp preview */
@@ -259,3 +265,25 @@ fieldset input:focus-visible + span{outline:2px solid var(--sc-accent);outline-o
   .frame,.frame img,.hero-copy > *,.tile,.share[open] .share-in,.share[open] .bubble{animation:none}
 }
 .exit .share-in{max-height:calc(100svh - 2rem);overflow-y:auto}
+
+.dream img{display:block;width:100%;height:auto;aspect-ratio:1600/533;object-fit:cover}
+@media (max-width:640px){.dream img{aspect-ratio:4/3;object-position:30% 50%}}
+.foot{background:#f6f2ea;color:var(--band-ink);padding-block:3.5rem 2rem;border-top:1px solid var(--band-tile)}
+.foot-grid{display:grid;grid-template-columns:200px 1.4fr 1fr 1fr;gap:2.5rem;align-items:start}
+.foot-logo img{display:block;width:100%;height:auto}
+.foot-name{font-family:var(--sc-font-display);font-size:1.9rem;font-weight:600;line-height:1.1;margin:0}
+.foot-creci{font-size:.85rem;color:var(--band-soft);margin:.4rem 0 0}
+.foot hr{border:0;border-top:1px solid var(--band-tile);margin:1rem 0}
+.foot-role{margin:0;font-size:.95rem}
+.foot-with{margin:.3rem 0 1.2rem;font-size:.82rem;color:var(--band-soft)}
+.foot-btn{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:.6rem 1.2rem;border-radius:6px;background:var(--band-btn);color:var(--band-btn-ink);text-decoration:none;font-size:.88rem;font-weight:600;transition:filter .16s var(--ease)}
+.foot-btn:hover{filter:brightness(1.2)}
+.foot-btn svg{width:18px;height:18px}
+.foot-h{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--band-accent);margin:0 0 .9rem}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:.15rem}
+.foot-col a{display:inline-block;padding:.35rem 0;color:var(--band-ink);text-decoration:none;font-size:.92rem}
+.foot-col a:hover{color:var(--band-accent);text-decoration:underline}
+.foot-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid var(--band-tile);font-size:.78rem;color:var(--band-soft)}
+.foot-bar p{margin:0}
+@media (max-width:900px){.foot-grid{grid-template-columns:160px 1fr}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr}.foot-logo{width:140px}}

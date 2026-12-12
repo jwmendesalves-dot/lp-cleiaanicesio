@@ -219,14 +219,54 @@ EXIT_DIALOG = f'''<dialog class="share exit" id="exit" aria-labelledby="exit-t">
 </dialog>'''
 
 
+IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></g></svg>'
+FB_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>'
+FACEBOOK = "https://www.facebook.com/Cleiaanicesio"   # empty hides the link
+
+
+def fb_link():
+    return (f'\n          <li><a href="{FACEBOOK}" target="_blank" rel="noopener">Facebook</a></li>'
+            if FACEBOOK else "")
+
+
 def foot(depth):
     p = "../" * depth
+    h = p or "./"
     return f'''<footer class="foot">
-  <div class="sc-wrap foot-in">
-    <p class="mark">Cléia Anicésio<small>Negócios imobiliários</small></p>
-    <p>CRECI MT 5597 · CRECI SC 63099</p>
-    <p><a href="https://www.instagram.com/cleia_anicesio/" target="_blank" rel="noopener">Instagram</a> · <a href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">WhatsApp (65) 99945-7413</a></p>
-    <p class="fine">Valores e disponibilidade sujeitos a alteração.</p>
+  <div class="sc-wrap">
+    <div class="foot-grid">
+      <a class="foot-logo" href="https://www.instagram.com/elas_no_imovel/" target="_blank" rel="noopener"><img src="{p}{v('img/elas-tile.webp')}" alt="Logo do projeto Elas no Imóvel" width="480" height="480" loading="lazy"></a>
+      <div class="foot-id">
+        <p class="foot-name">Cléia Anicésio</p>
+        <p class="foot-creci">CRECI MT 5597 | CRECI SC 63099</p>
+        <hr>
+        <p class="foot-role"><strong>Sócia e mentora do Projeto Elas no Imóvel</strong></p>
+        <p class="foot-with">Ao lado de Carol Flores e Alessandra Lima</p>
+        <a class="foot-btn" href="https://www.instagram.com/elas_no_imovel/" target="_blank" rel="noopener">{IG_SVG}<span>Conheça o Elas no Imóvel</span></a>
+      </div>
+      <nav class="foot-col" aria-label="Menu do rodapé">
+        <p class="foot-h">Menu</p>
+        <ul>
+          <li><a href="{h}">Início</a></li>
+          <li><a href="{p}#imoveis">Imóveis</a></li>
+          <li><a href="{p}#sobre">Sobre</a></li>
+          <li><a href="{p}#contato">Contato</a></li>
+          <li><a href="{p}#vender">Vender meu imóvel</a></li>
+        </ul>
+      </nav>
+      <div class="foot-col">
+        <p class="foot-h">Redes sociais</p>
+        <ul>
+          <li><a href="https://www.instagram.com/cleia_anicesio/" target="_blank" rel="noopener">@cleia_anicesio</a></li>
+          <li><a href="https://www.instagram.com/elas_no_imovel/" target="_blank" rel="noopener">@elas_no_imovel</a></li>{fb_link()}
+          <li><a href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">WhatsApp (65) 99945-7413</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <p>© 2026 Cléia Anicésio · Todos os direitos reservados</p>
+      <p>CRECI MT 5597 | SC 63099</p>
+    </div>
   </div>
 </footer>
 {SHARE_DIALOG}
@@ -296,6 +336,11 @@ def index():
     <div class="sell-copy" data-sc-in data-sc-stagger="70">
       <h2>Quero vender meu imóvel</h2>
       <p>Conte qual é o imóvel e onde fica. A Cléia avalia, indica o valor de mercado e cuida da divulgação para compradores qualificados.</p>
+      <ul class="sell-steps">
+        <li><b>Avaliação</b><span>Valor de mercado com base em imóveis parecidos na região.</span></li>
+        <li><b>Divulgação</b><span>Seu imóvel apresentado a compradores qualificados.</span></li>
+        <li><b>Negociação</b><span>Acompanhamento da proposta até a assinatura.</span></li>
+      </ul>
     </div>
     <form id="fv" class="form" novalidate data-sc-in>
       <label class="fld">Tipo de imóvel<select name="tipo"><option>Casa</option><option>Casa em condomínio</option><option>Apartamento</option><option>Lote em condomínio</option><option>Área para incorporação</option><option>Sala comercial</option><option>Outro</option></select></label>
@@ -310,13 +355,15 @@ def index():
 <section class="about" id="sobre" data-sc-act="flow">
   <div class="sc-wrap about-grid">
     <figure class="about-photo" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42">
-      <img src="{v('img/cleia_sobre.webp')}" alt="Cléia Anicésio sentada no lounge de um lançamento" loading="lazy" data-sc-parallax="-0.8">
+      <img src="{v('img/cleia_sobre.webp')}" alt="Cléia Anicésio sentada em um escritório decorado" loading="lazy" data-sc-parallax="-0.8">
     </figure>
     <div class="about-copy" data-sc-in data-sc-stagger="70">
-      <h2>Sobre a Cléia</h2>
-      <p>Cléia Anicésio trabalha com imóveis de alto padrão e investimentos em Cuiabá há mais de 15 anos, boa parte deles em lançamentos. Também tem registro em Santa Catarina.</p>
-      <p>Ela atende pessoalmente quem quer comprar, alugar ou investir, e acompanha a negociação até a assinatura.</p>
-      <p>É sócia e mentora do Elas no Imóvel.</p>
+      <h2>Sobre Cléia Anicésio</h2>
+      <p>Com mais de 15 anos de experiência no mercado imobiliário, Cléia Anicésio construiu uma trajetória sólida em gestão comercial, liderança de equipes, grandes lançamentos e negócios de médio e alto padrão.</p>
+      <p>Com passagens por grandes construtoras, como Plaenge, Vanguard e Dallo, acumula experiência em operações comerciais com VGV superior a R$ 300 milhões ao ano.</p>
+      <p>Atua em Mato Grosso e Santa Catarina, conectando pessoas a oportunidades de compra, venda, locação e investimento imobiliário.</p>
+      <p>É também mentora do <strong>Projeto Elas no Imóvel</strong>, ao lado das corretoras Carol Flores e Alessandra Lima, iniciativa voltada ao fortalecimento, desenvolvimento e protagonismo feminino no mercado imobiliário.</p>
+      <p class="about-quote">Seu propósito é unir experiência, estratégia e relacionamento para transformar oportunidades em grandes negócios.</p>
     </div>
   </div>
 </section>
@@ -340,6 +387,9 @@ def index():
       <button class="btn" type="submit">{WA_SVG}<span>Enviar no WhatsApp</span></button>
     </form>
   </div>
+</section>
+<section class="dream" aria-label="Realize o seu sonho">
+  <img src="{v('img/sonho.webp')}" alt="Casal abraçado olhando a fachada de uma casa ao pôr do sol, com a frase Realize o seu sonho" width="1600" height="533" loading="lazy">
 </section>
 </main>
 ''' + foot(0)

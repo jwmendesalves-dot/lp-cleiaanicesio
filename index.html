@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#fbfaf8">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="scrollcraft.css?v=d8f7ce99">
-<link rel="stylesheet" href="site.css?v=d8eb2455">
+<link rel="stylesheet" href="site.css?v=3a65773d">
 </head>
 <body>
 <header class="bar" data-bar>
@@ -103,6 +103,11 @@
     <div class="sell-copy" data-sc-in data-sc-stagger="70">
       <h2>Quero vender meu imóvel</h2>
       <p>Conte qual é o imóvel e onde fica. A Cléia avalia, indica o valor de mercado e cuida da divulgação para compradores qualificados.</p>
+      <ul class="sell-steps">
+        <li><b>Avaliação</b><span>Valor de mercado com base em imóveis parecidos na região.</span></li>
+        <li><b>Divulgação</b><span>Seu imóvel apresentado a compradores qualificados.</span></li>
+        <li><b>Negociação</b><span>Acompanhamento da proposta até a assinatura.</span></li>
+      </ul>
     </div>
     <form id="fv" class="form" novalidate data-sc-in>
       <label class="fld">Tipo de imóvel<select name="tipo"><option>Casa</option><option>Casa em condomínio</option><option>Apartamento</option><option>Lote em condomínio</option><option>Área para incorporação</option><option>Sala comercial</option><option>Outro</option></select></label>
@@ -117,13 +122,15 @@
 <section class="about" id="sobre" data-sc-act="flow">
   <div class="sc-wrap about-grid">
     <figure class="about-photo" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42">
-      <img src="img/cleia_sobre.webp?v=9b5c6506" alt="Cléia Anicésio sentada no lounge de um lançamento" loading="lazy" data-sc-parallax="-0.8">
+      <img src="img/cleia_sobre.webp?v=e47b34bb" alt="Cléia Anicésio sentada em um escritório decorado" loading="lazy" data-sc-parallax="-0.8">
     </figure>
     <div class="about-copy" data-sc-in data-sc-stagger="70">
-      <h2>Sobre a Cléia</h2>
-      <p>Cléia Anicésio trabalha com imóveis de alto padrão e investimentos em Cuiabá há mais de 15 anos, boa parte deles em lançamentos. Também tem registro em Santa Catarina.</p>
-      <p>Ela atende pessoalmente quem quer comprar, alugar ou investir, e acompanha a negociação até a assinatura.</p>
-      <p>É sócia e mentora do Elas no Imóvel.</p>
+      <h2>Sobre Cléia Anicésio</h2>
+      <p>Com mais de 15 anos de experiência no mercado imobiliário, Cléia Anicésio construiu uma trajetória sólida em gestão comercial, liderança de equipes, grandes lançamentos e negócios de médio e alto padrão.</p>
+      <p>Com passagens por grandes construtoras, como Plaenge, Vanguard e Dallo, acumula experiência em operações comerciais com VGV superior a R$ 300 milhões ao ano.</p>
+      <p>Atua em Mato Grosso e Santa Catarina, conectando pessoas a oportunidades de compra, venda, locação e investimento imobiliário.</p>
+      <p>É também mentora do <strong>Projeto Elas no Imóvel</strong>, ao lado das corretoras Carol Flores e Alessandra Lima, iniciativa voltada ao fortalecimento, desenvolvimento e protagonismo feminino no mercado imobiliário.</p>
+      <p class="about-quote">Seu propósito é unir experiência, estratégia e relacionamento para transformar oportunidades em grandes negócios.</p>
     </div>
   </div>
 </section>
@@ -148,13 +155,46 @@
     </form>
   </div>
 </section>
+<section class="dream" aria-label="Realize o seu sonho">
+  <img src="img/sonho.webp?v=ede5835a" alt="Casal abraçado olhando a fachada de uma casa ao pôr do sol, com a frase Realize o seu sonho" width="1600" height="533" loading="lazy">
+</section>
 </main>
 <footer class="foot">
-  <div class="sc-wrap foot-in">
-    <p class="mark">Cléia Anicésio<small>Negócios imobiliários</small></p>
-    <p>CRECI MT 5597 · CRECI SC 63099</p>
-    <p><a href="https://www.instagram.com/cleia_anicesio/" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/5565999457413?text=Ol%C3%A1%2C%20Cl%C3%A9ia%21%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener">WhatsApp (65) 99945-7413</a></p>
-    <p class="fine">Valores e disponibilidade sujeitos a alteração.</p>
+  <div class="sc-wrap">
+    <div class="foot-grid">
+      <a class="foot-logo" href="https://www.instagram.com/elas_no_imovel/" target="_blank" rel="noopener"><img src="img/elas-tile.webp?v=b5d898b2" alt="Logo do projeto Elas no Imóvel" width="480" height="480" loading="lazy"></a>
+      <div class="foot-id">
+        <p class="foot-name">Cléia Anicésio</p>
+        <p class="foot-creci">CRECI MT 5597 | CRECI SC 63099</p>
+        <hr>
+        <p class="foot-role"><strong>Sócia e mentora do Projeto Elas no Imóvel</strong></p>
+        <p class="foot-with">Ao lado de Carol Flores e Alessandra Lima</p>
+        <a class="foot-btn" href="https://www.instagram.com/elas_no_imovel/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></g></svg><span>Conheça o Elas no Imóvel</span></a>
+      </div>
+      <nav class="foot-col" aria-label="Menu do rodapé">
+        <p class="foot-h">Menu</p>
+        <ul>
+          <li><a href="./">Início</a></li>
+          <li><a href="#imoveis">Imóveis</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#vender">Vender meu imóvel</a></li>
+        </ul>
+      </nav>
+      <div class="foot-col">
+        <p class="foot-h">Redes sociais</p>
+        <ul>
+          <li><a href="https://www.instagram.com/cleia_anicesio/" target="_blank" rel="noopener">@cleia_anicesio</a></li>
+          <li><a href="https://www.instagram.com/elas_no_imovel/" target="_blank" rel="noopener">@elas_no_imovel</a></li>
+          <li><a href="https://www.facebook.com/Cleiaanicesio" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://wa.me/5565999457413?text=Ol%C3%A1%2C%20Cl%C3%A9ia%21%20Vim%20pelo%20seu%20site." target="_blank" rel="noopener">WhatsApp (65) 99945-7413</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bar">
+      <p>© 2026 Cléia Anicésio · Todos os direitos reservados</p>
+      <p>CRECI MT 5597 | SC 63099</p>
+    </div>
   </div>
 </footer>
 <dialog class="share" id="share" aria-labelledby="share-t">
