@@ -131,7 +131,7 @@ def head(title, desc, og, url, depth):
 def nav(depth):
     p = "../" * depth
     return f'''<header class="bar" data-bar>
-  <a class="mark" href="{p or './'}">Cléia Anicésio<small>Corretora de imóveis</small></a>
+  <a class="mark" href="{p or './'}">Cléia Anicésio<small>Negócios imobiliários</small></a>
   <nav aria-label="Seções"><a href="{p}#imoveis">Imóveis</a><a href="{p}#vender">Vender meu imóvel</a><a href="{p}#sobre">Sobre</a><a href="{p}#contato">Contato</a></nav>
   <a class="btn btn--sm" href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">{WA_SVG}<span>Falar no WhatsApp</span></a>
 </header>'''
@@ -217,7 +217,7 @@ def foot(depth):
     p = "../" * depth
     return f'''<footer class="foot">
   <div class="sc-wrap foot-in">
-    <p class="mark">Cléia Anicésio<small>Corretora de imóveis</small></p>
+    <p class="mark">Cléia Anicésio<small>Negócios imobiliários</small></p>
     <p>CRECI MT 5597 · CRECI SC 63099</p>
     <p><a href="https://www.instagram.com/cleia_anicesio/" target="_blank" rel="noopener">Instagram</a> · <a href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">WhatsApp (65) 99945-7413</a></p>
     <p class="fine">Valores e disponibilidade sujeitos a alteração.</p>
@@ -245,10 +245,10 @@ def index():
 <section class="hero" data-sc-act="flow">
   <div class="sc-wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Corretora de imóveis · CRECI MT 5597 · SC 63099</p>
-      <h1>Imóveis de alto padrão</h1>
+      <p class="eyebrow">Gestão comercial · Investimentos</p>
+      <h1>Inteligência imobiliária para grandes decisões.</h1>
       <p class="lede">Mais de 15 anos de experiência no mercado imobiliário. Compra, venda, lançamentos e investimentos em Cuiabá e Litoral de Santa Catarina.</p>
-      <div class="hero-acts"><a class="btn btn--light" href="#imoveis">Ver imóveis</a><a class="link" href="#vender">Quero vender meu imóvel {ARROW}</a></div>
+      <div class="hero-acts"><a class="btn btn--light btn--wide" href="#imoveis">Conheça as oportunidades</a><a class="link" href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">Falar com Cléia pelo WhatsApp {ARROW}</a></div>
     </div>
     <figure class="hero-photo">
       <div class="frame"><img src="img/cleia_hero.webp" alt="Cléia Anicésio segurando um tablet num estande de lançamento" fetchpriority="high" data-sc-parallax="-0.9"></div>
@@ -258,9 +258,9 @@ def index():
 
 <section class="facts" aria-label="Em números">
   <div class="sc-wrap facts-row" data-sc-in data-sc-stagger="80">
-    <p><b><span data-sc-count="0 15">15</span>+ anos</b><span>em lançamentos de alto padrão</span></p>
-    <p><b>R$ <span data-sc-count="0 300">300</span> mi</b><span>em vendas por ano (VGV)</span></p>
-    <p><b>MT e SC</b><span>CRECI 5597 e 63099</span></p>
+    <p><b><span data-sc-count="0 15">15</span>+</b><span>Anos de mercado</span></p>
+    <p><b>R$ <span data-sc-count="0 300">300</span> mi+</b><span>VGV anual em operações</span></p>
+    <p><b>MT e SC</b><span>Registros profissionais · CRECI 5597 e 63099</span></p>
   </div>
 </section>
 
