@@ -1,11 +1,11 @@
 :root{
-  --band:#efe6da;--band-ink:#2b2520;--band-soft:#6e6358;--band-accent:#9a5a3c;--band-btn:#2b2520;--band-btn-ink:#fbf7f1;--band-tile:#e2d6c6;
-  --sc-canvas:#fbfaf8; --sc-surface:#f3f0eb;
+  --band:#efe6da;--band-ink:#2b2520;--band-soft:#6e6358;--band-accent:#6f531c;--band-btn:#2b2520;--band-btn-ink:#fbf7f1;--band-tile:#e2d6c6;
+  --sc-canvas:#f7f4ee; --sc-surface:#efe9df;
   --sc-ink:#1b1916; --sc-ink-soft:#5d574e;
-  --sc-accent:#8e4f33; --sc-accent-ink:#ffffff;
+  --sc-accent:#6f531c; --sc-accent-ink:#ffffff;
   --sc-font-display:"Geist",system-ui,sans-serif;
   --sc-font-text:"Geist",system-ui,sans-serif;
-  --line:#e2ddd5; --r:6px; --ease:cubic-bezier(.23,1,.32,1);
+  --line:rgba(43,37,32,.1); --serif:"Newsreader",Georgia,serif; --gold:#c9a961; --r:6px; --ease:cubic-bezier(.23,1,.32,1);
 }
 body{background:var(--sc-canvas);color:var(--sc-ink);font-family:var(--sc-font-text)}
 img,video{display:block;max-width:100%}
@@ -30,7 +30,7 @@ s{color:var(--sc-ink-soft);font-weight:400;margin-right:.5rem;font-size:.85em}
 :focus-visible{outline:2px solid var(--sc-accent);outline-offset:3px;border-radius:2px}
 
 /* bar: compacts after the hero */
-.bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.1rem var(--sc-gutter);background:rgba(251,250,248,.92);border-bottom:1px solid transparent;transition:padding .25s var(--ease),border-color .25s var(--ease)}
+.bar{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.1rem var(--sc-gutter);background:rgba(247,244,238,.94);border-bottom:1px solid transparent;transition:padding .25s var(--ease),border-color .25s var(--ease)}
 .bar.is-compact{padding-block:.6rem;border-color:var(--line)}
 .mark{display:grid;font:600 1.12rem/1.1 var(--sc-font-display);letter-spacing:-.02em;text-decoration:none}
 .mark small{font-weight:400;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--sc-ink-soft);margin-top:.2rem}
@@ -50,8 +50,8 @@ s{color:var(--sc-ink-soft);font-weight:400;margin-right:.5rem;font-size:.85em}
 .hero-acts{display:grid;justify-items:start;gap:1rem;margin-top:2.2rem;max-width:30rem}
 .btn--wide{width:100%}
 .hero-photo{margin:0}
-.frame{aspect-ratio:3/4;max-height:78svh;margin-left:auto;overflow:hidden;border-radius:var(--r);background:var(--sc-surface);animation:wipe 1.3s .1s var(--ease) both}
-.frame img{width:100%;height:112%;margin-top:-6%;object-fit:cover;object-position:50% 38%;animation:settle 1.6s .1s var(--ease) both}
+.frame{aspect-ratio:3/4;max-height:78svh;margin-left:auto;overflow:hidden;border-radius:var(--r);background:var(--sc-surface)}
+.frame img{width:100%;height:112%;margin-top:-6%;object-fit:cover;object-position:50% 38%}
 .hero-copy > *{animation:rise .8s var(--ease) both}
 .hero-copy > :nth-child(2){animation-delay:.08s}.hero-copy > :nth-child(3){animation-delay:.16s}.hero-copy > :nth-child(4){animation-delay:.24s}
 @keyframes wipe{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
@@ -296,3 +296,25 @@ fieldset input:focus-visible + span{outline:2px solid var(--sc-accent);outline-o
 .about-quote p{margin:0}
 .about-quote cite{display:block;margin-top:.6rem;font:600 .78rem/1 var(--sc-font-text);letter-spacing:.12em;text-transform:uppercase;font-style:normal;color:var(--band-accent)}
 @media (max-width:760px){.contact::before{background:rgba(24,19,15,.68)}}
+
+/* unslop pass: serif headlines, sentence-case labels, gold key signature */
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em}
+.hero h1{font-size:clamp(2.4rem,1.4rem + 2.8vw,3.9rem);line-height:1.04;max-width:16ch}
+h2{line-height:1.08}
+.eyebrow,.lab-kind{font-size:.85rem;letter-spacing:0;text-transform:none}
+.bar nav{font-size:.92rem;letter-spacing:0;text-transform:none;gap:1.75rem}
+.mark small{font-size:.8rem;letter-spacing:0;text-transform:none}
+.lab-title{letter-spacing:0}
+.form-h{font-weight:500}
+.foot-name{font-family:var(--serif);font-weight:400}
+.foot-h{font-size:.85rem;font-weight:500;letter-spacing:0;text-transform:none;color:var(--band-soft)}
+.foot-btn{font-weight:500}
+.about-quote{font-family:var(--serif)!important;font-weight:400!important;font-size:1.3rem!important;border-left-color:var(--gold)}
+.about-quote cite{font-size:.85rem;font-weight:500;letter-spacing:0;text-transform:none;font-family:var(--sc-font-text)}
+.sell-steps b{font-weight:500}
+.facts-row b{font-family:var(--serif);font-weight:400}
+.key{width:18px;height:18px;flex:none;color:var(--gold);rotate:-35deg}
+.link .key{transition:rotate .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){.link:hover .key{rotate:0deg;transform:none}}
+.about{padding-block:clamp(4rem,9vh,6rem)}
+@media (max-width:860px){.hero h1{font-size:2.2rem}}

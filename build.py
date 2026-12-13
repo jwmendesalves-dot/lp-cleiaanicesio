@@ -97,8 +97,9 @@ for fn in sorted(os.listdir(folder)):
 IMOVEIS.sort(key=lambda i: (i.get("ordem") if isinstance(i.get("ordem"), (int, float)) else 99, i["titulo"]))
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">')
+         '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">')
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8m8.4-18.2C18.1 1.3 15.2 0 12 0 5.4 0 .1 5.4.1 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.6-8.4"/></svg>'
+KEY = '<svg class="key" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="7.5" cy="12" r="3.5"/><path d="M11 12h10M17 12v3M20 12v2.5"/></g></svg>'
 ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 
@@ -170,7 +171,7 @@ def card(i, p):
     return f'''<article class="prop" data-tipo="{e(i["tipo"])}">
         <a class="prop-media" href="{p}imoveis/{i["slug"]}/">{media(i, p)}</a>
         <div class="prop-label">{label(i)}</div>
-        <div class="prop-acts"><a class="link" href="{p}imoveis/{i["slug"]}/">Ver imóvel {ARROW}</a><button type="button" class="link link--quiet" {share_attrs(i, p)}>Enviar a um cliente</button></div>
+        <div class="prop-acts"><a class="link" href="{p}imoveis/{i["slug"]}/">{KEY} Ver imóvel</a><button type="button" class="link link--quiet" {share_attrs(i, p)}>Enviar a um cliente</button></div>
       </article>'''
 
 
@@ -292,18 +293,18 @@ def index():
   <div class="sc-wrap hero-grid">
     <div class="hero-copy">
       <p class="eyebrow">Gestão comercial · Investimentos</p>
-      <h1>Inteligência imobiliária para grandes decisões.</h1>
-      <p class="lede">Mais de 15 anos de experiência no mercado imobiliário. Compra, venda, lançamentos e investimentos em Cuiabá e Litoral de Santa Catarina.</p>
+      <h1>Imóveis de alto padrão em Cuiabá e no litoral de Santa Catarina</h1>
+      <p class="lede">Há mais de 15 anos a Cléia acompanha compra, venda, lançamentos e investimentos, do primeiro contato até a chave na mão.</p>
       <div class="hero-acts"><a class="btn btn--light btn--wide" href="#imoveis">Conheça as oportunidades</a><a class="link" href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">Falar com Cléia pelo WhatsApp {ARROW}</a></div>
     </div>
     <figure class="hero-photo">
-      <div class="frame"><img src="{v('img/cleia_hero.webp')}" alt="Cléia Anicésio segurando um tablet num estande de lançamento" fetchpriority="high" data-sc-parallax="-0.9"></div>
+      <div class="frame"><img src="{v('img/cleia_hero.webp')}" alt="Cléia Anicésio segurando um tablet num estande de lançamento" fetchpriority="high"></div>
     </figure>
   </div>
 </section>
 
 <section class="facts" aria-label="Em números">
-  <div class="sc-wrap facts-row" data-sc-in data-sc-stagger="80">
+  <div class="sc-wrap facts-row">
     <p><b><span data-sc-count="0 15">15</span>+</b><span>Anos de mercado</span></p>
     <p><b>R$ <span data-sc-count="0 300">300</span> mi+</b><span>VGV anual em operações</span></p>
     <p><b>MT e SC</b><span>Registros profissionais · CRECI 5597 e 63099</span></p>
@@ -313,7 +314,7 @@ def index():
 <section class="show" id="imoveis">
   <div class="show-stage">
     <div class="show-head sc-wrap">
-      <div><h2>Imóveis disponíveis</h2><p class="show-sub">Arraste para o lado para ver os imóveis</p></div>
+      <div><h2>Imóveis disponíveis</h2><p class="show-sub">Venda, locação e lançamentos selecionados pela Cléia</p></div>
       <div class="chips" role="group" aria-label="Filtrar por tipo">{chips}</div>
     </div>
     <div class="rail-wrap">
@@ -333,12 +334,12 @@ def index():
 
 <section class="contact" id="contato" style="--bg:url('{v('img/escada.webp')}')">
   <div class="sc-wrap contact-grid">
-    <div class="contact-copy" data-sc-in data-sc-stagger="70">
-      <h2>O imóvel certo começa com uma boa escolha.</h2>
+    <div class="contact-copy">
+      <h2>O imóvel certo começa com uma boa escolha</h2>
       <p>Me conte um pouco sobre seus planos. Vou selecionar oportunidades que combinam com o que você procura.</p>
       <p class="contact-direct"><a href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">(65) 99945-7413</a></p>
     </div>
-    <form id="f" class="form" novalidate data-sc-in>
+    <form id="f" class="form" novalidate>
       <p class="form-h">Como posso ajudar você?</p>
       <fieldset><legend>Selecione seu objetivo</legend>
         <label><input type="radio" name="obj" value="comprar" checked><span>Comprar</span></label>
@@ -354,7 +355,7 @@ def index():
 </section>
 <section class="sell" id="vender">
   <div class="sc-wrap sell-grid">
-    <div class="sell-copy" data-sc-in data-sc-stagger="70">
+    <div class="sell-copy">
       <h2>Quero vender meu imóvel</h2>
       <p>Conte qual é o imóvel e onde fica. A Cléia avalia, indica o valor de mercado e cuida da divulgação para compradores qualificados.</p>
       <ul class="sell-steps">
@@ -363,7 +364,7 @@ def index():
         <li><b>Negociação</b><span>Acompanhamento da proposta até a assinatura.</span></li>
       </ul>
     </div>
-    <form id="fv" class="form" novalidate data-sc-in>
+    <form id="fv" class="form" novalidate>
       <label class="fld">Tipo de imóvel<select name="tipo"><option>Casa</option><option>Casa em condomínio</option><option>Apartamento</option><option>Lote em condomínio</option><option>Área para incorporação</option><option>Sala comercial</option><option>Outro</option></select></label>
       <label class="fld">Bairro, condomínio ou cidade<input name="onde" autocomplete="off"></label>
       <label class="fld">Valor que você imagina (opcional)<input name="valor" inputmode="numeric" placeholder="Ex.: R$ 900 mil"></label>
@@ -375,10 +376,10 @@ def index():
 
 <section class="about" id="sobre" data-sc-act="flow">
   <div class="sc-wrap about-grid">
-    <figure class="about-photo" data-sc-reveal="up" data-sc-reveal-at="0.12 0.42">
-      <img src="{v('img/cleia_sobre.webp')}" alt="Cléia Anicésio sentada em um escritório decorado" loading="lazy" data-sc-parallax="-0.8">
+    <figure class="about-photo">
+      <img src="{v('img/cleia_sobre.webp')}" alt="Cléia Anicésio sentada em um escritório decorado" loading="lazy">
     </figure>
-    <div class="about-copy" data-sc-in data-sc-stagger="70">
+    <div class="about-copy">
       <h2>Sobre Cléia Anicésio</h2>
       <p>Com mais de 15 anos de experiência no mercado imobiliário, Cléia Anicésio construiu uma trajetória sólida em gestão comercial, liderança de equipes, grandes lançamentos e negócios de médio e alto padrão.</p>
       <p>Com passagens por grandes construtoras, como Plaenge, Vanguard e Dallo, acumula experiência em operações comerciais com VGV superior a R$ 300 milhões ao ano.</p>
@@ -437,7 +438,7 @@ def page(i):
   </div>
 </section>
 <section class="sc-wrap prop-body">
-  <div class="prop-info" data-sc-in data-sc-stagger="60">
+  <div class="prop-info">
     <p class="prop-sum">{e(i["resumo"])}</p>
     <p class="meas-line">{meas}</p>
     <h2>Informações sobre o imóvel</h2>
