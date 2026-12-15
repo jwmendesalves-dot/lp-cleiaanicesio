@@ -1,0 +1,33 @@
+{
+  "fotos": [
+    "img/bes_piscina.webp",
+    "img/bes_piscina2.webp",
+    "img/bes_gourmet_piscina.webp",
+    "img/bes_area_externa.webp",
+    "img/bes_gourmet.webp",
+    "img/bes_estar.webp",
+    "img/bes_jantar.webp",
+    "img/bes_suite.webp",
+    "img/bes_suite2.webp",
+    "img/bes_suite3.webp",
+    "img/bes_quarto.webp",
+    "img/bes_banheiro.webp",
+    "img/bes_corredor.webp",
+    "img/bes_esquina_senac.webp"
+  ],
+  "titulo": "Casa de esquina no Boa Esperança",
+  "tipo": "Venda",
+  "local": "Boa Esperança · Cuiabá",
+  "preco": "R$ 990.000",
+  "area": 228,
+  "suites": 2,
+  "extra": "Casa de esquina",
+  "resumo": "Casa de esquina com piscina no Boa Esperança, em frente ao Senac e ao Dubas Restaurante, a poucos passos da UFMT. Proprietário aberto à negociação.",
+  "diferenciais": "Casa de esquina com 360 m² de terreno e 228 m² de área construída\n4 dormitórios, sendo 2 suítes, e 4 banheiros no total\nGaragem para 4 carros\nPiscina e amplo espaço gourmet\nSalas de estar e jantar, cozinha e lavanderia ampla\nQuarto e banheiro de serviço\nEm frente ao Senac e ao Dubas Restaurante, a poucos passos da UFMT",
+  "localizacao": "Bairro Boa Esperança, em frente ao Senac",
+  "ja_tem_marca": false,
+  "video": "",
+  "preco_antigo": "",
+  "publicado": true,
+  "ordem": 9
+}
