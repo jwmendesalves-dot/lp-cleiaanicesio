@@ -1,0 +1,33 @@
+{
+  "fotos": [
+    "img/vil_sala.webp",
+    "img/vil_sala_tv.webp",
+    "img/vil_estar.webp",
+    "img/vil_cozinha.webp",
+    "img/vil_sacada.webp",
+    "img/vil_entrada.webp",
+    "img/vil_jantar.webp",
+    "img/vil_suite.webp",
+    "img/vil_quarto.webp",
+    "img/vil_quarto2.webp",
+    "img/vil_banho.webp",
+    "img/vil_banho2.webp",
+    "img/vil_planta.webp",
+    "img/vil_fachada.webp"
+  ],
+  "titulo": "Apartamento no Villaggio di Bonifácia",
+  "tipo": "Locação",
+  "local": "Condomínio Villaggio di Bonifácia · Cuiabá",
+  "preco": "R$ 4.500/mês",
+  "quartos": 3,
+  "suites": 1,
+  "extra": "Churrasqueira na sacada",
+  "resumo": "Apartamento de 3 quartos com suíte para locação no Villaggio di Bonifácia, com móveis planejados, sacada com churrasqueira e condomínio e IPTU por conta do proprietário.",
+  "diferenciais": "Somente locação, R$ 4.500 por mês\nCondomínio e IPTU por conta do proprietário\nCréditos de energia solar e internet Vivo Fibra inclusos\nTorre 01, 3º andar\n3 quartos, sendo 1 suíte com armários planejados\nSala com móveis planejados e espelhos decorativos\nCozinha planejada e banheiros com armários\nSacada com churrasqueira, pia e vista para a Av. Miguel Sutil\n2 vagas de garagem\nCondomínio com piscinas adulto e infantil, academia, 2 churrasqueiras, salão de festas, 2 espaços gourmet, sala de jogos e 2 espaços de home office\nContrato mínimo de 12 meses, com renovação automática",
+  "localizacao": "Av. Miguel Sutil, Santa Marta",
+  "ja_tem_marca": false,
+  "video": "",
+  "preco_antigo": "",
+  "publicado": true,
+  "ordem": 7
+}
