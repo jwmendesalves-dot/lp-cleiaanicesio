@@ -1,0 +1,25 @@
+{
+  "fotos": [
+    "img/wst_sala.webp",
+    "img/wst_reuniao.webp",
+    "img/wst_estar.webp",
+    "img/wst_mesa.webp",
+    "img/wst_estacoes.webp",
+    "img/wst_copa.webp",
+    "img/wst_fachada.webp"
+  ],
+  "titulo": "Sala comercial no Edifício Wall Street",
+  "tipo": "Venda",
+  "local": "Edifício Wall Street · Cuiabá",
+  "preco": "R$ 259.000",
+  "area": 40,
+  "extra": "Av. Isaac Póvoas",
+  "resumo": "Sala comercial de 40 m² à venda no Edifício Wall Street, na Av. Isaac Póvoas, em Cuiabá.",
+  "diferenciais": "Sala comercial com 40 m²\nEdifício Wall Street, na Av. Isaac Póvoas\nOs móveis não fazem parte do valor, mas podem ser negociados",
+  "localizacao": "Av. Isaac Póvoas",
+  "ja_tem_marca": false,
+  "video": "",
+  "preco_antigo": "",
+  "publicado": true,
+  "ordem": 8
+}
