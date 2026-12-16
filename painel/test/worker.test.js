@@ -1,0 +1,76 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../src/worker.js';
+import { fakeGitHub } from './fake-github.js';
+
+const casa = JSON.stringify({ titulo: 'Casa', tipo: 'Venda', preco: 'R$ 1', fotos: ['img/c1.webp'] });
+function env(extra = {}) {
+  const gh = fakeGitHub({ 'data/imoveis/casa.json': casa, 'img/c1.webp': 'c1' });
+  gh.raw = async (p) => new Response(gh.files()[p] ?? null, { status: gh.files()[p] ? 200 : 404 });
+  gh.latestRun = async () => ({ status: 'completed', conclusion: 'success', html_url: 'u' });
+  return { DEV_SKIP_ACCESS: '1', SITE_URL: 'https://site/', __gh: gh, ASSETS: { fetch: () => new Response('asset') }, ...extra };
+}
+const call = (e, method, path, body, headers = {}) => worker.fetch(new Request(`https://p${path}`, { method, body, headers, duplex: 'half' }), e);
+
+test('401 without access', async () => {
+  const r = await call(env({ DEV_SKIP_ACCESS: '' }), 'GET', '/api/imoveis');
+  assert.equal(r.status, 401);
+});
+test('non-api paths go to assets without auth', async () => {
+  assert.equal(await (await call(env({ DEV_SKIP_ACCESS: '' }), 'GET', '/')).text(), 'asset');
+});
+test('list returns listings', async () => {
+  const r = await (await call(env(), 'GET', '/api/imoveis')).json();
+  assert.equal(r[0].slug, 'casa');
+});
+test('get one and 404 for missing', async () => {
+  const e = env();
+  assert.equal((await (await call(e, 'GET', '/api/imoveis/casa')).json()).dados.titulo, 'Casa');
+  assert.equal((await call(e, 'GET', '/api/imoveis/nao-existe')).status, 404);
+});
+test('config exposes site url', async () => {
+  assert.deepEqual(await (await call(env(), 'GET', '/api/config')).json(), { site_url: 'https://site/' });
+});
+test('blob too large 413', async () => {
+  const r = await call(env(), 'POST', '/api/blob', 'x', { 'X-Tipo': 'foto', 'Content-Length': String(5 * 1024 * 1024) });
+  assert.equal(r.status, 413);
+});
+test('blob without length or bad tipo 400', async () => {
+  assert.equal((await call(env(), 'POST', '/api/blob', 'x', { 'X-Tipo': 'exe', 'Content-Length': '1' })).status, 400);
+});
+test('blob uploads and returns sha', async () => {
+  const body = '{"content":"aGk=","encoding":"base64"}';
+  const r = await call(env(), 'POST', '/api/blob', body, { 'X-Tipo': 'foto', 'Content-Length': String(body.length) });
+  assert.equal(r.status, 200);
+  assert.ok((await r.json()).sha);
+});
+test('create then conflicting put 409 passes through', async () => {
+  const e = env();
+  const created = await call(e, 'POST', '/api/imoveis', JSON.stringify({ dados: JSON.parse(casa) }), { 'Content-Type': 'application/json' });
+  assert.equal((await created.json()).slug, 'casa-2');
+  const r = await call(e, 'PUT', '/api/imoveis/casa', JSON.stringify({ shaBase: 'velho', dados: JSON.parse(casa) }));
+  assert.equal(r.status, 409);
+  assert.match((await r.json()).erro, /Recarregue/);
+});
+test('delete needs matching sha', async () => {
+  const e = env();
+  const { sha } = await (await call(e, 'GET', '/api/imoveis/casa')).json();
+  assert.equal((await call(e, 'DELETE', `/api/imoveis/casa?sha=${sha}`)).status, 200);
+});
+test('midia rejects paths outside img and vid', async () => {
+  assert.notEqual((await call(env(), 'GET', '/api/midia/../build.py')).status, 200); // URL normalizes ../ away
+  assert.equal((await call(env(), 'GET', '/api/midia/img/%2E%2E/build.py')).status, 400);
+  assert.equal((await call(env(), 'GET', '/api/midia/data/imoveis/casa.json')).status, 400);
+});
+test('midia serves repo image', async () => {
+  const r = await call(env(), 'GET', '/api/midia/img/c1.webp');
+  assert.equal(await r.text(), 'c1');
+  assert.match(r.headers.get('Cache-Control'), /private/);
+  assert.equal(r.headers.get('Content-Type'), 'image/webp'); // Safari needs real types for video too
+});
+test('status returns latest run', async () => {
+  assert.equal((await (await call(env(), 'GET', '/api/status')).json()).conclusion, 'success');
+});
+test('bad json body is 400', async () => {
+  assert.equal((await call(env(), 'POST', '/api/imoveis', '{oops')).status, 400);
+});
