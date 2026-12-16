@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<meta name="robots" content="noindex">
+<title>Painel · Cléia Anicésio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a href="#/" class="brand">Meus imóveis</a>
+  <a href="#/novo" class="btn btn--small" id="novo">+ Novo</a>
+</header>
+<p class="aviso" id="aviso" role="status" aria-live="polite" hidden></p>
+
+<main id="lista-view" hidden>
+  <div class="filtros">
+    <label class="sr" for="busca">Buscar</label>
+    <input id="busca" type="search" placeholder="Buscar por nome ou bairro" autocomplete="off">
+    <label class="sr" for="f-tipo">Tipo</label>
+    <select id="f-tipo"><option value="">Todos os tipos</option><option>Venda</option><option>Locação</option><option>Lançamento</option><option>Investimento</option></select>
+    <label class="sr" for="f-estado">Situação</label>
+    <select id="f-estado"><option value="">Todas</option><option value="no-site">No site</option><option value="escondido">Escondidos</option><option value="vendido">Vendidos</option></select>
+  </div>
+  <ul class="lista" id="lista"></ul>
+  <p class="vazio" id="vazio" hidden>Nenhum imóvel encontrado.</p>
+</main>
+
+<main id="form-view" hidden>
+  <form id="form" novalidate>
+    <h1 id="form-titulo">Novo imóvel</h1>
+    <p class="rascunho" id="rascunho" hidden>Recuperamos o que você estava digitando. <button type="button" class="link" id="descartar">Descartar</button></p>
+
+    <section class="bloco">
+      <h2>Fotos</h2>
+      <p class="dica">A primeira foto é a capa. Toque nas setas ou arraste para mudar a ordem.</p>
+      <ul class="fotos" id="fotos"></ul>
+      <label class="btn btn--ghost upload">Adicionar fotos<input type="file" id="add-fotos" accept="image/*" multiple hidden></label>
+    </section>
+
+    <section class="bloco">
+      <h2>Vídeo curto <span class="opc">(opcional)</span></h2>
+      <div id="video-box"></div>
+      <label class="btn btn--ghost upload" id="video-btn">Escolher vídeo<input type="file" id="add-video" accept="video/*" hidden></label>
+    </section>
+
+    <section class="bloco">
+      <button type="button" class="btn btn--ghost" id="colar">Colar texto do WhatsApp</button>
+      <label>Nome do imóvel <input name="titulo" required placeholder="Ex.: Casa térrea no Belvedere II"></label>
+      <label>Este imóvel é para
+        <select name="tipo"><option value="Venda">Vender</option><option value="Locação">Alugar</option><option value="Lançamento">Lançamento</option><option value="Investimento">Investimento</option></select>
+      </label>
+      <label>Bairro ou condomínio <input name="local" placeholder="Ex.: Condomínio Belvedere II, Cuiabá"></label>
+      <label>Valor <input name="preco" required placeholder="Ex.: R$ 980.000 ou Consulte"></label>
+      <label>Valor antes da promoção <span class="opc">(aparece riscado)</span> <input name="preco_antigo"></label>
+      <div class="grid4">
+        <label>Área m² <input name="area" inputmode="decimal"></label>
+        <label>Quartos <input name="quartos" inputmode="numeric"></label>
+        <label>Suítes <input name="suites" inputmode="numeric"></label>
+        <label>Vagas <input name="vagas" inputmode="numeric"></label>
+      </div>
+      <label>Um destaque curto <span class="opc">(ex.: Piscina)</span> <input name="extra"></label>
+      <label>Descrição curta <textarea name="resumo" rows="3" placeholder="Uma ou duas frases sobre o imóvel."></textarea></label>
+      <label>Informações sobre o imóvel <span class="opc">(uma por linha)</span> <textarea name="diferenciais" rows="5"></textarea></label>
+      <label>Localização <span class="opc">(opcional)</span> <input name="localizacao" placeholder="Ex.: Região do Parque Tia Nair"></label>
+      <label>Posição na vitrine <span class="opc">(1 aparece primeiro)</span> <input name="ordem" inputmode="numeric"></label>
+      <label class="check"><input type="checkbox" name="publicado" checked> Mostrar no site</label>
+      <label class="check"><input type="checkbox" name="vendido"> Já foi vendido</label>
+      <label class="check"><input type="checkbox" name="ja_tem_marca"> As fotos já têm a marca d'água</label>
+    </section>
+
+    <section class="bloco">
+      <h2>Como vai aparecer no site</h2>
+      <iframe id="previa" title="Prévia do card" class="previa"></iframe>
+    </section>
+
+    <ul class="erros" id="erros" role="alert"></ul>
+    <div class="acoes">
+      <button type="submit" class="btn" id="salvar">Salvar</button>
+      <button type="button" class="btn btn--danger" id="excluir" hidden>Excluir</button>
+    </div>
+  </form>
+</main>
+
+<dialog id="dlg-colar">
+  <form method="dialog">
+    <h2>Colar texto do WhatsApp</h2>
+    <label class="sr" for="texto-zap">Texto</label>
+    <textarea id="texto-zap" rows="8" placeholder="Cole aqui a mensagem do imóvel"></textarea>
+    <p class="dica">Vamos preencher valor, m², quartos, suítes e vagas. Confira os campos destacados.</p>
+    <div class="acoes"><button value="ok" class="btn">Preencher</button><button value="cancel" class="btn btn--ghost">Cancelar</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-excluir">
+  <form method="dialog">
+    <h2>Excluir de vez?</h2>
+    <p>O imóvel sai do site e as fotos dele são apagadas. Para confirmar, escreva <b>EXCLUIR</b>.</p>
+    <label class="sr" for="conf-excluir">Confirmação</label>
+    <input id="conf-excluir" autocomplete="off" autocapitalize="characters">
+    <div class="acoes"><button value="ok" class="btn btn--danger">Excluir</button><button value="cancel" class="btn btn--ghost">Cancelar</button></div>
+  </form>
+</dialog>
+</body>
+</html>
