@@ -22,10 +22,10 @@ Permissões: Contents read/write, Actions read. O token fica só no Worker; nunc
 1. Cloudflare Zero Trust → Access → Applications → Self-hosted, para o host do painel.
    Login por One-time PIN e política "Emails" com o e-mail da Cléia e o do Wadrian.
    Anote o *team name* e o *Application Audience (AUD)*.
-2. Em `wrangler.toml`, defina `BRANCH = "main"`, `ACCESS_TEAM` e `ACCESS_AUD`.
-   Quando o domínio existir, troque também `SITE_URL`.
-3. Rode `npx wrangler secret put GITHUB_TOKEN`.
-4. Rode `npx wrangler deploy`.
+2. Em `wrangler.toml`, no bloco `[env.producao.vars]`, preencha `ACCESS_TEAM` e `ACCESS_AUD`.
+   Esse bloco já aponta `BRANCH = "main"`. Quando o domínio existir, troque também `SITE_URL`.
+3. Rode `npx wrangler secret put GITHUB_TOKEN --env producao`.
+4. Rode `npx wrangler deploy --env producao`.
 5. Teste: abra o painel em janela anônima. Tem que pedir o código por e-mail.
    `curl https://<host>/api/imoveis` sem login tem que responder 401.
 
