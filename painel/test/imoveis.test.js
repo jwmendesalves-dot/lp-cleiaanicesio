@@ -113,3 +113,14 @@ test('video gets a vid/ path', async () => {
   const r = await saveImovel(gh, { slug: null, shaBase: '', dados: { ...casa, titulo: 'V', video: 'novo:v' }, novas: [{ sha: b, tipo: 'video', ext: 'mp4', ref: 'novo:v' }] });
   assert.match(JSON.parse(gh.files()[`data/imoveis/${r.slug}.json`]).video, /^vid\/v-[0-9a-f]{6}\.mp4$/);
 });
+
+test('kept path that belongs to no listing is 400 (would crash build.py)', async () => {
+  const gh = repo();
+  const { sha } = await getImovel(gh, 'casa');
+  await assert.rejects(saveImovel(gh, { slug: 'casa', shaBase: sha, dados: { ...casa, fotos: ['img/cleia_hero.webp'] }, novas: [] }), { status: 400 });
+});
+test('kept path from another listing is allowed', async () => {
+  const gh = repo();
+  const { sha } = await getImovel(gh, 'casa');
+  await saveImovel(gh, { slug: 'casa', shaBase: sha, dados: { ...casa, fotos: ['img/c1.webp', 'img/shared.webp'] }, novas: [] });
+});

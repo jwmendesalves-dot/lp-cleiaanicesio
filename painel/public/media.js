@@ -1,7 +1,8 @@
 // Phone-side media prep: photos shrink to 1600 px JPEG (canvas drops EXIF/GPS), videos to 720p H.264.
 const MB = 1024 * 1024;
 export const VIDEO_MAX = 25 * MB;       // site limit for a ready video
-export const VIDEO_FALLBACK_MAX = 70 * MB; // raw upload when the phone can't convert; build compresses
+// shortcut: raw fallback limited to 25 MB until the build compresses video (phase 2); then 70 MB.
+export const VIDEO_FALLBACK_MAX = 25 * MB;
 
 export async function resizePhoto(file) {
   const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });

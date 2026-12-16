@@ -10,7 +10,7 @@ function env(extra = {}) {
   gh.latestRun = async () => ({ status: 'completed', conclusion: 'success', html_url: 'u' });
   return { DEV_SKIP_ACCESS: '1', SITE_URL: 'https://site/', __gh: gh, ASSETS: { fetch: () => new Response('asset') }, ...extra };
 }
-const call = (e, method, path, body, headers = {}) => worker.fetch(new Request(`https://p${path}`, { method, body, headers, duplex: 'half' }), e);
+const call = (e, method, path, body, headers = {}) => worker.fetch(new Request(`https://p${path}`, { method, body, headers: method === 'GET' ? headers : { 'X-Painel': '1', ...headers }, duplex: 'half' }), e);
 
 test('401 without access', async () => {
   const r = await call(env({ DEV_SKIP_ACCESS: '' }), 'GET', '/api/imoveis');
@@ -73,4 +73,13 @@ test('status returns latest run', async () => {
 });
 test('bad json body is 400', async () => {
   assert.equal((await call(env(), 'POST', '/api/imoveis', '{oops')).status, 400);
+});
+
+test('writes without X-Painel header are 403 (CSRF)', async () => {
+  const r = await worker.fetch(new Request('https://p/api/imoveis', { method: 'POST', body: JSON.stringify({ dados: {} }), headers: { 'Content-Type': 'text/plain' } }), env());
+  assert.equal(r.status, 403);
+});
+test('video over 25 MB is 413 until the build compresses video', async () => {
+  const r = await call(env(), 'POST', '/api/blob', 'x', { 'X-Tipo': 'video', 'Content-Length': String(Math.ceil(26 * 1024 * 1024 * 4 / 3)) });
+  assert.equal(r.status, 413);
 });

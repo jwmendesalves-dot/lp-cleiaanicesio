@@ -25,3 +25,8 @@ test('two prices: last is preco, first is preco_antigo', () => {
 test('text with nothing to read returns empty', () => {
   assert.deepEqual(parseWhatsApp('lindo imóvel, chama no zap'), {});
 });
+
+test('condomínio, IPTU and taxa prices are ignored', () => {
+  assert.deepEqual(parseWhatsApp('R$ 850.000. Condomínio R$ 1.200, IPTU R$ 300'), { preco: 'R$ 850.000' });
+  assert.equal(parseWhatsApp('Aluguel R$ 4.500 + taxa de condomínio de R$ 800').preco, 'R$ 4.500');
+});

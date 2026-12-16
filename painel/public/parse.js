@@ -18,6 +18,7 @@ function prices(t) {
   for (const m of t.matchAll(re)) {
     const [, rs, raw, mult] = m;
     if (!rs && !mult) continue;
+    if (/(condom|iptu|taxa)[^\d]{0,20}$/i.test(t.slice(Math.max(0, m.index - 25), m.index))) continue; // fees, not the price
     let n = toNumber(raw, !!mult);
     const u = (mult || '').toLowerCase();
     if (u.startsWith('milh') || u === 'mi') n *= 1e6;

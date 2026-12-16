@@ -4,7 +4,8 @@ import { listImoveis, getImovel, saveImovel, deleteImovel } from './imoveis.js';
 
 const MB = 1024 * 1024;
 // Raw size caps; the body is base64 JSON, so the wire limit is 4/3 of that plus the wrapper.
-const MAX_RAW = { foto: 3 * MB, video: 70 * MB };
+// shortcut: video capped at 25 MB (site limit) until build.py compresses video (phase 2); then raise to 70 MB.
+const MAX_RAW = { foto: 3 * MB, video: 25 * MB };
 const TYPES = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', mp4: 'video/mp4' };
 const json = (body, status = 200) => Response.json(body, { status });
 const fail = (e) => (e && e.status ? json(e.erros ? { erro: e.erro, erros: e.erros } : { erro: e.erro || 'Erro.' }, e.status) : null);
@@ -57,7 +58,9 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
-    if (!(await verifyAccess(request, env))) return json({ erro: 'não autorizado' }, 401);
+  if (!(await verifyAccess(request, env))) return json({ erro: 'não autorizado' }, 401);
+    // Custom header forces a CORS preflight, so other sites can't post forms with the Access cookie.
+    if (request.method !== 'GET' && request.headers.get('X-Painel') !== '1') return json({ erro: 'Pedido recusado.' }, 403);
     try {
       return await api(request, env, url);
     } catch (e) {

@@ -66,6 +66,9 @@ export async function saveImovel(gh, { slug, shaBase, dados, novas = [] }) {
     if (!v.ok) throw fail(400, v.erros[0], { erros: v.erros });
     if (!v.dados.fotos.every((f) => FOTO_PATH.test(f)) || (v.dados.video && !VIDEO_PATH.test(v.dados.video))) throw fail(400, 'Foto ou vídeo inválido.');
     if (Object.keys(paths).some((ref) => !media(v.dados).includes(paths[ref]))) throw fail(400, 'Arquivo enviado e não usado.');
+    // A kept path must exist: build.py crashes on a missing file (e.g. a photo deleted by someone else meanwhile).
+    const known = new Set([...Object.values(paths), ...(old ? media(old) : []), ...all.filter((x) => x.slug !== s).flatMap((x) => media(parse(x)))]);
+    if (!media(v.dados).every((m) => known.has(m))) throw fail(400, 'Uma foto ou vídeo deste imóvel não existe mais. Recarregue e confira as fotos.');
     entries.push({ path: `data/imoveis/${s}.json`, sha: await gh.createBlobText(JSON.stringify(v.dados, null, 2) + '\n') });
     if (old) for (const p of orphans(old, media(v.dados), all, s)) entries.push({ path: p, sha: null });
     return { entries, msg: `Painel: ${old ? 'editar' : 'criar'} ${v.dados.titulo}`, result: { slug: s, dados: v.dados } };

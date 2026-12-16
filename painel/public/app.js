@@ -18,7 +18,7 @@ let salvando = false;
 async function api(method, path, body, headers = {}) {
   let r;
   try {
-    r = await fetch(path, { method, body, headers, credentials: 'same-origin' });
+    r = await fetch(path, { method, body, headers: method === 'GET' ? headers : { 'X-Painel': '1', ...headers }, credentials: 'same-origin' });
   } catch {
     throw { erro: 'Sem conexão. Confira a internet e tente de novo.' };
   }
@@ -193,7 +193,7 @@ function desenharVideo() {
     box.innerHTML = `<p>Preparando vídeo… <progress max="1" value="${v.progress || 0}"></progress></p>`;
     return;
   }
-  const nome = v.path ? v.path.split('/').pop() : `Vídeo novo (${(v.blob.size / 1048576).toFixed(1)} MB)${v.raw ? ' · o site vai comprimir' : ''}`;
+  const nome = v.path ? v.path.split('/').pop() : `Vídeo novo (${(v.blob.size / 1048576).toFixed(1)} MB)${v.raw ? ' · sem compressão' : ''}`;
   box.innerHTML = `<p class="video-chip">🎬 ${nome} <button type="button" class="link" id="tirar-video">Remover</button></p>`;
   $('#tirar-video').onclick = () => { cur.video = null; desenharVideo(); mudou(); };
 }
@@ -216,10 +216,10 @@ $('#add-video').addEventListener('change', async (e) => {
       aviso('Esse vídeo ficou longo demais para o site. Envie um de até 1 minuto.', 'erro');
     } else if (file.size <= VIDEO_FALLBACK_MAX && file.type === 'video/mp4') {
       cur.video = { blob: file, raw: true, status: 'pronto' };
-      aviso('O site vai comprimir este vídeo. Pode demorar mais para aparecer.');
+      aviso('Este celular não comprime vídeo; enviaremos o original.');
     } else {
       cur.video = null;
-      aviso('Vídeo grande demais para este celular. Envie um mais curto.', 'erro');
+      aviso('Vídeo grande demais (máximo 25 MB) e este celular não consegue comprimir. Envie um mais curto.', 'erro');
     }
   }
   desenharVideo();
@@ -372,11 +372,13 @@ function desenharLista() {
     const capa = i.dados.fotos?.[0];
     const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     return `<li><a href="#/editar/${i.slug}" class="item">
-      ${capa ? `<img src="${midia(capa)}" alt="" loading="lazy">` : '<span class="sem-foto"></span>'}
+      ${capa ? `<img src="${site}og/${i.slug}.jpg" data-alt="${midia(capa)}" alt="" loading="lazy">` : '<span class="sem-foto"></span>'}
       <span class="item-txt"><b>${esc(i.dados.titulo)}</b><small>${esc(i.dados.tipo)} · ${esc(i.dados.preco)}</small></span>
       <span class="tag tag--${cls}">${rot}</span></a></li>`;
   }).join('');
   $('#vazio').hidden = itens.length > 0;
+  // New listings have no og image until the site rebuilds; fall back to the repo (costs a GitHub API call).
+  $('#lista').querySelectorAll('img[data-alt]').forEach((img) => img.addEventListener('error', () => { img.src = img.dataset.alt; img.removeAttribute('data-alt'); }, { once: true }));
 }
 ['#busca', '#f-tipo', '#f-estado'].forEach((s) => $(s).addEventListener('input', desenharLista));
 
