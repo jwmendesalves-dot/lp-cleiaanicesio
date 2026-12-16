@@ -97,6 +97,7 @@ s{color:var(--sc-ink-soft);font-weight:400;margin-right:.5rem;font-size:.85em}
 .lab-title{font-size:1.3rem;line-height:1.15;letter-spacing:-.015em}
 .lab-meas{font-size:.9rem;color:var(--sc-ink-soft)}
 .lab-price{font-weight:500;margin-top:.2rem}
+.lab-sold{display:inline-block;padding:.15rem .6rem;border-radius:999px;background:var(--sc-ink);color:var(--sc-canvas);font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
 .prop-acts{display:flex;flex-wrap:wrap;gap:.2rem 1.2rem;margin-top:.6rem}
 .rail-end{width:clamp(16rem,22vw,20rem);align-self:center;display:grid;gap:.8rem;justify-items:start;padding:1.5rem 0 1.5rem clamp(1rem,2vw,2rem);border-left:1px solid var(--line)}
 .rail-end p:first-child{font:500 1.35rem/1.2 var(--sc-font-display);letter-spacing:-.015em}

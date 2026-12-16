@@ -94,7 +94,7 @@ for fn in sorted(os.listdir(folder)):
     i["video"] = local_path(i.get("video"))
     assert i.get("titulo") and i["fotos"], f"imóvel sem título ou sem foto: {fn}"
     IMOVEIS.append(i)
-IMOVEIS.sort(key=lambda i: (i.get("ordem") if isinstance(i.get("ordem"), (int, float)) else 99, i["titulo"]))
+IMOVEIS.sort(key=lambda i: (bool(i.get("vendido")), i.get("ordem") if isinstance(i.get("ordem"), (int, float)) else 99, i["titulo"]))
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
          '<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">')
@@ -156,10 +156,11 @@ def label(i):
     """The one label schema every property uses."""
     m = " · ".join(x["valor"] if x["rotulo"] in ("", "área") else f'{x["valor"]} {x["rotulo"]}' for x in i["medidas"][:3])
     antigo = f'<s>{e(i["preco_antigo"])}</s>' if i.get("preco_antigo") else ""
+    preco = '<p class="lab-price lab-sold">Vendido</p>' if i.get("vendido") else f'<p class="lab-price">{antigo}{e(i["preco"])}</p>'
     return (f'<p class="lab-kind">{e(i["tipo"])} · {e(i["local"])}</p>'
             f'<h3 class="lab-title">{e(i["titulo"])}</h3>'
             f'<p class="lab-meas">{e(m)}</p>'
-            f'<p class="lab-price">{antigo}{e(i["preco"])}</p>')
+            + preco)
 
 
 def share_attrs(i, p):
@@ -171,8 +172,11 @@ def card(i, p):
     return f'''<article class="prop" data-tipo="{e(i["tipo"])}">
         <a class="prop-media" href="{p}imoveis/{i["slug"]}/">{media(i, p)}</a>
         <div class="prop-label">{label(i)}</div>
-        <div class="prop-acts"><a class="link" href="{p}imoveis/{i["slug"]}/">{KEY} Ver imóvel</a><button type="button" class="link link--quiet" {share_attrs(i, p)}>Enviar a um cliente</button></div>
+        <div class="prop-acts"><a class="link" href="{p}imoveis/{i["slug"]}/">{KEY} Ver imóvel</a>{"" if i.get("vendido") else f'<button type="button" class="link link--quiet" {share_attrs(i, p)}>Enviar a um cliente</button>'}</div>
       </article>'''
+
+_t = {"titulo": "T", "tipo": "Venda", "local": "L", "preco": "R$ 9", "preco_antigo": "R$ 10", "medidas": [], "vendido": True, "slug": "t", "resumo": "", "fotos": ["x.webp"]}
+assert "Vendido" in label(_t) and "R$ 9" not in label(_t) and "R$ 10" not in label(_t) and "data-share" not in card(_t, "")
 
 
 SHARE_DIALOG = f'''<dialog class="share" id="share" aria-labelledby="share-t">
@@ -415,9 +419,14 @@ def page(i):
     dest = "".join(f"<li>{e(d)}</li>" for d in i["destaques"])
     loc = f'<p class="loc"><b>Localização:</b> {e(i["localizacao"])}</p>' if (i.get("localizacao") or "").strip() else ""
     antigo = f'<s>{e(i["preco_antigo"])}</s>' if i.get("preco_antigo") else ""
+    sold = bool(i.get("vendido"))
+    price = '<span class="lab-sold">Vendido</span>' if sold else f'{antigo}{e(i["preco"])}'
+    cta = "" if sold else f'<a class="btn btn--light" href="{zap}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>'
+    side_cta = "" if sold else (f'<a class="btn" href="{zap}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>\n'
+                                f'    <button type="button" class="btn btn--ghost" {share_attrs(i, p)}>Enviar a um cliente</button>')
     others = "\n      ".join(card(o, p) for o in IMOVEIS if o is not i)
     gallery = json.dumps([p + f for f in fotos])
-    return head(f"{i['titulo']} · {i['preco']}", i["resumo"], og_name(i), url, 2) + f'''
+    return head(f"{i['titulo']} · {'Vendido' if sold else i['preco']}", i["resumo"], og_name(i), url, 2) + f'''
 <body class="page-prop">
 {nav(2)}
 <main>
@@ -430,8 +439,8 @@ def page(i):
         <h1>{e(i["titulo"])}</h1>
       </div>
       <div class="prop-head-side">
-        <p class="prop-price">{antigo}{e(i["preco"])}</p>
-        <a class="btn btn--light" href="{zap}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>
+        <p class="prop-price">{price}</p>
+        {cta}
       </div>
     </div>
     <div class="mosaic mosaic--{len(tiles)}">{"".join(tiles)}</div>
@@ -446,9 +455,8 @@ def page(i):
   </div>
   <aside class="prop-side">
     <div class="agent"><img src="{p}{v('img/cleia_hero.webp')}" alt="" loading="lazy"><p><b>Cléia Anicésio</b><small>CRECI MT 5597 · SC 63099</small></p></div>
-    <p class="side-price">{antigo}{e(i["preco"])}</p>
-    <a class="btn" href="{zap}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>
-    <button type="button" class="btn btn--ghost" {share_attrs(i, p)}>Enviar a um cliente</button>
+    <p class="side-price">{price}</p>
+    {side_cta}
     <p class="fine">Valores e disponibilidade sujeitos a alteração.</p>
   </aside>
 </section>
@@ -467,6 +475,11 @@ def page(i):
   <button type="button" class="lb-nav" aria-label="Próxima foto" data-step="1">{ARROW}</button>
 </dialog>
 ''' + foot(2)
+
+
+if IMOVEIS:  # a sold listing's page drops price, WhatsApp and share
+    _p = page({**IMOVEIS[0], "vendido": True, "preco": "R$ 123.456"})
+    assert "Vendido" in _p and "R$ 123.456" not in _p and "Agendar visita" not in _p and "data-share" not in _p.split('<section class="more">')[0]
 
 
 def make_og():

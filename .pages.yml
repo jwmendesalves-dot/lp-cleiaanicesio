@@ -115,6 +115,11 @@ content:
         type: boolean
         default: true
         description: Desligue para esconder o imóvel sem apagar.
+      - name: vendido
+        label: Já foi vendido
+        type: boolean
+        default: false
+        description: Ligue quando vender. O imóvel continua na vitrine com o selo Vendido, sem preço e sem botão de WhatsApp.
       - name: ordem
         label: Posição na vitrine (opcional)
         type: number
