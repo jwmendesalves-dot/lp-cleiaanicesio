@@ -1,0 +1,15 @@
+name = "cleia-painel"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[vars]
+REPO = "jwmendesalves-dot/lp-cleiaanicesio"
+BRANCH = "painel-teste"
+SITE_URL = "https://jwmendesalves-dot.github.io/lp-cleiaanicesio/"
+ACCESS_TEAM = ""
+ACCESS_AUD = ""
