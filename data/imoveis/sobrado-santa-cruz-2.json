@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    "img/sc2_piscina.webp",
+    "img/sc2_sala.webp",
+    "img/sc2_sala2.webp",
+    "img/sc2_cozinha.webp",
+    "img/sc2_suite.webp",
+    "img/sc2_closet.webp",
+    "img/sc2_quarto.webp",
+    "img/sc2_banheiro.webp",
+    "img/sc2_circulacao.webp",
+    "img/sc2_fachada.webp"
+  ],
+  "titulo": "Sobrado em condomínio no Santa Cruz 2",
+  "tipo": "Venda",
+  "local": "Condomínio Santa Cruz 2 · Cuiabá",
+  "preco": "R$ 1.100.000",
+  "area": 153,
+  "suites": 3,
+  "extra": "Piscina privativa",
+  "resumo": "Sobrado de 153 m² em condomínio fechado no Santa Cruz 2, com 3 suítes, piscina privativa e quintal amplo. Ficam os móveis planejados e os aparelhos de ar-condicionado.",
+  "diferenciais": "153 m² de área construída\n3 suítes, sendo 1 com closet\nSala ampla para 2 ambientes\nCozinha planejada\nEspaço gourmet com churrasqueira\nPiscina privativa e quintal amplo\n2 vagas de garagem cobertas\nFicam todos os móveis planejados e os aparelhos de ar-condicionado\nCondomínio: R$ 1.150,00",
+  "localizacao": "Perto da área de lazer do condomínio, do Parque Tia Nair e da Trincheira do Jardim Itália",
+  "ja_tem_marca": false,
+  "video": "",
+  "preco_antigo": "",
+  "publicado": true,
+  "ordem": 11
+}
