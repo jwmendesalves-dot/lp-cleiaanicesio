@@ -19,17 +19,20 @@ Permissões: Contents read/write, Actions read. O token fica só no Worker; nunc
 
 ## Produção (só com "Sim, publica")
 
-1. Cloudflare Zero Trust → Access → Applications → Self-hosted, para o host do painel.
-   Login por One-time PIN e política "Emails" com o e-mail da Cléia e o do Wadrian.
-   Anote o *team name* e o *Application Audience (AUD)*.
-2. Em `wrangler.toml`, no bloco `[env.producao.vars]`, preencha `ACCESS_TEAM` e `ACCESS_AUD`.
-   Esse bloco já aponta `BRANCH = "main"`. Quando o domínio existir, troque também `SITE_URL`.
-3. Rode `npx wrangler secret put GITHUB_TOKEN --env producao`.
-4. Rode `npx wrangler deploy --env producao`.
-5. Teste: abra o painel em janela anônima. Tem que pedir o código por e-mail.
-   `curl https://<host>/api/imoveis` sem login tem que responder 401.
+Login: e-mail e senha, sem prazo de validade. Senhas guardadas só como hash (PBKDF2) no secret `USERS`.
 
-`DEV_SKIP_ACCESS` só existe em `.dev.vars`. Nunca defina em produção.
+1. Rode `openssl rand -base64 48 | npx wrangler secret put SESSION_KEY --env producao`.
+   Trocar esta chave desconecta todo mundo.
+2. Rode `npx wrangler secret put GITHUB_TOKEN --env producao`.
+   Use um token fine-grained, só deste repo, com Contents read/write e Actions read.
+3. Rode `node scripts/usuarios.mjs email-da-cleia email-do-wadrian`.
+   O script gera uma senha nova para cada e-mail, mostra só no terminal e grava os hashes no Cloudflare.
+   Rodar de novo troca todas as senhas.
+4. Rode `npx wrangler deploy --env producao`.
+5. Teste: `curl https://<host>/api/imoveis` sem login tem que responder 401.
+
+`DEV_SKIP_ACCESS=1` só existe em `.dev.vars` (desenvolvimento local). Nunca defina em produção.
+Sem limite de tentativas de senha: a proteção é o tamanho da senha gerada (16 caracteres aleatórios).
 
 ## Limites
 

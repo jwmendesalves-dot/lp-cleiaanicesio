@@ -1,8 +1,11 @@
-import { verifyAccess } from './access.js';
+import { entrar, criarSessao, lerSessao } from './auth.js';
 import { github } from './github.js';
 import { listImoveis, getImovel, saveImovel, deleteImovel } from './imoveis.js';
 
 const MB = 1024 * 1024;
+const COOKIE = 'painel';
+const COOKIE_ATTRS = 'Path=/; HttpOnly; Secure; SameSite=Strict';
+const TEN_YEARS = 10 * 365 * 86400; // no expiry, as asked; revoke by rotating SESSION_KEY
 // Raw size caps; the body is base64 JSON, so the wire limit is 4/3 of that plus the wrapper.
 // shortcut: video capped at 25 MB (site limit) until build.py compresses video (phase 2); then raise to 70 MB.
 const MAX_RAW = { foto: 3 * MB, video: 25 * MB };
@@ -54,13 +57,34 @@ async function api(request, env, url) {
   return json({ erro: 'não encontrado' }, 404);
 }
 
+async function sessao(request, env) {
+  if (env.DEV_SKIP_ACCESS === '1') return 'dev@local';
+  const c = (request.headers.get('Cookie') || '').split(/;\s*/).find((x) => x.startsWith(`${COOKIE}=`));
+  return lerSessao(c ? c.slice(COOKIE.length + 1) : '', env.SESSION_KEY, env.USERS);
+}
+
+async function login(request, env, url) {
+  if (url.pathname === '/api/entrar') {
+    const b = await request.json().catch(() => ({}));
+    const email = await entrar(b.email, b.senha, env);
+    if (!email) return json({ erro: 'E-mail ou senha incorretos.' }, 401);
+    const r = json({ email });
+    r.headers.set('Set-Cookie', `${COOKIE}=${await criarSessao(email, env.SESSION_KEY)}; ${COOKIE_ATTRS}; Max-Age=${TEN_YEARS}`);
+    return r;
+  }
+  const r = json({ ok: true });
+  r.headers.set('Set-Cookie', `${COOKIE}=; ${COOKIE_ATTRS}; Max-Age=0`);
+  return r;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
-  if (!(await verifyAccess(request, env))) return json({ erro: 'não autorizado' }, 401);
-    // Custom header forces a CORS preflight, so other sites can't post forms with the Access cookie.
+    // Custom header forces a CORS preflight, so other sites can't post forms with the session cookie.
     if (request.method !== 'GET' && request.headers.get('X-Painel') !== '1') return json({ erro: 'Pedido recusado.' }, 403);
+    if (request.method === 'POST' && (url.pathname === '/api/entrar' || url.pathname === '/api/sair')) return login(request, env, url);
+    if (!(await sessao(request, env))) return json({ erro: 'não autorizado' }, 401);
     try {
       return await api(request, env, url);
     } catch (e) {

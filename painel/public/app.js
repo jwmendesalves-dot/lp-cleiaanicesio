@@ -25,6 +25,7 @@ async function api(method, path, body, headers = {}) {
   const tipo = r.headers.get('Content-Type') || '';
   if (r.redirected || !tipo.includes('json')) throw { status: r.status, erro: 'Sua sessão expirou. Recarregue a página e entre de novo.' };
   const j = await r.json();
+  if (r.status === 401 && path !== '/api/entrar') { mostrarLogin(); throw { status: 401, erro: '' }; }
   if (!r.ok) throw { status: r.status, ...j };
   return j;
 }
@@ -387,6 +388,7 @@ async function carregarLista() {
     lista = await api('GET', '/api/imoveis');
     desenharLista();
   } catch (err) {
+    if (err.status === 401) return;
     aviso(err.erro || 'Não consegui carregar os imóveis.', 'erro');
   }
 }
@@ -395,7 +397,7 @@ async function carregarForm(slug) {
   mostrarErros([]);
   let base = { slug: null, sha: '', dados: { tipo: 'Venda', publicado: true } };
   if (slug) {
-    try { base = await api('GET', `/api/imoveis/${slug}`); } catch (err) { aviso(err.erro || 'Imóvel não encontrado.', 'erro'); location.hash = '#/'; return; }
+    try { base = await api('GET', `/api/imoveis/${slug}`); } catch (err) { if (err.status === 401) return; aviso(err.erro || 'Imóvel não encontrado.', 'erro'); location.hash = '#/'; return; }
   }
   cur = {
     slug: base.slug, sha: base.sha,
@@ -425,10 +427,36 @@ async function carregarForm(slug) {
 }
 $('#descartar').addEventListener('click', async () => { await limparRascunho(); await carregarForm(cur.slug); });
 
+function mostrarLogin() {
+  for (const v of ['#lista-view', '#form-view', '#novo']) $(v).hidden = true;
+  $('#login-view').hidden = false;
+  aviso('');
+}
+$('#login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const f = e.target.elements;
+  $('#entrar').disabled = true;
+  try {
+    await apiJSON('POST', '/api/entrar', { email: f.email.value, senha: f.senha.value });
+    f.senha.value = '';
+    $('#login-view').hidden = true;
+    await rota();
+  } catch (err) {
+    aviso(err.erro || 'Não consegui entrar. Tente de novo.', 'erro');
+  } finally {
+    $('#entrar').disabled = false;
+  }
+});
+$('#sair').addEventListener('click', async () => {
+  try { await api('POST', '/api/sair'); } catch { /* cookie is cleared anyway */ }
+  mostrarLogin();
+});
+
 async function rota() {
   const h = location.hash || '#/';
   const ed = h.match(/^#\/editar\/([a-z0-9-]+)$/);
   const form = h === '#/novo' || ed;
+  $('#login-view').hidden = true;
   $('#lista-view').hidden = !!form;
   $('#form-view').hidden = !form;
   $('#novo').hidden = !!form;

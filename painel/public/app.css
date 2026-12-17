@@ -43,6 +43,8 @@ textarea{resize:vertical}
 .tag{font-size:.75rem;padding:.2rem .5rem;border-radius:999px;background:var(--surface);white-space:nowrap}
 .tag--vendido{background:var(--ink);color:var(--canvas)}
 .tag--escondido{background:transparent;border:1px dashed var(--soft);color:var(--soft)}
+.login{display:grid;gap:1rem;max-width:24rem;margin:2rem auto}
+.sair{text-align:center;margin-top:2rem}
 .vazio{color:var(--soft);text-align:center;padding:2rem 0}
 
 .bloco{display:grid;gap:.9rem;padding:1.2rem 0;border-top:1px solid var(--line)}

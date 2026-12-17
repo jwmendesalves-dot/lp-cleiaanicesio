@@ -1,5 +1,5 @@
 # Copy to .dev.vars (never committed). Create the token yourself on GitHub:
 # fine-grained, only lp-cleiaanicesio, Contents read/write + Actions read.
 GITHUB_TOKEN=
-# Local only: skips Cloudflare Access. Never set in production.
+# Local only: skips login. Never set in production.
 DEV_SKIP_ACCESS=1

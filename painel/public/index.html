@@ -16,6 +16,14 @@
   <a href="#/" class="brand">Meus imóveis</a>
   <a href="#/novo" class="btn btn--small" id="novo">+ Novo</a>
 </header>
+<main id="login-view" hidden>
+  <form id="login" class="login">
+    <h1>Entrar</h1>
+    <label>E-mail <input name="email" type="email" autocomplete="username" required></label>
+    <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label>
+    <button class="btn" id="entrar">Entrar</button>
+  </form>
+</main>
 <p class="aviso" id="aviso" role="status" aria-live="polite" hidden></p>
 
 <main id="lista-view" hidden>
@@ -29,6 +37,7 @@
   </div>
   <ul class="lista" id="lista"></ul>
   <p class="vazio" id="vazio" hidden>Nenhum imóvel encontrado.</p>
+  <p class="sair"><button type="button" class="link" id="sair">Sair deste celular</button></p>
 </main>
 
 <main id="form-view" hidden>

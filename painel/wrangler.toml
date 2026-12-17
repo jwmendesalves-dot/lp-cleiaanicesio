@@ -11,13 +11,13 @@ run_worker_first = ["/api/*"]
 REPO = "jwmendesalves-dot/lp-cleiaanicesio"
 BRANCH = "painel-teste"
 SITE_URL = "https://jwmendesalves-dot.github.io/lp-cleiaanicesio/"
-ACCESS_TEAM = ""
-ACCESS_AUD = ""
 
 # Production: `npx wrangler deploy --env producao`. Same Worker name; commits go to main.
-# ACCESS_TEAM / ACCESS_AUD come from the Access app (Zero Trust). Empty values = API answers 401 (fails closed).
+# Secrets (wrangler secret put … --env producao): GITHUB_TOKEN, SESSION_KEY, USERS (via scripts/usuarios.mjs).
+# Missing SESSION_KEY/USERS = nobody can log in (fails closed).
 [env.producao]
 name = "cleia-painel"
+preview_urls = false
 
 [env.producao.assets]
 directory = "public"
@@ -28,5 +28,3 @@ run_worker_first = ["/api/*"]
 REPO = "jwmendesalves-dot/lp-cleiaanicesio"
 BRANCH = "main"
 SITE_URL = "https://jwmendesalves-dot.github.io/lp-cleiaanicesio/"
-ACCESS_TEAM = ""
-ACCESS_AUD = ""

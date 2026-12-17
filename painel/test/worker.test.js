@@ -12,9 +12,28 @@ function env(extra = {}) {
 }
 const call = (e, method, path, body, headers = {}) => worker.fetch(new Request(`https://p${path}`, { method, body, headers: method === 'GET' ? headers : { 'X-Painel': '1', ...headers }, duplex: 'half' }), e);
 
-test('401 without access', async () => {
+test('401 without session', async () => {
   const r = await call(env({ DEV_SKIP_ACCESS: '' }), 'GET', '/api/imoveis');
   assert.equal(r.status, 401);
+});
+test('login sets a long-lived HttpOnly cookie that opens the API', async () => {
+  const { hashSenha } = await import('../src/auth.js');
+  const e = env({ DEV_SKIP_ACCESS: '', SESSION_KEY: 'k'.repeat(40), USERS: JSON.stringify({ 'c@x.com': await hashSenha('senha-boa-longa') }) });
+  const bad = await call(e, 'POST', '/api/entrar', JSON.stringify({ email: 'c@x.com', senha: 'x' }));
+  assert.equal(bad.status, 401);
+  const ok = await call(e, 'POST', '/api/entrar', JSON.stringify({ email: 'c@x.com', senha: 'senha-boa-longa' }));
+  assert.equal(ok.status, 200);
+  const ck = ok.headers.get('Set-Cookie');
+  assert.match(ck, /HttpOnly/); assert.match(ck, /Secure/); assert.match(ck, /SameSite=Strict/);
+  assert.ok(Number(ck.match(/Max-Age=(\d+)/)[1]) >= 10 * 365 * 86400);
+  const r = await call(e, 'GET', '/api/imoveis', undefined, { Cookie: ck.split(';')[0] });
+  assert.equal(r.status, 200);
+  const out = await call(e, 'POST', '/api/sair', '', { Cookie: ck.split(';')[0] });
+  assert.match(out.headers.get('Set-Cookie'), /Max-Age=0/);
+});
+test('login needs X-Painel too', async () => {
+  const r = await worker.fetch(new Request('https://p/api/entrar', { method: 'POST', body: '{}' }), env({ DEV_SKIP_ACCESS: '' }));
+  assert.equal(r.status, 403);
 });
 test('non-api paths go to assets without auth', async () => {
   assert.equal(await (await call(env({ DEV_SKIP_ACCESS: '' }), 'GET', '/')).text(), 'asset');
