@@ -17,6 +17,6 @@
   "suites": 2,
   "vagas": 3,
   "publicado": true,
-  "vendido": false,
+  "vendido": true,
   "ja_tem_marca": false
 }
