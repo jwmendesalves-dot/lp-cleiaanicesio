@@ -1,0 +1,21 @@
+{
+  "fotos": [
+    "img/teste-painel-casa-jardim-italia-apagar-2100ae.jpg",
+    "img/teste-painel-casa-jardim-italia-apagar-2b6ee0.jpg",
+    "img/teste-painel-casa-jardim-italia-apagar-4c8699.jpg"
+  ],
+  "titulo": "TESTE PAINEL Casa Jardim Itália (apagar)",
+  "tipo": "Venda",
+  "local": "Jardim Itália, Cuiabá",
+  "preco": "R$ 1.350.000",
+  "extra": "Piscina",
+  "resumo": "Casa de teste do painel.",
+  "diferenciais": "Linha um\nLinha dois",
+  "area": 210,
+  "quartos": 3,
+  "suites": 2,
+  "vagas": 3,
+  "publicado": false,
+  "vendido": false,
+  "ja_tem_marca": false
+}
