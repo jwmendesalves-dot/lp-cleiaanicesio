@@ -102,3 +102,9 @@ test('video over 25 MB is 413 until the build compresses video', async () => {
   const r = await call(env(), 'POST', '/api/blob', 'x', { 'X-Tipo': 'video', 'Content-Length': String(Math.ceil(26 * 1024 * 1024 * 4 / 3)) });
   assert.equal(r.status, 413);
 });
+
+test('config is readable before login (preview CSS and thumbnails need SITE_URL)', async () => {
+  const r = await call(env({ DEV_SKIP_ACCESS: '' }), 'GET', '/api/config');
+  assert.equal(r.status, 200);
+  assert.deepEqual(await r.json(), { site_url: 'https://site/' });
+});

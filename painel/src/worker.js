@@ -23,7 +23,6 @@ async function api(request, env, url) {
   const m = p.match(/^\/api\/imoveis\/([a-z0-9-]+)$/);
   const method = request.method;
 
-  if (p === '/api/config' && method === 'GET') return json({ site_url: env.SITE_URL });
   if (p === '/api/imoveis' && method === 'GET') return json(await listImoveis(gh));
   if (p === '/api/imoveis' && method === 'POST') {
     const b = await body(request);
@@ -84,6 +83,8 @@ export default {
     // Custom header forces a CORS preflight, so other sites can't post forms with the session cookie.
     if (request.method !== 'GET' && request.headers.get('X-Painel') !== '1') return json({ erro: 'Pedido recusado.' }, 403);
     if (request.method === 'POST' && (url.pathname === '/api/entrar' || url.pathname === '/api/sair')) return login(request, env, url);
+    // Public: only the site's own URL, needed before login for the preview CSS and list thumbnails.
+    if (url.pathname === '/api/config' && request.method === 'GET') return json({ site_url: env.SITE_URL });
     if (!(await sessao(request, env))) return json({ erro: 'não autorizado' }, 401);
     try {
       return await api(request, env, url);
