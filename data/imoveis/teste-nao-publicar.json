@@ -7,6 +7,7 @@
   "tipo": "Venda",
   "local": "Teste",
   "preco": "Consulte",
+  "resumo": "Rascunho de teste editado.",
   "video": "vid/teste-nao-publicar-13a62f.mp4",
   "publicado": false,
   "vendido": false,
