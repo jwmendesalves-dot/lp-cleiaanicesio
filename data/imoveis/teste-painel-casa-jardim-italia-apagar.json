@@ -16,7 +16,7 @@
   "quartos": 3,
   "suites": 2,
   "vagas": 3,
-  "publicado": true,
-  "vendido": true,
+  "publicado": false,
+  "vendido": false,
   "ja_tem_marca": false
 }
