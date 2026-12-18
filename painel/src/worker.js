@@ -65,8 +65,8 @@ async function sessao(request, env) {
 async function login(request, env, url) {
   if (url.pathname === '/api/entrar') {
     const b = await request.json().catch(() => ({}));
-    const email = await entrar(b.email, b.senha, env);
-    if (!email) return json({ erro: 'E-mail ou senha incorretos.' }, 401);
+    const { email, status, erro } = await entrar(b.email, b.senha, env);
+    if (!email) return json({ erro }, status);
     const r = json({ email });
     r.headers.set('Set-Cookie', `${COOKIE}=${await criarSessao(email, env.SESSION_KEY)}; ${COOKIE_ATTRS}; Max-Age=${TEN_YEARS}`);
     return r;

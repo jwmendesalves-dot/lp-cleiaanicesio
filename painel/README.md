@@ -32,7 +32,8 @@ Login: e-mail e senha, sem prazo de validade. Senhas guardadas só como hash (PB
 5. Teste: `curl https://<host>/api/imoveis` sem login tem que responder 401.
 
 `DEV_SKIP_ACCESS=1` só existe em `.dev.vars` (desenvolvimento local). Nunca defina em produção.
-Sem limite de tentativas de senha: a proteção é o tamanho da senha gerada (16 caracteres aleatórios).
+Bloqueio: 5 senhas erradas seguidas para um e-mail cadastrado bloqueiam esse e-mail por 30 minutos (contador no KV `TENTATIVAS`).
+Se o KV falhar, ninguém entra (503) até ele voltar.
 
 ## Limites
 

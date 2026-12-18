@@ -8,7 +8,9 @@ function env(extra = {}) {
   const gh = fakeGitHub({ 'data/imoveis/casa.json': casa, 'img/c1.webp': 'c1' });
   gh.raw = async (p) => new Response(gh.files()[p] ?? null, { status: gh.files()[p] ? 200 : 404 });
   gh.latestRun = async () => ({ status: 'completed', conclusion: 'success', html_url: 'u' });
-  return { DEV_SKIP_ACCESS: '1', SITE_URL: 'https://site/', __gh: gh, ASSETS: { fetch: () => new Response('asset') }, ...extra };
+  const m = new Map();
+  const TENTATIVAS = { get: async (k) => m.get(k) ?? null, put: async (k, v) => { m.set(k, v); }, delete: async (k) => { m.delete(k); } };
+  return { DEV_SKIP_ACCESS: '1', SITE_URL: 'https://site/', __gh: gh, ASSETS: { fetch: () => new Response('asset') }, TENTATIVAS, ...extra };
 }
 const call = (e, method, path, body, headers = {}) => worker.fetch(new Request(`https://p${path}`, { method, body, headers: method === 'GET' ? headers : { 'X-Painel': '1', ...headers }, duplex: 'half' }), e);
 
@@ -30,6 +32,15 @@ test('login sets a long-lived HttpOnly cookie that opens the API', async () => {
   assert.equal(r.status, 200);
   const out = await call(e, 'POST', '/api/sair', '', { Cookie: ck.split(';')[0] });
   assert.match(out.headers.get('Set-Cookie'), /Max-Age=0/);
+});
+test('login locks the e-mail after 5 wrong passwords (429)', async () => {
+  const { hashSenha } = await import('../src/auth.js');
+  const e = env({ DEV_SKIP_ACCESS: '', SESSION_KEY: 'k'.repeat(40), USERS: JSON.stringify({ 'c@x.com': await hashSenha('senha-boa-longa') }) });
+  for (let i = 0; i < 4; i++) assert.equal((await call(e, 'POST', '/api/entrar', JSON.stringify({ email: 'c@x.com', senha: 'x' }))).status, 401);
+  const r = await call(e, 'POST', '/api/entrar', JSON.stringify({ email: 'c@x.com', senha: 'x' }));
+  assert.equal(r.status, 429);
+  assert.match((await r.json()).erro, /30 minutos/);
+  assert.equal((await call(e, 'POST', '/api/entrar', JSON.stringify({ email: 'c@x.com', senha: 'senha-boa-longa' }))).status, 429);
 });
 test('login needs X-Painel too', async () => {
   const r = await worker.fetch(new Request('https://p/api/entrar', { method: 'POST', body: '{}' }), env({ DEV_SKIP_ACCESS: '' }));

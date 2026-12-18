@@ -1,7 +1,9 @@
 // Login by e-mail + password for the two panel users. Hashes live in the USERS secret
 // ({"email": "pbkdf2$<iter>$<salt>$<hash>"}); sessions are HMAC-signed cookies with no expiry
 // (asked for). Logging everyone out = rotate SESSION_KEY; removing a user from USERS also locks them out.
-// shortcut: no lockout after failed tries (no storage); relies on long random passwords. Add KV rate limit if exposed to abuse.
+// Lockout: after MAX_FALHAS wrong passwords for a known e-mail, that e-mail is blocked for BLOQUEIO s (KV TENTATIVAS).
+// Only known e-mails are counted, so random e-mails can't burn the KV free-tier write quota.
+// shortcut: KV is eventually consistent, so a few extra tries can slip through across Cloudflare locations; use a Durable Object if that matters.
 const ITER = 20000; // kept low for the free plan's 10 ms CPU budget; strength comes from password length
 const enc = new TextEncoder();
 const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -52,9 +54,28 @@ export async function lerSessao(cookie, key, usersJson) {
   }
 }
 
+export const MAX_FALHAS = 5;
+export const BLOQUEIO = 30 * 60;
+const ERRADO = { status: 401, erro: 'E-mail ou senha incorretos.' };
+
+// Returns { email } on success, else { status, erro }. Fails closed when the counter can't be read or written.
 export async function entrar(email, senha, env) {
   const e = String(email || '').trim().toLowerCase();
   const hash = usuarios(env.USERS)[e];
-  if (!hash || !env.SESSION_KEY || !(await verificarSenha(String(senha || ''), hash))) return null;
-  return e;
+  if (!hash || !env.SESSION_KEY) return ERRADO;
+  const chave = `falhas:${e}`;
+  try {
+    const falhas = Number(await env.TENTATIVAS.get(chave)) || 0;
+    if (falhas >= MAX_FALHAS) return { status: 429, erro: 'Muitas tentativas erradas. Espere 30 minutos e tente de novo.' };
+    if (await verificarSenha(String(senha || ''), hash)) {
+      if (falhas) await env.TENTATIVAS.delete(chave);
+      return { email: e };
+    }
+    await env.TENTATIVAS.put(chave, String(falhas + 1), { expirationTtl: BLOQUEIO });
+    const restam = MAX_FALHAS - falhas - 1;
+    if (!restam) return { status: 429, erro: 'Muitas tentativas erradas. Espere 30 minutos e tente de novo.' };
+    return restam <= 2 ? { ...ERRADO, erro: `${ERRADO.erro} Restam ${restam} tentativa(s) antes de bloquear por 30 minutos.` } : ERRADO;
+  } catch {
+    return { status: 503, erro: 'Não deu para entrar agora. Tente de novo em instantes.' };
+  }
 }

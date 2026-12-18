@@ -7,6 +7,11 @@ directory = "public"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
 
+# Wrong-password counter for the login lockout (src/auth.js). Same namespace for dev and producao.
+[[kv_namespaces]]
+binding = "TENTATIVAS"
+id = "c3220b146bf44ac7b34757ba2a666502"
+
 [vars]
 REPO = "jwmendesalves-dot/lp-cleiaanicesio"
 BRANCH = "painel-teste"
@@ -23,6 +28,10 @@ preview_urls = false
 directory = "public"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
+
+[[env.producao.kv_namespaces]]
+binding = "TENTATIVAS"
+id = "c3220b146bf44ac7b34757ba2a666502"
 
 [env.producao.vars]
 REPO = "jwmendesalves-dot/lp-cleiaanicesio"
