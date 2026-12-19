@@ -296,9 +296,9 @@ def index():
 <section class="hero" data-sc-act="flow">
   <div class="sc-wrap hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">Gestão comercial · Investimentos</p>
-      <h1>Imóveis de alto padrão em Cuiabá e no litoral de Santa Catarina</h1>
-      <p class="lede">Há mais de 15 anos a Cléia acompanha compra, venda, lançamentos e investimentos, do primeiro contato até a chave na mão.</p>
+      <p class="eyebrow">Gestão comercial · Negócios imobiliários · Investimentos</p>
+      <h1>Inteligência imobiliária para grandes decisões.</h1>
+      <p class="lede">Mais de 15 anos de experiência conectando pessoas, imóveis e oportunidades.</p>
       <div class="hero-acts"><a class="btn btn--light btn--wide" href="#imoveis">Conheça as oportunidades</a><a class="link" href="{wa('Olá, Cléia! Vim pelo seu site.')}" target="_blank" rel="noopener">Falar com Cléia pelo WhatsApp {ARROW}</a></div>
     </div>
     <figure class="hero-photo">
