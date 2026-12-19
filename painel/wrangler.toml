@@ -15,7 +15,7 @@ id = "c3220b146bf44ac7b34757ba2a666502"
 [vars]
 REPO = "jwmendesalves-dot/lp-cleiaanicesio"
 BRANCH = "painel-teste"
-SITE_URL = "https://jwmendesalves-dot.github.io/lp-cleiaanicesio/"
+SITE_URL = "https://cleiaanicesio.com.br/"
 
 # Production: `npx wrangler deploy --env producao`. Same Worker name; commits go to main.
 # Secrets (wrangler secret put … --env producao): GITHUB_TOKEN, SESSION_KEY, USERS (via scripts/usuarios.mjs).
@@ -36,4 +36,4 @@ id = "c3220b146bf44ac7b34757ba2a666502"
 [env.producao.vars]
 REPO = "jwmendesalves-dot/lp-cleiaanicesio"
 BRANCH = "main"
-SITE_URL = "https://jwmendesalves-dot.github.io/lp-cleiaanicesio/"
+SITE_URL = "https://cleiaanicesio.com.br/"

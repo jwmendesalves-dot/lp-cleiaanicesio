@@ -22,7 +22,7 @@ jobs:
       - run: pip install pillow==11.*
       - run: python build.py
         env:
-          BASE: https://jwmendesalves-dot.github.io/lp-cleiaanicesio/
+          BASE: https://cleiaanicesio.com.br/
       - name: Montar pasta publicada
         run: |
           mkdir _site

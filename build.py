@@ -4,7 +4,7 @@
 import html, json, os, shutil
 from urllib.parse import quote
 
-BASE = os.environ.get("BASE", "https://jwmendesalves-dot.github.io/lp-cleiaanicesio/")
+BASE = os.environ.get("BASE", "https://cleiaanicesio.com.br/")
 WA = "5565999457413"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 e = html.escape
