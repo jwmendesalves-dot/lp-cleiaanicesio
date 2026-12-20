@@ -10,6 +10,7 @@ const midia = (p) => `/api/midia/${p}`;
 
 let site = '';
 let lista = [];
+let numeros = {}; // last 30 days per slug: { visita, whatsapp, compartilhar }
 // cur: { slug|null, sha, fotos:[{key, path?, blob?, url}], video:{path?|blob?, status, progress} | null }
 let cur = null;
 let salvando = false;
@@ -362,6 +363,13 @@ function estado(i) {
   if (i.dados.publicado === false) return ['escondido', 'Escondido'];
   return ['no-site', 'No site'];
 }
+function contagem(slug) {
+  const n = numeros[slug];
+  if (!n) return '';
+  const partes = [[n.visita, 'visita', 'visitas'], [n.whatsapp, 'WhatsApp', 'WhatsApp'], [n.compartilhar, 'envio', 'envios']]
+    .filter(([v]) => v).map(([v, um, varios]) => `${v} ${v === 1 ? um : varios}`);
+  return partes.length ? `<small class="item-num" title="Últimos 30 dias">${partes.join(' · ')}</small>` : '';
+}
 function desenharLista() {
   const q = $('#busca').value.trim().toLowerCase();
   const t = $('#f-tipo').value;
@@ -377,7 +385,7 @@ function desenharLista() {
     const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     return `<li><a href="#/editar/${i.slug}" class="item">
       ${capa ? `<img src="${site}og/${i.slug}.jpg" data-alt="${midia(capa)}" alt="" loading="lazy">` : '<span class="sem-foto"></span>'}
-      <span class="item-txt">${i.dados.codigo ? `<span class="item-cod">${esc(i.dados.codigo)}</span>` : ''}<b>${esc(i.dados.titulo)}</b><small>${esc(i.dados.tipo)} · ${esc(i.dados.preco)}</small></span>
+      <span class="item-txt">${i.dados.codigo ? `<span class="item-cod">${esc(i.dados.codigo)}</span>` : ''}<b>${esc(i.dados.titulo)}</b><small>${esc(i.dados.tipo)} · ${esc(i.dados.preco)}</small>${contagem(i.slug)}</span>
       <span class="tag tag--${cls}">${rot}</span></a></li>`;
   }).join('');
   $('#vazio').hidden = itens.length > 0;
@@ -388,7 +396,7 @@ function desenharLista() {
 
 async function carregarLista() {
   try {
-    lista = await api('GET', '/api/imoveis');
+    [lista, numeros] = await Promise.all([api('GET', '/api/imoveis'), api('GET', '/api/estatisticas').catch(() => ({}))]);
     desenharLista();
   } catch (err) {
     if (err.status === 401) return;

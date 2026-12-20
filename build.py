@@ -186,7 +186,7 @@ def interesse(i):
 def card(i, p):
     acts = "" if i.get("vendido") else (f'<a class="link link--quiet" href="{interesse(i)}" target="_blank" rel="noopener">WhatsApp</a>'
                                         f'<button type="button" class="link link--quiet" {share_attrs(i, p)}>Enviar a um cliente</button>')
-    return f'''<article class="prop" data-tipo="{e(i["tipo"])}">
+    return f'''<article class="prop" data-tipo="{e(i["tipo"])}" data-slug="{i["slug"]}">
         <a class="prop-media" href="{p}imoveis/{i["slug"]}/">{media(i, p)}{faixa(i)}</a>
         <div class="prop-label">{label(i)}</div>
         <div class="prop-acts"><a class="link" href="{p}imoveis/{i["slug"]}/">{KEY} Ver imóvel</a>{acts}</div>
@@ -460,7 +460,7 @@ def page(i):
     others = "\n      ".join(card(o, p) for o in IMOVEIS if o is not i)
     gallery = json.dumps([p + f for f in fotos])
     return head(f"{i['titulo']} · {'Vendido' if sold else i['preco']}", i["resumo"], og_name(i), url, 2) + f'''
-<body class="page-prop">
+<body class="page-prop" data-slug="{i["slug"]}">
 {nav(2)}
 <main>
 <section class="prop-hero">
@@ -514,6 +514,7 @@ if IMOVEIS:  # a sold listing's page drops price, WhatsApp and share
     _p = page({**IMOVEIS[0], "vendido": True, "preco": "R$ 123.456"})
     _q = page({**IMOVEIS[0], "codigo": "CA-777", "condominio": "R$ 900", "iptu": "R$ 2.400/ano", "status": "reservado", "vendido": False})
     assert "Código CA-777" in _q and "R$ 900" in _q and "R$ 2.400/ano" in _q and "Reservado" in _q and "CA-777" in _q.split("wa.me")[1]
+    assert f'data-slug="{IMOVEIS[0]["slug"]}"' in _q and 'data-slug="t"' in card(_t, "")
     assert "Vendido" in _p and "R$ 123.456" not in _p and "Agendar visita" not in _p and "data-share" not in _p.split('<section class="more">')[0]
 
 

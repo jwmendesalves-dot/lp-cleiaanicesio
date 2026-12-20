@@ -1,4 +1,5 @@
 import { entrar, criarSessao, lerSessao } from './auth.js';
+import { registrarEvento, estatisticas } from './eventos.js';
 import { github } from './github.js';
 import { listImoveis, getImovel, saveImovel, deleteImovel } from './imoveis.js';
 
@@ -47,6 +48,7 @@ async function api(request, env, url) {
     return json({ sha: await gh.streamBlob(request.body, len) });
   }
   if (p === '/api/status' && method === 'GET') return json(await gh.latestRun());
+  if (p === '/api/estatisticas' && method === 'GET') return json(await estatisticas(env.DB));
   if (p.startsWith('/api/midia/') && method === 'GET') {
     const path = decodeURIComponent(p.slice('/api/midia/'.length));
     if (!/^(img|vid)\/[\w.-]+$/.test(path) || path.includes('..')) return json({ erro: 'Caminho inválido.' }, 400);
@@ -80,6 +82,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+    // Public beacon from the site (navigator.sendBeacon, text/plain): counts only, never fails the visitor's page.
+    if (url.pathname === '/api/evento' && request.method === 'POST') {
+      const b = await request.json().catch(() => ({}));
+      try { return (await registrarEvento(env.DB, b.slug, b.tipo)) ? new Response(null, { status: 204 }) : json({ erro: 'evento inválido' }, 400); }
+      catch (e) { console.error(e); return new Response(null, { status: 204 }); }
+    }
     // Custom header forces a CORS preflight, so other sites can't post forms with the session cookie.
     if (request.method !== 'GET' && request.headers.get('X-Painel') !== '1') return json({ erro: 'Pedido recusado.' }, 403);
     if (request.method === 'POST' && (url.pathname === '/api/entrar' || url.pathname === '/api/sair')) return login(request, env, url);
