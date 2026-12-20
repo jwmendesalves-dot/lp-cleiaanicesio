@@ -1,0 +1,22 @@
+{
+  "fotos": [
+    "img/teste-codigo-e-campos-apagar-3f9395.jpg",
+    "img/teste-codigo-e-campos-apagar-a3f1de.jpg"
+  ],
+  "titulo": "TESTE código e campos (apagar) (cópia)",
+  "tipo": "Venda",
+  "local": "Teste",
+  "preco": "R$ 1.500.000",
+  "extra": "Piscina",
+  "condominio": "R$ 1.100",
+  "iptu": "R$ 3.200",
+  "area": 280,
+  "quartos": 4,
+  "suites": 3,
+  "vagas": 4,
+  "banheiros": 5,
+  "publicado": false,
+  "ja_tem_marca": false,
+  "status": "disponivel",
+  "codigo": "CA-014"
+}
