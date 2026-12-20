@@ -47,5 +47,11 @@ export function parseWhatsApp(texto) {
   if (q !== undefined) r.quartos = q;
   if (s !== undefined) r.suites = s;
   if (v !== undefined) r.vagas = v;
+  const b = count(t, 'banheiros?|wcs?');
+  if (b !== undefined) r.banheiros = b;
+  for (const [k, palavra] of [['condominio', 'condom[ií]nio|cond\\.'], ['iptu', 'iptu']]) {
+    const m = t.match(new RegExp(`(?:${palavra})[^\\d]{0,20}?(?:R\\$\\s*)?(\\d[\\d.,]*)`, 'iu'));
+    if (m) r[k] = brl(toNumber(m[1], false));
+  }
   return r;
 }

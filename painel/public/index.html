@@ -33,7 +33,7 @@
     <label class="sr" for="f-tipo">Tipo</label>
     <select id="f-tipo"><option value="">Todos os tipos</option><option>Venda</option><option>Locação</option><option>Lançamento</option><option>Investimento</option></select>
     <label class="sr" for="f-estado">Situação</label>
-    <select id="f-estado"><option value="">Todas</option><option value="no-site">No site</option><option value="escondido">Escondidos</option><option value="vendido">Vendidos</option></select>
+    <select id="f-estado"><option value="">Todas</option><option value="no-site">No site</option><option value="escondido">Escondidos</option><option value="reservado">Reservados</option><option value="vendido">Vendidos</option></select>
   </div>
   <ul class="lista" id="lista"></ul>
   <p class="vazio" id="vazio" hidden>Nenhum imóvel encontrado.</p>
@@ -72,14 +72,21 @@
         <label>Quartos <input name="quartos" inputmode="numeric"></label>
         <label>Suítes <input name="suites" inputmode="numeric"></label>
         <label>Vagas <input name="vagas" inputmode="numeric"></label>
+        <label>Banheiros <input name="banheiros" inputmode="numeric"></label>
       </div>
       <label>Um destaque curto <span class="opc">(ex.: Piscina)</span> <input name="extra"></label>
       <label>Descrição curta <textarea name="resumo" rows="3" placeholder="Uma ou duas frases sobre o imóvel."></textarea></label>
       <label>Informações sobre o imóvel <span class="opc">(uma por linha)</span> <textarea name="diferenciais" rows="5"></textarea></label>
       <label>Localização <span class="opc">(opcional)</span> <input name="localizacao" placeholder="Ex.: Região do Parque Tia Nair"></label>
+      <div class="grid2">
+        <label>Condomínio <span class="opc">(opcional)</span> <input name="condominio" placeholder="Ex.: R$ 900"></label>
+        <label>IPTU <span class="opc">(opcional)</span> <input name="iptu" placeholder="Ex.: R$ 2.400/ano"></label>
+      </div>
       <label>Posição na vitrine <span class="opc">(1 aparece primeiro)</span> <input name="ordem" inputmode="numeric"></label>
       <label class="check"><input type="checkbox" name="publicado" checked> Mostrar no site</label>
-      <label class="check"><input type="checkbox" name="vendido"> Já foi vendido</label>
+      <label>Situação
+        <select name="status"><option value="disponivel">Disponível</option><option value="reservado">Reservado</option><option value="vendido">Vendido</option></select>
+      </label>
       <label class="check"><input type="checkbox" name="ja_tem_marca"> As fotos já têm a marca d'água</label>
     </section>
 
@@ -91,6 +98,7 @@
     <ul class="erros" id="erros" role="alert"></ul>
     <div class="acoes">
       <button type="submit" class="btn" id="salvar">Salvar</button>
+      <button type="button" class="btn btn--ghost" id="duplicar" hidden>Duplicar</button>
       <button type="button" class="btn btn--danger" id="excluir" hidden>Excluir</button>
     </div>
   </form>

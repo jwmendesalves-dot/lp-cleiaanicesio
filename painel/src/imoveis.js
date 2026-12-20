@@ -54,6 +54,9 @@ export async function saveImovel(gh, { slug, shaBase, dados, novas = [] }) {
       if (cur.sha !== shaBase) throw fail(409, 'Alguém mudou este imóvel. Recarregue para ver a versão nova; seu texto continua guardado.');
       old = parse(cur);
     }
+    // Reference code (CA-001…): kept forever once given; new or old code-less listings get the next free number.
+    const usados = all.map((x) => Number((parse(x).codigo || '').slice(3)) || 0);
+    const codigo = old?.codigo || `CA-${String(Math.max(0, ...usados) + 1).padStart(3, '0')}`;
     const paths = {};
     const entries = [];
     for (const n of novas) {
@@ -61,7 +64,7 @@ export async function saveImovel(gh, { slug, shaBase, dados, novas = [] }) {
       paths[n.ref] = `${n.tipo === 'foto' ? 'img' : 'vid'}/${s}-${hex6()}.${n.ext}`;
       entries.push({ path: paths[n.ref], sha: n.sha });
     }
-    const d = { ...dados, fotos: (dados.fotos || []).map((f) => paths[f] || f), video: paths[dados.video] || dados.video };
+    const d = { ...dados, codigo, fotos: (dados.fotos || []).map((f) => paths[f] || f), video: paths[dados.video] || dados.video };
     const v = validateDados(d);
     if (!v.ok) throw fail(400, v.erros[0], { erros: v.erros });
     if (!v.dados.fotos.every((f) => FOTO_PATH.test(f)) || (v.dados.video && !VIDEO_PATH.test(v.dados.video))) throw fail(400, 'Foto ou vídeo inválido.');

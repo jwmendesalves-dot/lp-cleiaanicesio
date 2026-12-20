@@ -90,7 +90,10 @@ s{color:var(--sc-ink-soft);font-weight:400;margin-right:.5rem;font-size:.85em}
 .rail-btn[disabled]{opacity:0;pointer-events:none}
 .prop{width:clamp(17rem,24vw,22rem);display:flex;flex-direction:column}
 .prop[hidden]{display:none}
-.prop-media{display:block;aspect-ratio:4/5;max-height:44svh;overflow:hidden;border-radius:var(--r);background:var(--sc-surface)}
+.prop-media{position:relative;display:block;aspect-ratio:4/5;max-height:44svh;overflow:hidden;border-radius:var(--r);background:var(--sc-surface)}
+.faixa{position:absolute;top:1rem;left:-2.6rem;width:10rem;padding:.35rem 0;transform:rotate(-35deg);text-align:center;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sc-canvas);background:var(--sc-ink);box-shadow:0 4px 10px -4px rgba(0,0,0,.4);pointer-events:none}
+.faixa--reservado{background:var(--sc-accent)}
+.prop-ref{margin:.4rem 0 0;font-size:.85rem;letter-spacing:.06em;color:var(--sc-ink-soft)}
 .prop-media video,.prop-media img{width:100%;height:100%;object-fit:cover;transition:scale .9s var(--ease)}
 @media (hover:hover) and (pointer:fine){.prop-media:hover video,.prop-media:hover img{scale:1.04}}
 .prop-label{padding-top:1rem;display:grid;gap:.25rem}
