@@ -20,5 +20,6 @@
   "preco_antigo": "",
   "publicado": true,
   "ordem": 1,
-  "ja_tem_marca": true
+  "ja_tem_marca": true,
+  "codigo": "CA-001"
 }
