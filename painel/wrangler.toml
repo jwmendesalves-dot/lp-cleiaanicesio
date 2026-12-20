@@ -12,6 +12,13 @@ run_worker_first = ["/api/*"]
 binding = "TENTATIVAS"
 id = "c3220b146bf44ac7b34757ba2a666502"
 
+# Visit/click counters from the public site (src/eventos.js). Same database for dev and producao.
+[[d1_databases]]
+binding = "DB"
+database_name = "cleia-eventos"
+database_id = "2f729742-eb8a-4442-a59d-d0edf6698010"
+migrations_dir = "migrations"
+
 [vars]
 REPO = "jwmendesalves-dot/lp-cleiaanicesio"
 BRANCH = "painel-teste"
@@ -32,6 +39,12 @@ run_worker_first = ["/api/*"]
 [[env.producao.kv_namespaces]]
 binding = "TENTATIVAS"
 id = "c3220b146bf44ac7b34757ba2a666502"
+
+[[env.producao.d1_databases]]
+binding = "DB"
+database_name = "cleia-eventos"
+database_id = "2f729742-eb8a-4442-a59d-d0edf6698010"
+migrations_dir = "migrations"
 
 [env.producao.vars]
 REPO = "jwmendesalves-dot/lp-cleiaanicesio"

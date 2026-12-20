@@ -159,3 +159,16 @@ if (form) form.addEventListener('submit', ev => {
   const msg = `Olá, Cléia! Sou ${d.get('nome').trim()}. Quero ${d.get('obj')}: ${d.get('tipo').toLowerCase()}, faixa ${d.get('faixa')}. Pode me mostrar opções?`;
   window.open(`https://wa.me/${WA}?text=` + encodeURIComponent(msg), '_blank', 'noopener');
 });
+
+// Visit and click counters for the listings panel: no cookie, no personal data, never blocks the page.
+(() => {
+  const URL_EVENTO = 'https://cleia-painel.jwmendesalves.workers.dev/api/evento';
+  const enviar = (slug, tipo) => { try { navigator.sendBeacon(URL_EVENTO, JSON.stringify({ slug, tipo })); } catch {} };
+  const pagina = document.body.dataset.slug;
+  if (pagina) enviar(pagina, 'visita');
+  document.addEventListener('click', (e) => {
+    const alvo = e.target.closest('a[href*="wa.me"], [data-share]');
+    const slug = alvo && (alvo.closest('[data-slug]')?.dataset.slug || pagina);
+    if (slug) enviar(slug, alvo.matches('[data-share]') ? 'compartilhar' : 'whatsapp');
+  }, true);
+})();
