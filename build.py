@@ -1,7 +1,7 @@
 # Builds the static site from data/imoveis.json: index.html + imoveis/<slug>/index.html
 # (one shareable page per property, each with its own WhatsApp/Open Graph preview).
 # Run: python3 build.py   (BASE env var = public URL of the site, with trailing slash)
-import html, json, os, shutil
+import html, json, os, re, shutil
 from urllib.parse import quote
 
 BASE = os.environ.get("BASE", "https://cleiaanicesio.com.br/")
@@ -19,6 +19,16 @@ def local_path(p):
 
 MARK = os.path.join(ROOT, "img", "marca", "elas-no-imovel.png")   # watermark "Elas no Imóvel" (white, transparent)
 MARK_V = "m1"   # bump when the watermark look changes, so cached copies are redone
+
+
+def precisa_marca(foto, i):
+    """Photos sent through the panel (img/<slug>-<6 hex>.jpg|webp) never carry the watermark yet, so they always get it;
+    ja_tem_marca only covers the older photos that came already marked."""
+    return bool(re.search(r"img/[a-z0-9-]+-[0-9a-f]{6}\.(jpe?g|webp)$", foto or "")) or not i.get("ja_tem_marca")
+
+assert precisa_marca("img/sobrado-riviera-ditalia-0188d3.jpg", {"ja_tem_marca": True})
+assert not precisa_marca("img/riv_sala.webp", {"ja_tem_marca": True})
+assert precisa_marca("img/riv_sala.webp", {"ja_tem_marca": False})
 
 
 def web_image(p, mark=True):
@@ -92,7 +102,7 @@ for fn in sorted(os.listdir(folder)):
     i.setdefault("preco_antigo", ""); i.setdefault("local", ""); i.setdefault("resumo", "")
     i["medidas"] = medidas(i)
     i["destaques"] = [l.strip(" -•\t") for l in (i.get("diferenciais") or "").splitlines() if l.strip(" -•\t")]
-    i["fotos"] = [web_image(local_path(f), not i.get("ja_tem_marca")) for f in (i.get("fotos") or []) if f]
+    i["fotos"] = [web_image(local_path(f), precisa_marca(f, i)) for f in (i.get("fotos") or []) if f]
     i["video"] = local_path(i.get("video"))
     assert i.get("titulo") and i["fotos"], f"imóvel sem título ou sem foto: {fn}"
     IMOVEIS.append(i)
