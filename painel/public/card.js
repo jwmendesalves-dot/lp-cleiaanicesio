@@ -1,26 +1,35 @@
-// Mirrors build.py card()/label()/medidas() so the preview matches the site. Keep in sync.
+// Mirrors build.py card()/label()/medidas()/faixa() so the preview matches the site. Keep in sync.
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const num = (v) => (v === '' || v == null ? '' : typeof v === 'number' ? v.toLocaleString('pt-BR') : String(v).trim());
 
 export function medidas(i) {
   const out = [];
-  if (num(i.area)) out.push(`${num(i.area)} m²`);
-  for (const [k, one, many] of [['quartos', 'quarto', 'quartos'], ['suites', 'suíte', 'suítes'], ['vagas', 'vaga', 'vagas']]) {
+  if (num(i.area)) out.push({ k: 'area', t: `${num(i.area)} m²` });
+  for (const [k, one, many] of [['quartos', 'quarto', 'quartos'], ['suites', 'suíte', 'suítes'], ['vagas', 'vaga', 'vagas'], ['banheiros', 'banheiro', 'banheiros']]) {
     const n = num(i[k]);
-    if (n && n !== '0') out.push(`${n} ${n === '1' ? one : many}`);
+    if (n && n !== '0') out.push({ k, t: `${n} ${n === '1' ? one : many}` });
   }
-  if ((i.extra || '').trim()) out.push(i.extra.trim());
+  if ((i.extra || '').trim()) out.push({ k: 'extra', t: i.extra.trim() });
   return out;
 }
 
+// área, quartos, suítes and vagas always together; the destaque only takes a free 4th slot
+const linhaCard = (i) => {
+  const m = medidas(i);
+  return [...m.filter((x) => ['area', 'quartos', 'suites', 'vagas'].includes(x.k)), ...m.filter((x) => x.k === 'extra')].slice(0, 4).map((x) => x.t).join(' · ');
+};
+
 export function cardHTML(i, foto) {
-  const preco = i.vendido
+  const st = i.status || (i.vendido ? 'vendido' : 'disponivel');
+  const preco = st === 'vendido'
     ? '<p class="lab-price lab-sold">Vendido</p>'
     : `<p class="lab-price">${i.preco_antigo ? `<s>${esc(i.preco_antigo)}</s>` : ''}${esc(i.preco)}</p>`;
-  const share = i.vendido ? '' : '<button type="button" class="link link--quiet" data-share tabindex="-1">Enviar a um cliente</button>';
+  const faixa = st === 'vendido' || st === 'reservado' ? `<span class="faixa faixa--${st}">${st === 'vendido' ? 'Vendido' : 'Reservado'}</span>` : '';
+  const acts = st === 'vendido' ? '' : '<span class="link link--quiet">WhatsApp</span><span class="link link--quiet">Enviar a um cliente</span>';
+  const ref = i.codigo ? `${esc(i.codigo)} · ` : '';
   return `<article class="prop" data-tipo="${esc(i.tipo)}">
-  <span class="prop-media">${foto ? `<img src="${esc(foto)}" alt="">` : ''}</span>
-  <div class="prop-label"><p class="lab-kind">${esc(i.tipo)} · ${esc(i.local)}</p><h3 class="lab-title">${esc(i.titulo)}</h3><p class="lab-meas">${esc(medidas(i).slice(0, 3).join(' · '))}</p>${preco}</div>
-  <div class="prop-acts"><span class="link">Ver imóvel</span>${share}</div>
+  <span class="prop-media">${foto ? `<img src="${esc(foto)}" alt="">` : ''}${faixa}</span>
+  <div class="prop-label"><p class="lab-kind">${ref}${esc(i.tipo)} · ${esc(i.local)}</p><h3 class="lab-title">${esc(i.titulo)}</h3><p class="lab-meas">${esc(linhaCard(i))}</p>${preco}</div>
+  <div class="prop-acts"><span class="link">Ver imóvel</span>${acts}</div>
 </article>`;
 }

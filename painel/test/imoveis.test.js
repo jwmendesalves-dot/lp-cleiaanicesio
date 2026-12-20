@@ -124,3 +124,26 @@ test('kept path from another listing is allowed', async () => {
   const { sha } = await getImovel(gh, 'casa');
   await saveImovel(gh, { slug: 'casa', shaBase: sha, dados: { ...casa, fotos: ['img/c1.webp', 'img/shared.webp'] }, novas: [] });
 });
+
+test('new listing gets the next reference code', async () => {
+  const gh = fakeGitHub({ 'data/imoveis/casa.json': j({ ...casa, codigo: 'CA-002' }), 'data/imoveis/sala.json': j({ ...sala, codigo: 'CA-010' }), 'img/c1.webp': 'c1', 'img/shared.webp': 's' });
+  const r = await saveImovel(gh, { slug: null, shaBase: '', dados: { ...casa, titulo: 'Nova', codigo: 'CA-999' }, novas: [] });
+  assert.equal(r.dados.codigo, 'CA-011');
+});
+test('edit keeps the stored code even if the client sends another', async () => {
+  const gh = fakeGitHub({ 'data/imoveis/casa.json': j({ ...casa, codigo: 'CA-002' }), 'img/c1.webp': 'c1', 'img/shared.webp': 's' });
+  const { sha } = await getImovel(gh, 'casa');
+  const r = await saveImovel(gh, { slug: 'casa', shaBase: sha, dados: { ...casa, codigo: 'CA-500' }, novas: [] });
+  assert.equal(r.dados.codigo, 'CA-002');
+});
+test('edit of a listing without code assigns one', async () => {
+  const gh = repo();
+  const { sha } = await getImovel(gh, 'casa');
+  const r = await saveImovel(gh, { slug: 'casa', shaBase: sha, dados: casa, novas: [] });
+  assert.equal(r.dados.codigo, 'CA-001');
+});
+test('duplicate reuses photos of another listing', async () => {
+  const gh = repo();
+  const r = await saveImovel(gh, { slug: null, shaBase: '', dados: { ...casa, titulo: 'Casa (cópia)' }, novas: [] });
+  assert.deepEqual(JSON.parse(gh.files()[`data/imoveis/${r.slug}.json`]).fotos, casa.fotos);
+});

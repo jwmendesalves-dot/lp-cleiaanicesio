@@ -27,6 +27,16 @@ test('text with nothing to read returns empty', () => {
 });
 
 test('condomínio, IPTU and taxa prices are ignored', () => {
-  assert.deepEqual(parseWhatsApp('R$ 850.000. Condomínio R$ 1.200, IPTU R$ 300'), { preco: 'R$ 850.000' });
+  assert.deepEqual(parseWhatsApp('R$ 850.000. Condomínio R$ 1.200, IPTU R$ 300'), { preco: 'R$ 850.000', condominio: 'R$ 1.200', iptu: 'R$ 300' });
   assert.equal(parseWhatsApp('Aluguel R$ 4.500 + taxa de condomínio de R$ 800').preco, 'R$ 4.500');
+});
+
+test('banheiros, condomínio and IPTU are read', () => {
+  const r = parseWhatsApp('3 quartos, 4 banheiros. Valor R$ 850.000. Condomínio R$ 1.200, IPTU R$ 300/mês');
+  assert.equal(r.banheiros, 4);
+  assert.equal(r.condominio, 'R$ 1.200');
+  assert.equal(r.iptu, 'R$ 300');
+  assert.equal(r.preco, 'R$ 850.000');
+  assert.equal(parseWhatsApp('2 wc, cond. R$ 650').banheiros, 2);
+  assert.equal(parseWhatsApp('2 wc, cond. R$ 650').condominio, 'R$ 650');
 });

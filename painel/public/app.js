@@ -4,8 +4,8 @@ import { resizePhoto, compressVideo, toBlobBody, VIDEO_FALLBACK_MAX } from './me
 
 const $ = (s) => document.querySelector(s);
 const form = $('#form');
-const FIELDS = ['titulo', 'tipo', 'local', 'preco', 'preco_antigo', 'area', 'quartos', 'suites', 'vagas', 'extra', 'resumo', 'diferenciais', 'localizacao', 'ordem'];
-const CHECKS = ['publicado', 'vendido', 'ja_tem_marca'];
+const FIELDS = ['titulo', 'tipo', 'local', 'preco', 'preco_antigo', 'area', 'quartos', 'suites', 'vagas', 'banheiros', 'extra', 'resumo', 'diferenciais', 'localizacao', 'condominio', 'iptu', 'ordem', 'status'];
+const CHECKS = ['publicado', 'ja_tem_marca'];
 const midia = (p) => `/api/midia/${p}`;
 
 let site = '';
@@ -96,7 +96,8 @@ function lerCampos() {
   return d;
 }
 function porCampos(d) {
-  for (const k of FIELDS) form.elements[k].value = d[k] ?? (k === 'tipo' ? 'Venda' : '');
+  const padrao = { tipo: 'Venda', status: d.vendido ? 'vendido' : 'disponivel' }; // older files only have vendido
+  for (const k of FIELDS) form.elements[k].value = d[k] ?? padrao[k] ?? '';
   for (const k of CHECKS) form.elements[k].checked = k === 'publicado' ? d[k] !== false : !!d[k];
 }
 function dadosParaSalvar() {
@@ -355,7 +356,9 @@ function acompanharPublicacao(prefixo = 'Salvo.') {
 
 // ---------- Views ----------
 function estado(i) {
-  if (i.dados.vendido) return ['vendido', 'Vendido'];
+  const st = i.dados.status || (i.dados.vendido ? 'vendido' : 'disponivel');
+  if (st === 'vendido') return ['vendido', 'Vendido'];
+  if (st === 'reservado') return ['reservado', 'Reservado'];
   if (i.dados.publicado === false) return ['escondido', 'Escondido'];
   return ['no-site', 'No site'];
 }
@@ -364,7 +367,7 @@ function desenharLista() {
   const t = $('#f-tipo').value;
   const s = $('#f-estado').value;
   const itens = lista
-    .filter((i) => !q || `${i.dados.titulo} ${i.dados.local}`.toLowerCase().includes(q))
+    .filter((i) => !q || `${i.dados.codigo || ''} ${i.dados.titulo} ${i.dados.local}`.toLowerCase().includes(q))
     .filter((i) => !t || i.dados.tipo === t)
     .filter((i) => !s || estado(i)[0] === s)
     .sort((a, b) => (a.dados.ordem ?? 99) - (b.dados.ordem ?? 99) || String(a.dados.titulo).localeCompare(b.dados.titulo));
@@ -374,7 +377,7 @@ function desenharLista() {
     const esc = (x) => String(x ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
     return `<li><a href="#/editar/${i.slug}" class="item">
       ${capa ? `<img src="${site}og/${i.slug}.jpg" data-alt="${midia(capa)}" alt="" loading="lazy">` : '<span class="sem-foto"></span>'}
-      <span class="item-txt"><b>${esc(i.dados.titulo)}</b><small>${esc(i.dados.tipo)} · ${esc(i.dados.preco)}</small></span>
+      <span class="item-txt">${i.dados.codigo ? `<span class="item-cod">${esc(i.dados.codigo)}</span>` : ''}<b>${esc(i.dados.titulo)}</b><small>${esc(i.dados.tipo)} · ${esc(i.dados.preco)}</small></span>
       <span class="tag tag--${cls}">${rot}</span></a></li>`;
   }).join('');
   $('#vazio').hidden = itens.length > 0;
@@ -396,6 +399,8 @@ async function carregarLista() {
 async function carregarForm(slug) {
   mostrarErros([]);
   let base = { slug: null, sha: '', dados: { tipo: 'Venda', publicado: true } };
+  const copia = !slug && sessionStorage.getItem('duplicar');
+  if (copia) { sessionStorage.removeItem('duplicar'); base.dados = JSON.parse(copia); }
   if (slug) {
     try { base = await api('GET', `/api/imoveis/${slug}`); } catch (err) { if (err.status === 401) return; aviso(err.erro || 'Imóvel não encontrado.', 'erro'); location.hash = '#/'; return; }
   }
@@ -405,11 +410,12 @@ async function carregarForm(slug) {
     video: base.dados.video ? { path: base.dados.video, status: 'pronto' } : null,
   };
   porCampos(base.dados);
-  $('#form-titulo').textContent = slug ? 'Editar imóvel' : 'Novo imóvel';
+  $('#form-titulo').textContent = slug ? `Editar imóvel${base.dados.codigo ? ` · ${base.dados.codigo}` : ''}` : copia ? 'Novo imóvel (cópia)' : 'Novo imóvel';
   $('#excluir').hidden = !slug;
+  $('#duplicar').hidden = !slug;
   $('#rascunho').hidden = true;
 
-  const r = await lerRascunho();
+  const r = copia ? null : await lerRascunho(); // a copy starts clean (an unsaved "novo" draft was confirmed away first)
   if (r) {
     if (slug && r.sha !== base.sha) aviso('Este imóvel mudou desde o seu rascunho. Confira antes de salvar.', 'erro');
     porCampos(r.campos);
@@ -425,6 +431,15 @@ async function carregarForm(slug) {
   desenharFotos(false);
   desenharVideo();
 }
+// Duplicate: same data and photos (shared files are safe: delete keeps media another listing uses), as a new draft.
+$('#duplicar').addEventListener('click', () => {
+  if (localStorage.getItem('rascunho:novo') && !confirm('Você tem um cadastro novo não salvo. Substituir pela cópia deste imóvel?')) return;
+  localStorage.removeItem('rascunho:novo');
+  const d = { ...lerCampos(), fotos: cur.fotos.filter((f) => f.path).map((f) => f.path), video: cur.video?.path || '' };
+  Object.assign(d, { titulo: `${d.titulo} (cópia)`, publicado: false, status: 'disponivel' });
+  sessionStorage.setItem('duplicar', JSON.stringify(d));
+  location.hash = '#/novo';
+});
 $('#descartar').addEventListener('click', async () => { await limparRascunho(); await carregarForm(cur.slug); });
 
 function mostrarLogin() {

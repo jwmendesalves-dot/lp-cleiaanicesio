@@ -79,6 +79,9 @@ content:
       - name: vagas
         label: Vagas de garagem (só o número)
         type: number
+      - name: banheiros
+        label: Banheiros (só o número)
+        type: number
       - name: extra
         label: Um destaque curto (opcional)
         type: string
@@ -91,6 +94,18 @@ content:
         label: Informações sobre o imóvel (uma por linha)
         type: text
         description: 'Escreva cada informação numa linha. Ex.: Placas solares que geram 1.500 kWh por mês'
+      - name: condominio
+        label: Condomínio (opcional)
+        type: string
+        description: 'Ex.: R$ 900'
+      - name: iptu
+        label: IPTU (opcional)
+        type: string
+        description: 'Ex.: R$ 2.400/ano'
+      - name: codigo
+        label: Código (automático)
+        type: string
+        description: 'Gerado pelo painel (CA-001, CA-002…). Não mude: é o que o cliente cita no WhatsApp.'
       - name: localizacao
         label: Localização (opcional)
         type: string
@@ -115,11 +130,16 @@ content:
         type: boolean
         default: true
         description: Desligue para esconder o imóvel sem apagar.
-      - name: vendido
-        label: Já foi vendido
-        type: boolean
-        default: false
-        description: Ligue quando vender. O imóvel continua na vitrine com o selo Vendido, sem preço e sem botão de WhatsApp.
+      - name: status
+        label: Situação
+        type: select
+        default: disponivel
+        options:
+          values:
+            - { value: disponivel, label: Disponível }
+            - { value: reservado, label: Reservado }
+            - { value: vendido, label: Vendido }
+        description: Reservado e Vendido ganham uma faixa no card. Vendido some o preço e o botão de WhatsApp.
       - name: ordem
         label: Posição na vitrine (opcional)
         type: number

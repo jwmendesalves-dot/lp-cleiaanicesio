@@ -1,9 +1,10 @@
 // Trust boundary: the panel's JSON becomes a file in the site repo, so only known keys pass.
 export const TIPOS = ['Venda', 'Locação', 'Lançamento', 'Investimento'];
-const STR = ['titulo', 'tipo', 'local', 'preco', 'extra', 'resumo', 'diferenciais', 'localizacao', 'video', 'preco_antigo'];
-const NUM = ['area', 'quartos', 'suites', 'vagas', 'ordem'];
-const BOOL = { publicado: true, vendido: false, ja_tem_marca: false };
-const ROTULO = { area: 'Área', quartos: 'Quartos', suites: 'Suítes', vagas: 'Vagas', ordem: 'Posição' };
+const STR = ['titulo', 'tipo', 'local', 'preco', 'extra', 'resumo', 'diferenciais', 'localizacao', 'video', 'preco_antigo', 'condominio', 'iptu'];
+export const STATUS = ['disponivel', 'reservado', 'vendido'];
+const NUM = ['area', 'quartos', 'suites', 'vagas', 'banheiros', 'ordem'];
+const BOOL = { publicado: true, ja_tem_marca: false };
+const ROTULO = { area: 'Área', quartos: 'Quartos', suites: 'Suítes', vagas: 'Vagas', banheiros: 'Banheiros', ordem: 'Posição' };
 
 export function validateDados(d) {
   const erros = [];
@@ -26,5 +27,8 @@ export function validateDados(d) {
     else dados[k] = n;
   }
   for (const [k, def] of Object.entries(BOOL)) dados[k] = typeof d[k] === 'boolean' ? d[k] : def;
+  dados.status = d.status || (d.vendido === true ? 'vendido' : 'disponivel'); // older files only have vendido
+  if (!STATUS.includes(dados.status)) erros.push('Escolha a situação do imóvel.');
+  if (/^CA-\d{3,}$/.test(d.codigo || '')) dados.codigo = d.codigo;
   return erros.length ? { ok: false, erros } : { ok: true, dados };
 }

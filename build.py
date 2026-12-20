@@ -69,11 +69,11 @@ def num(v):
 def medidas(i):
     """The simple form fields (área, quartos, suítes, vagas, destaque) become the measurement row."""
     out = []
-    if num(i.get("area")): out.append({"valor": f'{num(i["area"])} m²', "rotulo": "área"})
-    for k, one, many in (("quartos", "quarto", "quartos"), ("suites", "suíte", "suítes"), ("vagas", "vaga", "vagas")):
+    if num(i.get("area")): out.append({"valor": f'{num(i["area"])} m²', "rotulo": "área", "k": "area"})
+    for k, one, many in (("quartos", "quarto", "quartos"), ("suites", "suíte", "suítes"), ("vagas", "vaga", "vagas"), ("banheiros", "banheiro", "banheiros")):
         n = num(i.get(k))
-        if n: out.append({"valor": n, "rotulo": one if n == "1" else many})
-    if (i.get("extra") or "").strip(): out.append({"valor": i["extra"].strip(), "rotulo": ""})
+        if n: out.append({"valor": n, "rotulo": one if n == "1" else many, "k": k})
+    if (i.get("extra") or "").strip(): out.append({"valor": i["extra"].strip(), "rotulo": "", "k": "extra"})
     return out
 
 assert num(160.0) == "160" and num(1500) == "1.500" and num(None) == ""
@@ -87,6 +87,8 @@ for fn in sorted(os.listdir(folder)):
     if not i.get("publicado", True):
         continue
     i["slug"] = fn[:-5]
+    i["status"] = i.get("status") or ("vendido" if i.get("vendido") else "disponivel")  # older files only have vendido
+    i["vendido"] = i["status"] == "vendido"
     i.setdefault("preco_antigo", ""); i.setdefault("local", ""); i.setdefault("resumo", "")
     i["medidas"] = medidas(i)
     i["destaques"] = [l.strip(" -•\t") for l in (i.get("diferenciais") or "").splitlines() if l.strip(" -•\t")]
@@ -154,10 +156,13 @@ def media(i, p, cls=""):
 
 def label(i):
     """The one label schema every property uses."""
-    m = " · ".join(x["valor"] if x["rotulo"] in ("", "área") else f'{x["valor"]} {x["rotulo"]}' for x in i["medidas"][:3])
+    # área, quartos, suítes and vagas always together; the destaque only takes a free 4th slot
+    sel = ([x for x in i["medidas"] if x.get("k") in ("area", "quartos", "suites", "vagas")] + [x for x in i["medidas"] if x.get("k") == "extra"])[:4]
+    m = " · ".join(x["valor"] if x["rotulo"] in ("", "área") else f'{x["valor"]} {x["rotulo"]}' for x in sel)
     antigo = f'<s>{e(i["preco_antigo"])}</s>' if i.get("preco_antigo") else ""
     preco = '<p class="lab-price lab-sold">Vendido</p>' if i.get("vendido") else f'<p class="lab-price">{antigo}{e(i["preco"])}</p>'
-    return (f'<p class="lab-kind">{e(i["tipo"])} · {e(i["local"])}</p>'
+    ref = f'{e(i["codigo"])} · ' if i.get("codigo") else ""
+    return (f'<p class="lab-kind">{ref}{e(i["tipo"])} · {e(i["local"])}</p>'
             f'<h3 class="lab-title">{e(i["titulo"])}</h3>'
             f'<p class="lab-meas">{e(m)}</p>'
             + preco)
@@ -168,15 +173,40 @@ def share_attrs(i, p):
             f'data-price="{e(i["preco"])}" data-desc="{e(i["resumo"])}" data-img="{p}{og_name(i)}"')
 
 
+def faixa(i):
+    st = i.get("status", "disponivel")
+    return f'<span class="faixa faixa--{st}">{"Vendido" if st == "vendido" else "Reservado"}</span>' if st in ("vendido", "reservado") else ""
+
+
+def interesse(i):
+    ref = f'{i["codigo"]} – ' if i.get("codigo") else ""
+    return wa(f"Olá, Cléia! Tenho interesse no imóvel {ref}{i['titulo']}: {BASE}imoveis/{i['slug']}/")
+
+
 def card(i, p):
+    acts = "" if i.get("vendido") else (f'<a class="link link--quiet" href="{interesse(i)}" target="_blank" rel="noopener">WhatsApp</a>'
+                                        f'<button type="button" class="link link--quiet" {share_attrs(i, p)}>Enviar a um cliente</button>')
     return f'''<article class="prop" data-tipo="{e(i["tipo"])}">
-        <a class="prop-media" href="{p}imoveis/{i["slug"]}/">{media(i, p)}</a>
+        <a class="prop-media" href="{p}imoveis/{i["slug"]}/">{media(i, p)}{faixa(i)}</a>
         <div class="prop-label">{label(i)}</div>
-        <div class="prop-acts"><a class="link" href="{p}imoveis/{i["slug"]}/">{KEY} Ver imóvel</a>{"" if i.get("vendido") else f'<button type="button" class="link link--quiet" {share_attrs(i, p)}>Enviar a um cliente</button>'}</div>
+        <div class="prop-acts"><a class="link" href="{p}imoveis/{i["slug"]}/">{KEY} Ver imóvel</a>{acts}</div>
       </article>'''
 
 _t = {"titulo": "T", "tipo": "Venda", "local": "L", "preco": "R$ 9", "preco_antigo": "R$ 10", "medidas": [], "vendido": True, "slug": "t", "resumo": "", "fotos": ["x.webp"]}
 assert "Vendido" in label(_t) and "R$ 9" not in label(_t) and "R$ 10" not in label(_t) and "data-share" not in card(_t, "")
+# card shows área, quartos, suítes and vagas together; the destaque only fills a free 4th slot
+_m = {"area": 170, "quartos": 4, "suites": 3, "vagas": 2, "banheiros": 5, "extra": "Placas solares"}
+_c = {**_t, "vendido": False, "status": "disponivel", "medidas": medidas(_m), "codigo": "CA-002"}
+assert "170 m² · 4 quartos · 3 suítes · 2 vagas" in label(_c) and "Placas" not in label(_c) and "banheiro" not in label(_c)
+assert "Piscina" in label({**_c, "medidas": medidas({"area": 90, "vagas": 1, "extra": "Piscina"})})
+assert "5 banheiros" in " ".join(x["valor"] + " " + x["rotulo"] for x in medidas(_m))
+# reference code on the card and in the WhatsApp message
+assert "CA-002" in card(_c, "") and "CA-002" in card(_c, "").split("wa.me")[1]
+# status: reservado keeps price and WhatsApp with a Reservado ribbon; vendido gets the ribbon, no WhatsApp
+_r = card({**_c, "status": "reservado"}, "")
+assert 'class="faixa' in _r and "Reservado" in _r and "R$ 9" in _r and "wa.me" in _r
+_v = card({**_c, "status": "vendido", "vendido": True}, "")
+assert "faixa" in _v and "wa.me" not in _v
 
 
 SHARE_DIALOG = f'''<dialog class="share" id="share" aria-labelledby="share-t">
@@ -405,7 +435,7 @@ def page(i):
     url = f"{BASE}imoveis/{i['slug']}/"
     p = "../../"
     fotos = i["fotos"]
-    zap = wa(f"Olá, Cléia! Tenho interesse no imóvel {i['titulo']}: {url}")
+    zap = interesse(i)
     # mosaic: video (if any) + photos, five tiles at most; the last one says how many photos are left
     tiles = ([f'<div class="tile tile--video"><video muted loop playsinline preload="metadata" poster="{p}{fotos[0]}" data-src="{p}{i["video"]}" aria-label="Vídeo: {e(i["titulo"])}"></video></div>']
              if i.get("video") else [])
@@ -418,9 +448,12 @@ def page(i):
     meas = " · ".join(f"<b>{e(x['valor'])}</b>" + (f" de área" if x["rotulo"] == "área" else f" {e(x['rotulo'])}" if x["rotulo"] else "") for x in i["medidas"])
     dest = "".join(f"<li>{e(d)}</li>" for d in i["destaques"])
     loc = f'<p class="loc"><b>Localização:</b> {e(i["localizacao"])}</p>' if (i.get("localizacao") or "").strip() else ""
+    taxas = " · ".join(f"<b>{n}:</b> {e(i[k])}" for k, n in (("condominio", "Condomínio"), ("iptu", "IPTU")) if (i.get(k) or "").strip())
+    loc += f'<p class="loc">{taxas}</p>' if taxas else ""
     antigo = f'<s>{e(i["preco_antigo"])}</s>' if i.get("preco_antigo") else ""
     sold = bool(i.get("vendido"))
-    price = '<span class="lab-sold">Vendido</span>' if sold else f'{antigo}{e(i["preco"])}'
+    price = ('<span class="lab-sold">Vendido</span>' if sold else
+             ('<span class="lab-sold">Reservado</span> ' if i.get("status") == "reservado" else "") + f'{antigo}{e(i["preco"])}')
     cta = "" if sold else f'<a class="btn btn--light" href="{zap}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>'
     side_cta = "" if sold else (f'<a class="btn" href="{zap}" target="_blank" rel="noopener">{WA_SVG}<span>Agendar visita</span></a>\n'
                                 f'    <button type="button" class="btn btn--ghost" {share_attrs(i, p)}>Enviar a um cliente</button>')
@@ -436,7 +469,7 @@ def page(i):
     <div class="prop-head">
       <div>
         <p class="lab-kind">{e(i["tipo"])} · {e(i["local"])}</p>
-        <h1>{e(i["titulo"])}</h1>
+        <h1>{e(i["titulo"])}</h1>{f'<p class="prop-ref">Código {e(i["codigo"])}</p>' if i.get("codigo") else ""}
       </div>
       <div class="prop-head-side">
         <p class="prop-price">{price}</p>
@@ -479,6 +512,8 @@ def page(i):
 
 if IMOVEIS:  # a sold listing's page drops price, WhatsApp and share
     _p = page({**IMOVEIS[0], "vendido": True, "preco": "R$ 123.456"})
+    _q = page({**IMOVEIS[0], "codigo": "CA-777", "condominio": "R$ 900", "iptu": "R$ 2.400/ano", "status": "reservado", "vendido": False})
+    assert "Código CA-777" in _q and "R$ 900" in _q and "R$ 2.400/ano" in _q and "Reservado" in _q and "CA-777" in _q.split("wa.me")[1]
     assert "Vendido" in _p and "R$ 123.456" not in _p and "Agendar visita" not in _p and "data-share" not in _p.split('<section class="more">')[0]
 
 
