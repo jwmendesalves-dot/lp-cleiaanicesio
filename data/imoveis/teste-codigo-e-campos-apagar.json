@@ -15,7 +15,7 @@
   "suites": 3,
   "vagas": 4,
   "banheiros": 5,
-  "publicado": false,
+  "publicado": true,
   "ja_tem_marca": false,
   "status": "reservado",
   "codigo": "CA-013"
