@@ -24,5 +24,6 @@
   "ordem": 2,
   "publicado": true,
   "vendido": false,
-  "ja_tem_marca": true
+  "ja_tem_marca": true,
+  "codigo": "CA-002"
 }
