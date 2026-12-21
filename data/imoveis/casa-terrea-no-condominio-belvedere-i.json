@@ -29,6 +29,7 @@
   "suites": 3,
   "vagas": 4,
   "banheiros": 5,
+  "ordem": 1,
   "publicado": true,
   "ja_tem_marca": false,
   "status": "disponivel",
