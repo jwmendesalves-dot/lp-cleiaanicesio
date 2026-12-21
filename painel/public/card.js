@@ -19,7 +19,8 @@ const linhaCard = (i) => {
   return [...m.filter((x) => ['area', 'quartos', 'suites', 'vagas'].includes(x.k)), ...m.filter((x) => x.k === 'extra')].slice(0, 4).map((x) => x.t).join(' · ');
 };
 
-export function cardHTML(i, foto) {
+// Cover like build.py's media(): the video (muted loop) with the first photo as poster, else the photo.
+export function cardHTML(i, foto, video = '') {
   const st = i.status || (i.vendido ? 'vendido' : 'disponivel');
   const preco = st === 'vendido'
     ? '<p class="lab-price lab-sold">Vendido</p>'
@@ -28,7 +29,7 @@ export function cardHTML(i, foto) {
   const acts = st === 'vendido' ? '' : '<span class="link link--quiet">WhatsApp</span><span class="link link--quiet">Enviar a um cliente</span>';
   const ref = i.codigo ? `${esc(i.codigo)} · ` : '';
   return `<article class="prop" data-tipo="${esc(i.tipo)}">
-  <span class="prop-media">${foto ? `<img src="${esc(foto)}" alt="">` : ''}${faixa}</span>
+  <span class="prop-media">${video ? `<video src="${esc(video)}" poster="${esc(foto)}" muted loop playsinline autoplay></video>` : foto ? `<img src="${esc(foto)}" alt="">` : ''}${faixa}</span>
   <div class="prop-label"><p class="lab-kind">${ref}${esc(i.tipo)} · ${esc(i.local)}</p><h3 class="lab-title">${esc(i.titulo)}</h3><p class="lab-meas">${esc(linhaCard(i))}</p>${preco}</div>
   <div class="prop-acts"><span class="link">Ver imóvel</span>${acts}</div>
 </article>`;

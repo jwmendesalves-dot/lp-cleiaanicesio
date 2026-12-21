@@ -39,3 +39,12 @@ test('card shows the four measures together, code, ribbon and WhatsApp like buil
   assert.match(v, /faixa--vendido/);
   assert.doesNotMatch(v, /WhatsApp/);
 });
+
+test('card cover is the video (muted, looping, autoplay) with the photo as poster, like the site', () => {
+  const h = cardHTML(d, 'f.jpg', 'v.mp4');
+  assert.match(h, /<video [^>]*src="v\.mp4"/);
+  assert.match(h, /<video [^>]*poster="f\.jpg"/);
+  for (const a of ['muted', 'loop', 'playsinline', 'autoplay']) assert.match(h, new RegExp(`<video [^>]*\\b${a}\\b`));
+  assert.doesNotMatch(h, /<img/);
+  assert.match(cardHTML(d, 'f.jpg', ''), /<img src="f\.jpg"/);
+});

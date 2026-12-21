@@ -233,6 +233,9 @@ $('#add-video').addEventListener('change', async (e) => {
 function desenharPrevia() {
   const f = cur.fotos[0];
   const foto = f ? (f.path ? location.origin + midia(f.path) : f.url) : '';
+  // saved videos come from the live site (it serves byte ranges, which iPhone needs); new ones from memory
+  const v = cur.video?.status === 'pronto' ? cur.video : null;
+  const video = v ? (v.path ? site + v.path : (v.url ||= URL.createObjectURL(v.blob))) : '';
   const d = { ...lerCampos(), area: form.elements.area.value.replace(',', '.') };
   for (const k of ['area', 'quartos', 'suites', 'vagas']) if (d[k] !== '' && !Number.isNaN(Number(d[k]))) d[k] = Number(d[k]);
   const doc = $('#previa').contentDocument;
@@ -240,16 +243,17 @@ function desenharPrevia() {
     $('#previa').srcdoc = `<!DOCTYPE html><html><head><meta charset="utf-8">
       <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
       <link rel="stylesheet" href="${site}site.css"><style>body{margin:0;padding:12px;background:var(--sc-canvas,#f7f4ee)}.prop{width:100%;max-width:22rem}.prop-media{max-height:none}.lab-sold{text-transform:uppercase;letter-spacing:.08em}</style>
-      </head><body data-pronto="1"><div id="c">${cardHTML(d, foto)}</div></body></html>`;
+      </head><body data-pronto="1"><div id="c">${cardHTML(d, foto, video)}</div></body></html>`;
     return;
   }
-  doc.getElementById('c').innerHTML = cardHTML(d, foto);
+  doc.getElementById('c').innerHTML = cardHTML(d, foto, video);
 }
 $('#previa').addEventListener('load', () => {
   const doc = $('#previa').contentDocument;
   const fit = () => { $('#previa').style.height = `${doc.documentElement.scrollHeight}px`; };
   fit();
   doc.querySelectorAll('img').forEach((i) => i.addEventListener('load', fit));
+  doc.querySelectorAll('video').forEach((v) => v.addEventListener('loadeddata', fit));
   setTimeout(fit, 600);
 });
 
