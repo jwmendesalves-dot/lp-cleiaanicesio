@@ -1,0 +1,28 @@
+{
+  "fotos": [
+    "img/apartamento-edificio-portal-da-america-locacao-3d8738.jpg",
+    "img/apartamento-edificio-portal-da-america-locacao-957d75.jpg",
+    "img/apartamento-edificio-portal-da-america-locacao-dfc45c.jpg",
+    "img/apartamento-edificio-portal-da-america-locacao-8ee396.jpg",
+    "img/apartamento-edificio-portal-da-america-locacao-701be7.jpg",
+    "img/apartamento-edificio-portal-da-america-locacao-f2cd38.jpg"
+  ],
+  "titulo": "Apartamento Edifício Portal da América - Locação",
+  "tipo": "Locação",
+  "local": "Edifício Portal da América, Cuiabá/MT",
+  "preco": "R$ 4.500/mês",
+  "extra": "Sacada com churrasqueira",
+  "resumo": "Apartamento espaçoso e confortável no Edifício Portal da América, em localização privilegiada em Cuiabá, em frente ao TRT, ao lado do Centro Político Administrativo e próximo ao Pantanal Shopping. 87 m² de área privativa, 3 quartos sendo 1 suíte, 2 vagas de garagem, ar-condicionado nos três quartos e na sala, sacada com churrasqueira, cozinha com móveis planejados e suíte com móveis. Locação R$ 4.500/mês com condomínio e IPTU já inclusos.",
+  "diferenciais": "87 m² de área privativa\n3 quartos, sendo 1 suíte\n2 vagas de garagem\nAr-condicionado nos três quartos e na sala\nSacada com churrasqueira\nCozinha com móveis planejados\nSuíte com móveis\nCondomínio e IPTU inclusos no valor da locação",
+  "localizacao": "Em frente ao TRT, ao lado do Centro Político Administrativo e próximo ao Pantanal Shopping, Cuiabá/MT",
+  "condominio": "Incluso no valor da locação",
+  "iptu": "Incluso no valor da locação",
+  "area": 87,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "publicado": true,
+  "ja_tem_marca": false,
+  "status": "disponivel",
+  "codigo": "CA-014"
+}
