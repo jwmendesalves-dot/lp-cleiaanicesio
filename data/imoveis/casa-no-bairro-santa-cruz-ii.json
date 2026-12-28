@@ -1,0 +1,30 @@
+{
+  "fotos": [
+    "img/casa-no-bairro-santa-cruz-ii-26c518.jpg",
+    "img/casa-no-bairro-santa-cruz-ii-ef0375.jpg",
+    "img/casa-no-bairro-santa-cruz-ii-19374b.jpg",
+    "img/casa-no-bairro-santa-cruz-ii-f53cc1.jpg",
+    "img/casa-no-bairro-santa-cruz-ii-521277.jpg",
+    "img/casa-no-bairro-santa-cruz-ii-6c1ff2.jpg",
+    "img/casa-no-bairro-santa-cruz-ii-542767.jpg",
+    "img/casa-no-bairro-santa-cruz-ii-f6d21c.jpg"
+  ],
+  "titulo": "Casa no Bairro Santa Cruz II",
+  "tipo": "Venda",
+  "local": "Santa Cruz II, Cuiabá/MT",
+  "preco": "R$ 499.000",
+  "extra": "R$ 100 mil de redução",
+  "resumo": "Sua nova casa está aqui! Conforto, espaço e localização estratégica em Cuiabá.\n\nBairro Santa Cruz II, próximo ao Parque Tia Nair e ao Jardim das Américas, com fácil acesso a comércios, serviços e lazer.\n\nDe R$ 599.000 por R$ 499.000. R$ 100 mil de redução! Documentação pronta para financiamento.\n\nAgende sua visita!\nCléia Anicésio | CRECI-MT 5597\n(65) 99945-7413",
+  "diferenciais": "Terreno de 180 m² e aproximadamente 150 m² construídos\n3 quartos, sendo 1 suíte\nSala e cozinha integradas\n3 banheiros (2 internos + 1 no espaço gourmet)\n2 vagas, sendo 1 coberta\nÁrea de serviço\nEspaço gourmet nos fundos com banheiro\nArmários em alguns ambientes\nCasa toda na laje\nPintura externa emborrachada\nJanelas em blindex\nAr-condicionado em todos os ambientes\nDocumentação pronta para financiamento",
+  "localizacao": "Bairro Santa Cruz II, Cuiabá/MT, próximo ao Parque Tia Nair e ao Jardim das Américas",
+  "preco_antigo": "R$ 599.000",
+  "area": 150,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 3,
+  "publicado": true,
+  "ja_tem_marca": false,
+  "status": "disponivel",
+  "codigo": "CA-016"
+}
