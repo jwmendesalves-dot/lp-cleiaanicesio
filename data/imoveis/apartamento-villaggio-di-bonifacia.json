@@ -1,0 +1,29 @@
+{
+  "fotos": [
+    "img/apartamento-villaggio-di-bonifacia-565094.jpg",
+    "img/apartamento-villaggio-di-bonifacia-3f136a.jpg",
+    "img/apartamento-villaggio-di-bonifacia-803fba.jpg",
+    "img/apartamento-villaggio-di-bonifacia-31cbe0.jpg",
+    "img/apartamento-villaggio-di-bonifacia-747d96.jpg",
+    "img/apartamento-villaggio-di-bonifacia-1e493e.jpg",
+    "img/apartamento-villaggio-di-bonifacia-cbc447.jpg"
+  ],
+  "titulo": "Apartamento Villaggio di Bonifácia",
+  "tipo": "Venda",
+  "local": "Villaggio di Bonifácia, Cuiabá",
+  "preco": "R$ 630.000",
+  "extra": "Em frente ao Parque Mãe Bonifácia",
+  "resumo": "Imagine morar em uma das localizações mais privilegiadas de Cuiabá, em frente ao Parque Mãe Bonifácia, na Avenida Miguel Sutil! É só atravessar a avenida! Um endereço que combina praticidade urbana, contato com a natureza e qualidade de vida. Apartamento com 72 m² privativos, 3 quartos sendo 1 suíte, 100% com móveis planejados, andar alto, 2 vagas de garagem e depósito privativo. Um imóvel completo, em um endereço que valoriza cada detalhe da experiência de morar bem. Entre em contato e agende sua visita! Cléia Anicésio | CRECI 5597",
+  "diferenciais": "72 m² privativos\n3 quartos, sendo 1 suíte\nAndar alto\n100% móveis planejados\n2 vagas de garagem\nDepósito privativo\nEm frente ao Parque Mãe Bonifácia",
+  "localizacao": "Av. Miguel Sutil, em frente ao Parque Mãe Bonifácia, Cuiabá",
+  "video": "vid/apartamento-villaggio-di-bonifacia-7fb47e.mp4",
+  "area": 72,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 2,
+  "publicado": true,
+  "ja_tem_marca": false,
+  "status": "disponivel",
+  "codigo": "CA-015"
+}
