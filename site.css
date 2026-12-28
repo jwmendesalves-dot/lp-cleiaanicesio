@@ -215,7 +215,7 @@ fieldset input:focus-visible + span{outline:2px solid var(--sc-accent);outline-o
 @media (hover:hover) and (pointer:fine){.ph:hover img{scale:1.04}}
 .more-badge{position:absolute;right:.7rem;bottom:.7rem;background:rgba(30,26,22,.78);color:#f3eee7;font-size:.85rem;font-weight:500;padding:.45rem .75rem;border-radius:var(--r);backdrop-filter:blur(4px)}
 .prop-body{display:grid;grid-template-columns:1.5fr .8fr;gap:clamp(2rem,5vw,5rem);padding-block:clamp(2.5rem,6vh,4rem) 4.5rem}
-.prop-sum{font:400 clamp(1.25rem,1.1rem + .6vw,1.6rem)/1.35 var(--sc-font-display);letter-spacing:-.01em;max-width:38ch}
+.prop-sum{font:400 clamp(1.25rem,1.1rem + .6vw,1.6rem)/1.35 var(--sc-font-display);letter-spacing:-.01em;max-width:38ch;white-space:pre-line}
 .meas-line{margin:1.4rem 0 2.4rem;padding:1rem 0;border-block:1px solid var(--line);font-size:1.1rem;line-height:1.7;color:var(--sc-ink-soft)}
 .meas-line b{color:var(--sc-ink);font-weight:500}
 .prop-info h2{font-size:1.35rem;margin-bottom:1.1rem}
