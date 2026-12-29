@@ -1,0 +1,33 @@
+{
+  "fotos": [
+    "img/apartamento-no-condominio-vero-3f6b84.jpg",
+    "img/apartamento-no-condominio-vero-f8a417.jpg",
+    "img/apartamento-no-condominio-vero-40b9b0.jpg",
+    "img/apartamento-no-condominio-vero-946483.jpg",
+    "img/apartamento-no-condominio-vero-e87685.jpg",
+    "img/apartamento-no-condominio-vero-a10640.jpg",
+    "img/apartamento-no-condominio-vero-c826ea.jpg",
+    "img/apartamento-no-condominio-vero-6d6214.jpg",
+    "img/apartamento-no-condominio-vero-2adbf8.jpg",
+    "img/apartamento-no-condominio-vero-537d5a.jpg"
+  ],
+  "titulo": "Apartamento no Condomínio Vero",
+  "tipo": "Venda",
+  "local": "Condomínio Vero",
+  "preco": "R$ 550.000",
+  "extra": "Lazer completo",
+  "resumo": "Apartamento de 73 m² no 7º andar do Condomínio Vero, em Cuiabá/MT, com sol da tarde.\n\nSala ampliada integrada à cozinha americana, sacada e condomínio com lazer completo.",
+  "diferenciais": "73 m²\n7º andar, sol da tarde\n3 quartos, sendo 1 suíte\nSuíte com pia de duas cubas\n2 banheiros\n1 vaga\nSacada\nSala ampliada\nCozinha americana com cooktop e forno\nLavanderia\nArmários planejados em 80% do imóvel\nPiso laminado na sala e nos quartos\nPorcelanato nos banheiros e na cozinha\nLazer completo: piscina semiolímpica, piscina infantil, piscina coberta aquecida, cinema, brinquedoteca, parque infantil, pista de caminhada, salão de festas, sala gourmet, churrasqueiras, academia, sala de reuniões e sala de estudo",
+  "localizacao": "Cuiabá/MT",
+  "condominio": "R$ 872,33/mês",
+  "iptu": "R$ 1.937",
+  "area": 73,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 1,
+  "banheiros": 2,
+  "publicado": true,
+  "ja_tem_marca": false,
+  "status": "disponivel",
+  "codigo": "CA-017"
+}
