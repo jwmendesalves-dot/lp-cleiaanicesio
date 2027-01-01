@@ -1,0 +1,32 @@
+{
+  "fotos": [
+    "img/apartamento-no-torres-do-coxipo-3f0ab5.jpg",
+    "img/apartamento-no-torres-do-coxipo-a47402.jpg",
+    "img/apartamento-no-torres-do-coxipo-ee86c0.jpg",
+    "img/apartamento-no-torres-do-coxipo-ca9a44.jpg",
+    "img/apartamento-no-torres-do-coxipo-9cc791.jpg",
+    "img/apartamento-no-torres-do-coxipo-12c084.jpg",
+    "img/apartamento-no-torres-do-coxipo-2bf052.jpg"
+  ],
+  "titulo": "Apartamento no Torres do Coxipó",
+  "tipo": "Venda",
+  "local": "Torres do Coxipó, Coxipó, Cuiabá/MT",
+  "preco": "R$ 330.000",
+  "extra": "Área de lazer completa",
+  "resumo": "Oportunidade no Torres do Coxipó, a poucos metros do Cartório Xavier de Matos, na avenida lateral à Av. Fernando Corrêa.\n\nApartamento de 70 m² muito bem distribuídos, com 3 quartos sendo 1 suíte, cozinha com planejado, 2 banheiros com box e ar-condicionado nos 3 quartos.\n\nSão 2 vagas de garagem.\n\nCondomínio com área de lazer completa: piscina adulto e infantil, quadra poliesportiva, churrasqueira, salão de festas, segurança e portaria 24h.\n\nDe R$ 400.000 por R$ 330.000. Condomínio R$ 742 e IPTU R$ 949.\n\nFale comigo no WhatsApp: (65) 99945-7413. Cléia Anicésio, CRECI-MT 5597.",
+  "diferenciais": "70 m²\n3 quartos, sendo 1 suíte\nCozinha com planejado\n2 banheiros com box\nAr-condicionado nos 3 quartos\n2 vagas de garagem\nPiscina adulto e infantil\nQuadra poliesportiva\nChurrasqueira\nSalão de festas\nSegurança e portaria 24h",
+  "localizacao": "Torres do Coxipó, avenida lateral à Av. Fernando Corrêa, a poucos metros do Cartório Xavier de Matos, Coxipó, Cuiabá/MT",
+  "video": "vid/apartamento-no-torres-do-coxipo-dd5def.mp4",
+  "preco_antigo": "R$ 400.000",
+  "condominio": "R$ 742",
+  "iptu": "R$ 949",
+  "area": 70,
+  "quartos": 3,
+  "suites": 1,
+  "vagas": 2,
+  "banheiros": 2,
+  "publicado": true,
+  "ja_tem_marca": false,
+  "status": "disponivel",
+  "codigo": "CA-018"
+}
