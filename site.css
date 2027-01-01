@@ -322,3 +322,11 @@ h2{line-height:1.08}
 @media (hover:hover) and (pointer:fine){.link:hover .key{rotate:0deg;transform:none}}
 .about{padding-block:clamp(4rem,9vh,6rem)}
 @media (max-width:860px){.hero h1{font-size:2.2rem}}
+
+/* New Year greeting (temporary, see build.py) */
+.festa{background:#2a2014;color:#f6efe2;padding:6.8rem 0 clamp(2.5rem,6vh,4rem)}
+.festa-grid{display:grid;grid-template-columns:minmax(0,26rem) minmax(0,1fr);gap:clamp(1.8rem,5vw,5rem);align-items:center}
+.festa img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.festa h2{color:#e9c46a;font-size:clamp(1.55rem,1.1rem + 1.7vw,2.6rem);line-height:1.15;max-width:22ch;margin:0 0 1.4rem}
+.festa p{margin:0 0 1rem;max-width:46ch;font-size:1.08rem;line-height:1.6}
+@media (max-width:760px){.festa-grid{grid-template-columns:1fr}}

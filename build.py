@@ -333,6 +333,20 @@ def index():
 {nav(0)}
 <main id="top">
 
+<section class="festa" id="ano-novo" aria-labelledby="festa-t">
+  <div class="sc-wrap festa-grid">
+    <img src="{v('img/ano_novo_2027.webp')}" width="1024" height="1536" alt="Cléia Anicésio sorrindo, de blusa amarela, com a mensagem: Feliz Ano Novo! Que 2027 seja um ano de saúde, paz, prosperidade e muitas conquistas para todos nós!">
+    <div class="festa-copy">
+      <h2 id="festa-t">Que 2027 seja um ano de novos começos, grandes conquistas, sonhos realizados e muitas bênçãos!</h2>
+      <p>Aos meus clientes e amigos, minha gratidão pela confiança, pelo carinho e por cada oportunidade de fazer parte das suas histórias.</p>
+      <p>Que nunca nos faltem fé para acreditar, coragem para recomeçar e motivos para celebrar!</p>
+      <p>Que Deus abençoe cada família e que 2027 seja extraordinário para todos nós!</p>
+    </div>
+  </div>
+</section>
+<!-- New Year greeting: leaves on its own on Jan 11 2027 (Cuiabá time); then delete this block, .festa in site.css and the image -->
+<script>if(Date.now()>=Date.parse("2027-01-11T00:00:00-04:00"))document.getElementById("ano-novo").remove()</script>
+
 <section class="hero" data-sc-act="flow">
   <div class="sc-wrap hero-grid">
     <div class="hero-copy">
